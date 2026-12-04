@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 4: Relations — Discrete Mathematics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .matrix-box {
+      display: inline-grid;
+      gap: 0.25rem 0.65rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.84rem;
+      background: var(--bg-elevated);
+      border-left: 2px solid var(--accent-cyan);
+      border-right: 2px solid var(--accent-cyan);
+      border-radius: 6px;
+      padding: 0.45rem 0.75rem;
+      margin: 0.35rem 0.4rem 0.35rem 0;
+      vertical-align: middle;
+    }
+    .matrix-row {
+      display: flex;
+      gap: 0.65rem;
+      justify-content: center;
+    }
+    .svg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.75rem;
+    }
+    .svg-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.85rem;
+      text-align: center;
+    }
+    .svg-card svg {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      display: block;
+      margin: 0 auto 0.45rem;
+    }
+    .svg-card strong {
+      display: block;
+      color: var(--accent-lime);
+      font-size: 0.85rem;
+    }
+    .svg-card span {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+    .prop-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.75rem 0;
+    }
+    @media (max-width: 860px) {
+      .svg-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-page="4">
+  <div class="app-shell">
+    <!-- Shared Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="brand">
+        <div class="brand-badge">DM</div>
+        <div>
+          <h1>Discrete Math</h1>
+          <p>Course Index (Ch 1–6)</p>
+        </div>
+      </a>
+
+      <div class="nav-group-label">Navigation</div>
+      <nav class="chapter-nav" aria-label="Course Chapters">
+        <a href="index.html" class="chapter-link" data-nav="index">
+          <span class="ch-num">⌂</span>
+          <span class="ch-info">
+            <strong>Main Index</strong>
+            <small>Back to All Chapters</small>
+          </span>
+        </a>
+
+        <a href="chapter1.html" class="chapter-link" data-nav="1">
+          <span class="ch-num">01</span>
+          <span class="ch-info">
+            <strong>Propositional Logic</strong>
+            <small>4 Sections • Complete</small>
+          </span>
+          <span class="status-dot ready" data-dot="1"></span>
+        </a>
+
+        <a href="chapter2.html" class="chapter-link" data-nav="2">
+          <span class="ch-num">02</span>
+          <span class="ch-info">
+            <strong>Predicate Logic</strong>
+            <small>4 Sections • Complete</small>
+          </span>
+          <span class="status-dot ready" data-dot="2"></span>
+        </a>
+
+        <a href="chapter3.html" class="chapter-link" data-nav="3">
+          <span class="ch-num">03</span>
+          <span class="ch-info">
+            <strong>Set Theory</strong>
+            <small>3 Sections • Complete</small>
+          </span>
+          <span class="status-dot ready" data-dot="3"></span>
+        </a>
+
+        <a href="chapter4.html" class="chapter-link active" data-nav="4">
+          <span class="ch-num">04</span>
+          <span class="ch-info">
+            <strong>Relations</strong>
+            <small>6 Sections • Complete</small>
+          </span>
+          <span class="status-dot ready" data-dot="4"></span>
+        </a>
+
+        <a href="chapter5.html" class="chapter-link" data-nav="5">
+          <span class="ch-num">05</span>
+          <span class="ch-info">
+            <strong>Chapter 5</strong>
+            <small>Pending Upload</small>
+          </span>
+          <span class="status-dot pending" data-dot="5"></span>
+        </a>
+
+        <a href="chapter6.html" class="chapter-link" data-nav="6">
+          <span class="ch-num">06</span>
+          <span class="ch-info">
+            <strong>Chapter 6</strong>
+            <small>Pending Upload</small>
+          </span>
+          <span class="status-dot pending" data-dot="6"></span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="legend-card">
+          <p class="legend-title">Special Relation Types</p>
+          <ul>
+            <li><strong>Equivalence:</strong> Refl + Sym + Trans</li>
+            <li><strong>Partial Order:</strong> Refl + Antisym + Trans</li>
+            <li><code>r(R) = R ∪ I_A</code></li>
+            <li><code>s(R) = R ∪ R⁻¹</code></li>
+            <li><code>t(R) = R ∪ R² ∪ ... ∪ Rⁿ</code></li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Chapter 4 Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="searchInput" placeholder="Filter Chapter 4 Cartesian products, matrices, digraphs, Warshall, equivalence classes, or Hasse diagrams..." />
+          <button id="clearSearchBtn" class="clear-btn" title="Clear search">✕</button>
+        </div>
+        <div class="topbar-actions">
+          <button id="toggleAnswersBtn" class="action-btn accent">
+            Practice Mode: Hide Solutions
+          </button>
+        </div>
+      </header>
+
+      <div class="chapter-hero">
+        <div class="hero-tag">Chapter 04 • Discrete Mathematics</div>
+        <h2>Relations</h2>
+        <p>
+          Complete extraction of Sections 4.1–4.6: Cartesian products &amp; binary relations, zero-one matrices &amp; digraphs,
+          relation properties, closures &amp; Warshall's algorithm, equivalence relations &amp; partitions, and partial orderings &amp; Hasse diagrams.
+        </p>
+
+        <div class="section-pills">
+          <a href="#sec-4-1" class="pill">4.1 Cartesian Products</a>
+          <a href="#sec-4-2" class="pill">4.2 Representing Relations</a>
+          <a href="#sec-4-3" class="pill">4.3 Properties</a>
+          <a href="#sec-4-4" class="pill">4.4 Closures &amp; Warshall</a>
+          <a href="#sec-4-5" class="pill">4.5 Equivalence Relations</a>
+          <a href="#sec-4-6" class="pill">4.6 Partial Orderings</a>
+          <a href="#relation-sandbox" class="pill special">⚡ Relation &amp; Warshall Analyzer</a>
+        </div>
+      </div>
+
+      <!-- ==================== SECTION 4.1 ==================== -->
+      <article id="sec-4-1" class="topic-section searchable-block">
+        <div class="section-header">
+          <span class="sec-badge">4.1</span>
+          <h3>Cartesian Products and Relations</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag def">Definitions 1 &amp; 2 + Examples 1 &amp; 2</div>
+            <h4>Cartesian Products &amp; Ordered n-Tuples</h4>
+            <p class="def-box">
+              <strong>Cartesian Product (Definition 1):</strong> <code>A × B = {(a, b) | a ∈ A ∧ b ∈ B}</code>.<br />
+              <strong>n-Fold Cartesian Product (Definition 2):</strong> <code>A₁ × A₂ × ... × Aₙ = {(a₁, a₂, ..., aₙ) | aᵢ ∈ Aᵢ for i = 1, ..., n}</code>.
+            </p>
+            <ul class="clean-list compact">
+              <li><strong>Order Matters (Slide 7 Question):</strong> On the 2D coordinate plane, <code>A(2, 3)</code> and <code>B(3, 2)</code> are <strong>not the same point</strong> because abscissa and ordinate are ordered: <code>(2, 3) ≠ (3, 2)</code>.</li>
+              <li><strong>Example 1:</strong> For <code>A = {1, 2}</code> and <code>B = {a, b, c}</code>:<br />
+                <code>A × B = {(1,a), (1,b), (1,c), (2,a), (2,b), (2,c)}</code><br />
+                <code>B × A = {(a,1), (b,1), (c,1), (a,2), (b,2), (c,2)}</code> (In general, <code>A × B ≠ B × A</code>).</li>
+              <li><strong>Example 2:</strong> For <code>A = {0,1}, B = {2,3}, C = {a,b}</code>:<br />
+                <code>A × B × C = {(0,2,a), (0,2,b), (0,3,a), (0,3,b), (1,2,a), (1,2,b), (1,3,a), (1,3,b)}</code>.</li>
+            </ul>
+          </div>
+
+          <div class="card exercise-card searchable-item">
+            <div class="card-header-flex">
+              <span class="card-tag exercise">Binary Relation &amp; Exercise 1 (Slide 11)</span>
+              <button class="reveal-btn">Hide Answer</button>
+            </div>
+            <h4>List Pairs in <code>R ⊆ A × B</code> for <code>A = {0, 2, 3, 4}</code> and <code>B = {0, 1, 2, 3}</code></h4>
+            <p class="note">A <strong>binary relation</strong> from <code>A</code> to <code>B</code> is a subset <code>R ⊆ A × B</code>. A relation <em>on</em> <code>A</code> is a subset of <code>A × A</code>. Notation: <code>(a, b) ∈ R ≡ a R b</code>.</p>
+            <div class="solution-body">
+              <ol class="step-list">
+                <li><code>a = b</code> → <code>R₁ = {(0, 0), (2, 2), (3, 3)}</code></li>
+                <li><code>a + b = 4</code> → <code>R₂ = {(2, 2), (3, 1), (4, 0)}</code> <em>(Note: <code>3 R₂ 1</code>, <code>4 R&#824;₂ 1</code>)</em></li>
+                <li><code>a &gt; b</code> → <code>R₃ = {(2,0), (2,1), (3,0), (3,1), (3,2), (4,0), (4,1), (4,2), (4,3)}</code></li>
+                <li><code>a | b</code> (<code>a</code> divides <code>b</code>) → <code>R₄ = {(2, 2), (3, 3)}</code> <em>(Note: <code>0</code> never divides any integer; under general integer divisibility <code>2|0, 3|0, 4|0</code> also hold since <code>0 = k·0</code>, while positive divisibility yields <code>{(2,2), (3,3)}</code> as given on Slide 11)</em>.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- Set Operations, Inverse, Theorem 1, Composition & Powers -->
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag def">Set Operations, Inverse &amp; Theorem 1</div>
+            <h4>Operations on Relations (Slides 12–14)</h4>
+            <ul class="clean-list compact">
+              <li>
+                <strong>Set Operations Example:</strong> For <code>R₁ = {(1,2), (2,3), (3,4)}</code> and <code>R₂ = {(1,1), (1,2), (2,1), (2,2), (2,3), (3,1), (3,2), (3,3), (3,4)}</code>:<br />
+                <code>R₁ ∪ R₂ = R₂</code> &nbsp;|&nbsp; <code>R₁ ∩ R₂ = R₁</code> &nbsp;|&nbsp; <code>R₁ - R₂ = ∅</code> &nbsp;|&nbsp; <code>R₂ - R₁ = {(1,1), (2,1), (2,2), (3,1), (3,2), (3,3)}</code>.
+              </li>
+              <li>
+                <strong>Inverse Relation (Definition 3):</strong> <code>R⁻¹ = {(b, a) | (a, b) ∈ R}</code>.<br />
+                Example: <code>R = {(a,d), (b,c), (b,d), (c,b)} ⇒ R⁻¹ = {(d,a), (c,b), (d,b), (b,c)}</code>.
+              </li>
+              <li>
+                <strong>Theorem 1:</strong><br />
+                1) <code>(R⁻¹)⁻¹ = {(x, y) | (y, x) ∈ R⁻¹} = {(x, y) | (x, y) ∈ R} = R</code>.<br />
+                2) <code>(R₁ ∪ R₂)⁻¹ = R₁⁻¹ ∪ R₂⁻¹</code>.
+              </li>
+            </ul>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag example">Composition &amp; Powers (Slides 15–19)</div>
+            <h4>Composite Relation <code>R₁ ∘ R₂</code> and Powers <code>Rⁿ</code></h4>
+            <p class="def-box">
+              For <code>R₁ ⊆ A × B</code> and <code>R₂ ⊆ B × C</code>:<br />
+              <code>R₁ ∘ R₂ = {(x, z) | ∃y ∈ B such that (x, y) ∈ R₁ ∧ (y, z) ∈ R₂}</code>.
+            </p>
+            <ul class="clean-list compact">
+              <li><strong>Example 4:</strong> <code>R₁ = {(a,a), (a,b), (b,d)}</code>, <code>R₂ = {(a,d), (b,c), (b,d), (c,b)}</code>:<br />
+                <code>R₁ ∘ R₂ = {(a, d), (a, c)}</code> &nbsp;≠&nbsp; <code>R₂ ∘ R₁ = {(c, d)}</code><br />
+                <code>R₁ ∘ R₁ = {(a,a), (a,b), (a,d)}</code> &nbsp;|&nbsp; <code>R₂ ∘ R₂ = {(b,b), (c,c), (c,d)}</code>.</li>
+              <li><strong>Recursive Powers:</strong> <code>R¹ = R</code>, <code>Rⁿ⁺¹ = Rⁿ ∘ R</code> (e.g., if <code>R</code> is "parent of", <code>R² = R ∘ R</code> is "grandparent of").</li>
+              <li><strong>Power Example:</strong> <code>R = {(1,1), (2,1), (3,2), (4,3)}</code> ⇒<br />
+                <code>R² = {(1,1), (2,1), (3,1), (4,2)}</code>, &nbsp;<code>R³ = R⁴ = {(1,1), (2,1), (3,1), (4,1)}</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SECTION 4.2 ==================== -->
+      <article id="sec-4-2" class="topic-section searchable-block">
+        <div class="section-header">
+          <span class="sec-badge">4.2</span>
+          <h3>Representing Relations</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag def">Definitions 1 – 3</div>
+            <h4>Matrix Review: Transpose, Identity, and Symmetry</h4>
+            <ul class="clean-list compact">
+              <li><strong>Matrix (Definition 1):</strong> An <code>m × n</code> rectangular array <code>A = [aᵢⱼ]</code>. If <code>m = n</code>, <code>A</code> is <strong>square</strong> with main diagonal <code>a₁₁, a₂₂, ..., aₙₙ</code>.</li>
+              <li><strong>Transpose (Definition 2):</strong> <code>Aᵗ = [bᵢⱼ]</code> where <code>bᵢⱼ = aⱼᵢ</code> (rows and columns swapped).</li>
+              <li><strong>Identity Matrix <code>Iₙ</code>:</strong> <code>[δᵢⱼ]</code> where <code>δᵢⱼ = 1</code> if <code>i = j</code> and <code>0</code> if <code>i ≠ j</code>.</li>
+              <li><strong>Symmetric Matrix (Definition 3):</strong> A square matrix with <code>A = Aᵗ</code> (<code>aᵢⱼ = aⱼᵢ</code> for all <code>i, j</code>).</li>
+            </ul>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag example">Examples 1 &amp; 2 + Exercises 1 &amp; 2</div>
+            <h4>Zero-One Relation Matrices <code>M_R = [mᵢⱼ]</code></h4>
+            <p class="def-box">
+              For <code>R ⊆ A × B</code> with <code>A = {a₁, ..., aₘ}</code> and <code>B = {b₁, ..., bₙ}</code>:<br />
+              <code>mᵢⱼ = 1</code> if <code>(aᵢ, bⱼ) ∈ R</code>, and <code>mᵢⱼ = 0</code> if <code>(aᵢ, bⱼ) ∉ R</code>.
+            </p>
+            <ul class="clean-list compact">
+              <li><strong>Example 1:</strong> <code>A = {1,2,3}, B = {1,2}, a &gt; b</code> → <code>R = {(2,1), (3,1), (3,2)}</code> → <code>M_R = [[0,0], [1,0], [1,1]]</code>.</li>
+              <li><strong>Example 2:</strong> <code>M_R = [[0,1,0,0,0], [1,0,1,1,0], [1,0,1,0,1]]</code> → <code>R = {(a₁,b₂), (a₂,b₁), (a₂,b₃), (a₂,b₄), (a₃,b₁), (a₃,b₃), (a₃,b₅)}</code>.</li>
+              <li><strong>Exercise 1:</strong> <code>A = {1,2,3,4}, B = {a,b,c}, R = {(1,a),(2,a),(3,b),(3,c),(4,a),(4,c)}</code> → <code>M_R = [[1,0,0], [1,0,0], [0,1,1], [1,0,1]]</code>.</li>
+              <li><strong>Exercise 2:</strong> <code>A = {a,b,c}, B = {4,5,6,7}, M_R = [[0,1,0,0], [1,0,0,1], [1,1,0,0]]</code> → <code>R = {(a,5), (b,4), (b,7), (c,4), (c,5)}</code>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Boolean Matrix Operations -->
+        <div class="card searchable-item">
+          <div class="card-tag def">Boolean Matrix Operations (Slides 16–26)</div>
+          <h4>Union, Intersection, Boolean Product, Powers, and Inverse via Matrices</h4>
+          <div class="grid-2">
+            <div>
+              <ul class="clean-list compact">
+                <li><strong>Union (Join <code>∨</code>):</strong> <code>M_{R₁ ∪ R₂} = M_{R₁} ∨ M_{R₂}</code></li>
+                <li><strong>Intersection (Meet <code>∧</code>):</strong> <code>M_{R₁ ∩ R₂} = M_{R₁} ∧ M_{R₂}</code></li>
+                <li><strong>Boolean Product (<code>A ⊙ B</code>):</strong> <code>cᵢⱼ = (aᵢ₁ ∧ b₁ⱼ) ∨ (aᵢ₂ ∧ b₂ⱼ) ∨ ... ∨ (aᵢₖ ∧ bₖⱼ)</code></li>
+                <li><strong>Composite Relation:</strong> <code>M_{R ∘ S} = M_R ⊙ M_S</code></li>
+                <li><strong>Powers of Relation:</strong> <code>M_{Rⁿ} = M_R^{[n]}</code> (<code>n</code>-fold Boolean product)</li>
+                <li><strong>Inverse Relation:</strong> <code>M_{R⁻¹} = (M_R)ᵗ</code></li>
+              </ul>
+            </div>
+            <div>
+              <ul class="clean-list compact">
+                <li><strong>Example 3:</strong> <code>M_{R₁} = [[1,0,1],[1,0,0],[0,1,0]]</code>, <code>M_{R₂} = [[1,0,1],[0,1,1],[1,0,0]]</code> ⇒<br />
+                  <code>M_{R₁ ∪ R₂} = [[1,0,1],[1,1,1],[1,1,0]]</code>; &nbsp;<code>M_{R₁ ∩ R₂} = [[1,0,1],[0,0,0],[0,0,0]]</code>.</li>
+                <li><strong>Example 4:</strong> <code>[[1,1,0],[0,0,1],[1,0,1]] ⊙ [[1,0],[1,1],[0,1]] = [[1,1],[0,1],[1,1]]</code>.</li>
+                <li><strong>Example 5:</strong> <code>[[1,0,1],[1,1,0],[0,0,0]] ⊙ [[0,1,0],[0,0,1],[1,0,1]] = [[1,1,1],[0,1,1],[0,0,0]]</code>.</li>
+                <li><strong>Power Example (Slide 25):</strong> <code>M_R = [[0,1,0],[0,1,1],[1,0,0]] ⇒ M_{R²} = [[0,1,1],[1,1,1],[0,1,0]]</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Digraphs & Exercises 3 (Slide 31 Unanswered Solved) -->
+        <div class="card exercise-card searchable-item">
+          <div class="card-header-flex">
+            <span class="card-tag exercise">Definition 4, Examples 6–7 &amp; Exercises 3 (Slide 31, Solved)</span>
+            <button class="reveal-btn">Hide Answer</button>
+          </div>
+          <h4>Representing Relations Using Directed Graphs (Digraphs)</h4>
+          <p class="note">A <strong>digraph</strong> has vertices <code>V</code> and directed edges <code>E</code> from initial vertex <code>a</code> to terminal vertex <code>b</code>. An edge <code>(a, a)</code> is a <strong>loop</strong>. Example 7 (Fig. 3): <code>R = {(1,3),(1,4),(2,1),(2,2),(2,3),(3,1),(3,3),(4,1),(4,3)}</code>.</p>
+          <div class="solution-body">
+            <div class="svg-grid">
+              <div class="svg-card">
+                <svg viewBox="0 0 220 170" aria-label="Digraph for Exercises 3 part 1">
+                  <defs>
+                    <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00fff1"/>
+                    </marker>
+                  </defs>
+                  <!-- Loops at 1 and 4 -->
+                  <path d="M 45 45 C 20 15, 70 15, 55 45" fill="none" stroke="#b2ff00" stroke-width="1.6" marker-end="url(#arr1)"/>
+                  <path d="M 165 125 C 190 155, 140 155, 155 125" fill="none" stroke="#b2ff00" stroke-width="1.6" marker-end="url(#arr1)"/>
+                  <!-- Edges (1,2) and (2,1) curved -->
+                  <path d="M 62 46 Q 110 28 156 46" fill="none" stroke="#00fff1" stroke-width="1.6" marker-end="url(#arr1)"/>
+                  <path d="M 156 56 Q 110 74 62 56" fill="none" stroke="#00fff1" stroke-width="1.6" marker-end="url(#arr1)"/>
+                  <!-- Edge (1,3) and (2,3) -->
+                  <line x1="52" y1="60" x2="52" y2="112" stroke="#00fff1" stroke-width="1.6" marker-end="url(#arr1)"/>
+                  <line x1="156" y1="58" x2="62" y2="116" stroke="#00fff1" stroke-width="1.6" marker-end="url(#arr1)"/>
+                  <!-- Vertices -->
+                  <circle cx="52" cy="52" r="8" fill="#1c263b" stroke="#b2ff00" stroke-width="2"/>
+                  <text x="48" y="56" fill="#fff" font-size="11" font-weight="700">1</text>
+                  <circle cx="164" cy="52" r="8" fill="#1c263b" stroke="#00fff1" stroke-width="2"/>
+                  <text x="160" y="56" fill="#fff" font-size="11" font-weight="700">2</text>
+                  <circle cx="52" cy="122" r="8" fill="#1c263b" stroke="#00fff1" stroke-width="2"/>
+                  <text x="48" y="126" fill="#fff" font-size="11" font-weight="700">3</text>
+                  <circle cx="164" cy="122" r="8" fill="#1c263b" stroke="#b2ff00" stroke-width="2"/>
+                  <text x="160" y="126" fill="#fff" font-size="11" font-weight="700">4</text>
+                </svg>
+                <strong>Exercise 3.1: Digraph of R</strong>
+                <span><code>R = {(1,1), (1,2), (1,3), (2,1), (2,3), (4,4)}</code></span>
+              </div>
+
+              <div class="svg-card">
+                <svg viewBox="0 0 220 170" aria-label="Digraph for Figure 4">
+                  <defs>
+                    <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b2ff00"/>
+                    </marker>
+                  </defs>
+                  <path d="M 103 42 C 85 10, 135 10, 117 42" fill="none" stroke="#b2ff00" stroke-width="1.6" marker-end="url(#arr2)"/>
+                  <line x1="116" y1="56" x2="164" y2="124" stroke="#b2ff00" stroke-width="1.6" marker-end="url(#arr2)"/>
+                  <line x1="160" y1="132" x2="60" y2="132" stroke="#b2ff00" stroke-width="1.6" marker-end="url(#arr2)"/>
+                  <line x1="56" y1="124" x2="104" y2="56" stroke="#b2ff00" stroke-width="1.6" marker-end="url(#arr2)"/>
+                  <circle cx="110" cy="48" r="8" fill="#1c263b" stroke="#b2ff00" stroke-width="2"/>
+                  <text x="106" y="52" fill="#fff" font-size="11" font-weight="700">1</text>
+                  <circle cx="52" cy="132" r="8" fill="#1c263b" stroke="#00fff1" stroke-width="2"/>
+                  <text x="48" y="136" fill="#fff" font-size="11" font-weight="700">2</text>
+                  <circle cx="168" cy="132" r="8" fill="#1c263b" stroke="#00fff1" stroke-width="2"/>
+                  <text x="164" y="136" fill="#fff" font-size="11" font-weight="700">3</text>
+                </svg>
+                <strong>Exercise 3.2: Ordered Pairs from Fig. 4</strong>
+                <span><code>R = {(1,1), (1,3), (2,1), (3,2)}</code></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SECTION 4.3 ==================== -->
+      <article id="sec-4-3" class="topic-section searchable-block">
+        <div class="section-header">
+          <span class="sec-badge">4.3</span>
+          <h3>Properties of Relations</h3>
+        </div>
+
+        <div class="card searchable-item">
+          <div class="card-tag def">Master Comparison Table</div>
+          <h4>The Six Core Relation Properties on a Set <code>A</code></h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Property</th>
+                  <th>Formal Definition</th>
+                  <th>Matrix <code>M_R = [mᵢⱼ]</code></th>
+                  <th>Digraph &amp; Set Criteria</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Reflexive</strong></td>
+                  <td><code>∀a ∈ A, (a, a) ∈ R</code></td>
+                  <td>All main diagonal entries <code>mᵢᵢ = 1</code></td>
+                  <td>Loop at <strong>every</strong> vertex; <code>I_A ⊆ R</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Irreflexive</strong></td>
+                  <td><code>∀a ∈ A, (a, a) ∉ R</code></td>
+                  <td>All main diagonal entries <code>mᵢᵢ = 0</code></td>
+                  <td><strong>No</strong> vertex has a loop; <code>R ∩ I_A = ∅</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Symmetric</strong></td>
+                  <td><code>∀a∀b((a,b) ∈ R → (b,a) ∈ R)</code></td>
+                  <td><code>M_R = (M_R)ᵗ</code> (<code>mᵢⱼ = mⱼᵢ</code>)</td>
+                  <td>Every edge has a reverse edge; <code>R = R⁻¹</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Antisymmetric</strong></td>
+                  <td><code>∀a∀b(((a,b) ∈ R ∧ (b,a) ∈ R) → a = b)</code></td>
+                  <td><code>mᵢⱼ + mⱼᵢ ≤ 1</code> for all <code>i ≠ j</code></td>
+                  <td>No two distinct vertices have edges in both directions (loops allowed).</td>
+                </tr>
+                <tr>
+                  <td><strong>Asymmetric</strong></td>
+                  <td><code>∀a∀b((a,b) ∈ R → (b,a) ∉ R)</code></td>
+                  <td><code>mᵢᵢ = 0</code> and <code>mᵢⱼ + mⱼᵢ ≤ 1</code></td>
+                  <td>Antisymmetric <strong>and</strong> irreflexive (no reverse edges and no loops).</td>
+                </tr>
+                <tr>
+                  <td><strong>Transitive</strong></td>
+                  <td><code>∀a∀b∀c(((a,b) ∈ R ∧ (b,c) ∈ R) → (a,c) ∈ R)</code></td>
+                  <td><code>mᵢⱼ = 1 ∧ mⱼₖ = 1 ⇒ mᵢₖ = 1</code></td>
+                  <td>Every 2-step path has a direct shortcut edge; <code>Rⁿ ⊆ R</code> for all <code>n ≥ 1</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">
+            <strong>Key Distinctions:</strong> Neither antisymmetry nor asymmetry is the negation of symmetry. For example, <code>{(1,1), (2,2)}</code> is both symmetric and antisymmetric, and the empty relation <code>∅</code> is symmetric, antisymmetric, and asymmetric simultaneously.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag example">Key Examples (Slides 5–18)</div>
+            <h4>Testing Properties on Standard Relations</h4>
+            <ul class="clean-list compact">
+              <li><strong>"Divides" (<code>a | b</code>) on <code>ℤ⁺</code>:</strong> Reflexive (<code>a | a</code>), Antisymmetric (<code>a|b ∧ b|a ⇒ a=b</code>), Not symmetric (<code>1|2</code> but <code>2∤1</code>), and Transitive (<code>b=ak, c=bl ⇒ c=a(kl)</code>). <em>(Note: on <code>ℤ</code>, it is NOT reflexive since <code>0 ∤ 0</code>.)</em></li>
+              <li><strong><code>R = {(a, b) | a ≤ b}</code> on <code>ℤ</code>:</strong> Reflexive, antisymmetric, and transitive.</li>
+              <li><strong>On <code>A = {1, 2, 3}</code>:</strong><br />
+                • <code>{(1,1),(1,3),(2,2),(2,1),(3,3)}</code> → Reflexive<br />
+                • <code>{(1,2),(2,3),(3,1)}</code> → Irreflexive, asymmetric, antisymmetric, not transitive<br />
+                • <code>{(1,2),(2,1),(3,1)}</code> → Asymmetric? <strong>No</strong> (has <code>(1,2)</code> and <code>(2,1)</code>); Irreflexive.<br />
+                • <code>{(1,3)}</code> → Vacuously transitive, irreflexive, antisymmetric, asymmetric.</li>
+            </ul>
+          </div>
+
+          <div class="card exercise-card searchable-item">
+            <div class="card-header-flex">
+              <span class="card-tag exercise">Exercise (Section 4.3 — Slide 21, Fig. 9)</span>
+              <button class="reveal-btn">Hide Answer</button>
+            </div>
+            <h4>Classify Fig. 9: <code>R = {(a,a), (b,b), (c,c), (a,b), (b,c), (c,b), (c,a)}</code></h4>
+            <div class="solution-body">
+              <ul class="clean-list compact">
+                <li><strong>Reflexive:</strong> <span class="badge true">Yes</span> — loops exist at all vertices <code>a, b, c</code>.</li>
+                <li><strong>Symmetric:</strong> <span class="badge false">No</span> — <code>(a,b) ∈ R</code> but <code>(b,a) ∉ R</code>.</li>
+                <li><strong>Antisymmetric:</strong> <span class="badge false">No</span> — both <code>(b,c)</code> and <code>(c,b)</code> are in <code>R</code> with <code>b ≠ c</code>.</li>
+                <li><strong>Asymmetric:</strong> <span class="badge false">No</span> — has self-loops and bidirectional edges <code>(b,c), (c,b)</code> <em>(clarifying Slide 21's stray label)</em>.</li>
+                <li><strong>Transitive:</strong> <span class="badge false">No</span> — <code>(a,b) ∈ R</code> and <code>(b,c) ∈ R</code>, but <code>(a,c) ∉ R</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SECTION 4.4 ==================== -->
+      <article id="sec-4-4" class="topic-section searchable-block">
+        <div class="section-header">
+          <span class="sec-badge">4.4</span>
+          <h3>Closure of Relations</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag def">P-Closure Formulas &amp; Matrices</div>
+            <h4>Reflexive, Symmetric, and Transitive Closures</h4>
+            <p class="def-box">
+              <code>R₁</code> is the <strong><code>P</code>-closure</strong> of <code>R</code> on <code>A</code> iff: (1) <code>R₁</code> has property <code>P</code>, (2) <code>R ⊆ R₁</code>, and (3) for every relation <code>R'</code> with property <code>P</code> containing <code>R</code>, <code>R₁ ⊆ R'</code>.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Closure</th><th>Set Formula</th><th>Matrix &amp; Digraph Operation</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Reflexive <code>r(R)</code></strong></td>
+                    <td><code>R ∪ I_A</code></td>
+                    <td><code>M_{r(R)} = M_R ∨ Iₙ</code> (add loops to vertices without loops)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Symmetric <code>s(R)</code></strong></td>
+                    <td><code>R ∪ R⁻¹</code></td>
+                    <td><code>M_{s(R)} = M_R ∨ (M_R)ᵗ</code> (add reverse edge for every edge)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Transitive <code>t(R)</code></strong></td>
+                    <td><code>R∞ = ⋃_{i=1}^n Rⁱ</code> (<code>|A|=n</code>)</td>
+                    <td><code>M_{t(R)} = M_R ∨ M_R^{[2]} ∨ ... ∨ M_R^{[n]}</code> (add edge for every directed path)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag def">Warshall's Algorithm (Slides 17–19)</div>
+            <h4>Computing Transitive Closure in <code>O(n³)</code></h4>
+            <p class="note">Instead of computing <code>n</code> Boolean matrix powers, Warshall builds <code>W₀, W₁, ..., Wₙ</code> where <code>Wₖ[i, j] = 1</code> iff there is a path from <code>aᵢ</code> to <code>aⱼ</code> using only interior vertices from <code>{a₁, ..., aₖ}</code>:</p>
+            <div class="proof-box">
+              <code>W := M_R</code><br />
+              <code>for k := 1 to n</code><br />
+              <code>&nbsp;&nbsp;for i := 1 to n</code><br />
+              <code>&nbsp;&nbsp;&nbsp;&nbsp;for j := 1 to n</code><br />
+              <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;W[i, j] := W[i, j] ∨ (W[i, k] ∧ W[k, j])</code><br />
+              <code>return W</code> <span>// W = M_{t(R)}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Examples 1–4 & Slide 21 Exercise -->
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag example">Examples 1, 2, 3 &amp; 4</div>
+            <h4>Closure Worked Examples</h4>
+            <ul class="clean-list compact">
+              <li><strong>Examples 1–3:</strong> <code>A = {1,2,3,4,5}</code>, <code>R = {(1,2),(2,3),(3,5),(4,5),(5,3),(5,5)}</code>:<br />
+                • <code>r(R) = R ∪ {(1,1),(2,2),(3,3),(4,4)}</code><br />
+                • <code>s(R) = R ∪ {(2,1),(3,2),(5,4)}</code><br />
+                • <code>t(R) = {(1,2),(1,3),(1,5),(2,3),(2,5),(3,3),(3,5),(4,3),(4,5),(5,3),(5,5)}</code> <em>(Note: Slide 20 also includes <code>(1,3)</code> and <code>(4,5)</code> in <code>W₅</code>)</em>.</li>
+              <li><strong>Example 4:</strong> <code>X = {a,b,c}</code>, <code>R = {(a,b),(b,a),(c,c)}</code>:<br />
+                • <code>r(R) = t(R) = {(a,a),(a,b),(b,a),(b,b),(c,c)}</code><br />
+                • <code>s(R) = R</code> (already symmetric).</li>
+            </ul>
+          </div>
+
+          <div class="card exercise-card searchable-item">
+            <div class="card-header-flex">
+              <span class="card-tag exercise">Exercise (Section 4.4 — Slide 21)</span>
+              <button class="reveal-btn">Hide Answer</button>
+            </div>
+            <h4>Find <code>t(R)</code> on <code>A = {1, 2, 3, 4}</code> via Warshall's Algorithm</h4>
+            <p class="note">Initial matrix <code>W₀ = M_R = [[0,1,0,0], [0,0,0,1], [0,0,0,0], [1,0,1,0]]</code> (<code>R = {(1,2), (2,4), (4,1), (4,3)}</code>).</p>
+            <div class="solution-body">
+              <ul class="clean-list compact">
+                <li><strong><code>k = 1</code>:</strong> Row 4 has <code>W[4,1]=1</code>, copy row 1 into row 4 → <code>W₁ = [[0,1,0,0], [0,0,0,1], [0,0,0,0], [1,1,1,0]]</code></li>
+                <li><strong><code>k = 2</code>:</strong> Rows 1 &amp; 4 have <code>W[i,2]=1</code>, copy row 2 → <code>W₂ = [[0,1,0,1], [0,0,0,1], [0,0,0,0], [1,1,1,1]]</code></li>
+                <li><strong><code>k = 3</code>:</strong> Row 3 is all 0s → <code>W₃ = W₂</code></li>
+                <li><strong><code>k = 4</code>:</strong> Rows 1, 2, 4 have <code>W[i,4]=1</code>, copy row 4 → <code>W₄ = [[1,1,1,1], [1,1,1,1], [0,0,0,0], [1,1,1,1]]</code></li>
+                <li><strong>Result:</strong> <code>t(R) = ({1, 2, 4} × {1, 2, 3, 4})</code> (all pairs from 1, 2, 4 to 1, 2, 3, 4).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SECTION 4.5 ==================== -->
+      <article id="sec-4-5" class="topic-section searchable-block">
+        <div class="section-header">
+          <span class="sec-badge">4.5</span>
+          <h3>Equivalence Relations</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag def">Definitions 1 – 4</div>
+            <h4>Equivalence Relations, Equivalence Classes &amp; Quotient Sets</h4>
+            <ul class="clean-list compact">
+              <li><strong>Equivalence Relation (Definition 1):</strong> A relation <code>R</code> on <code>A</code> that is <strong>reflexive, symmetric, and transitive</strong> (e.g., equality <code>=</code>, triangle similarity, same age; <em>not</em> "friends" because friendship isn't transitive).</li>
+              <li><strong>Congruence Modulo <code>m</code> (Definition 2):</strong> For integer <code>m &gt; 1</code>, <code>R = {(a, b) | a ≡ b (mod m)}</code> (i.e., <code>m | (a - b)</code>) is an equivalence relation on <code>ℤ</code>.</li>
+              <li><strong>Equivalence Class (Definition 3):</strong> <code>[a]_R = {s ∈ A | (a, s) ∈ R}</code>.</li>
+              <li><strong>Quotient Set &amp; Partition (Definition 4):</strong> <code>A / R = {[x]_R | x ∈ A}</code> forms a <strong>partition</strong> of <code>A</code>:<br />
+                • Every class is nonempty (<code>a ∈ [a]_R</code>)<br />
+                • <code>(a, b) ∈ R ⇔ [a]_R = [b]_R</code><br />
+                • <code>(a, b) ∉ R ⇔ [a]_R ∩ [b]_R = ∅</code><br />
+                • <code>⋃_{x ∈ A} [x]_R = A</code>.</li>
+            </ul>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag example">Examples 1 – 5</div>
+            <h4>Congruence Modulo 3 &amp; Partition-Induced Relations</h4>
+            <ul class="clean-list compact">
+              <li><strong>Example 1:</strong> On <code>A = {1,2,3}</code>, <code>R = {(1,1),(1,2),(2,1),(2,2),(3,3)}</code> is an equivalence relation with classes <code>{1,2}</code> and <code>{3}</code>.</li>
+              <li><strong>Examples 2, 3, 4:</strong> On <code>A = {1, 2, ..., 8}</code> with <code>x ≡ y (mod 3)</code>:<br />
+                <code>[1]_R = {1, 4, 7}</code>, &nbsp;<code>[2]_R = {2, 5, 8}</code>, &nbsp;<code>[3]_R = {3, 6}</code><br />
+                Quotient set: <code>A / R = {[1]_R, [2]_R, [3]_R}</code>.</li>
+              <li><strong>Partition → Equivalence Relation (Example 5):</strong> Given partition <code>Π = {A₁, ..., Aₘ}</code>, <code>R = (A₁ × A₁) ∪ ... ∪ (Aₘ × Aₘ)</code>. For <code>{a, b, c}</code>:<br />
+                • <code>Π₁ = {{a,b,c}} ⇒ R₁ = {a,b,c} × {a,b,c}</code> (9 pairs)<br />
+                • <code>Π₂ = {{a}, {b,c}} ⇒ R₂ = {(a,a),(b,b),(b,c),(c,b),(c,c)}</code><br />
+                • <code>Π₃ = {{a,c}, {b}} ⇒ R₃ = {(a,a),(a,c),(c,a),(c,c),(b,b)}</code><br />
+                • <code>Π₄ = {{a,b}, {c}} ⇒ R₄ = {(a,a),(a,b),(b,a),(b,b),(c,c)}</code><br />
+                • <code>Π₅ = {{a}, {b}, {c}} ⇒ R₅ = {(a,a),(b,b),(c,c)}</code>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card exercise-card searchable-item">
+            <div class="card-header-flex">
+              <span class="card-tag exercise">Exercise 1 (Section 4.5 — Slide 6)</span>
+              <button class="reveal-btn">Hide Answer</button>
+            </div>
+            <h4>Which Digraph (a), (b), or (c) is an Equivalence Relation?</h4>
+            <div class="solution-body">
+              <p><strong>Graph (b)</strong> is an equivalence relation (two isolated cliques <code>{a,b}</code> and <code>{c,d}</code>, each reflexive, symmetric, and transitive).</p>
+              <p class="note"><strong>Why (a) and (c) fail:</strong> Graph (a) has edges <code>(a,b)</code> and <code>(b,c)</code> without <code>(a,c)</code>; Graph (c) has edges <code>(b,a)</code> and <code>(a,c)</code> without <code>(b,c)</code> — both violate transitivity.</p>
+            </div>
+          </div>
+
+          <div class="card exercise-card searchable-item">
+            <div class="card-header-flex">
+              <span class="card-tag exercise">Exercise 2 (Section 4.5 — Slide 16)</span>
+              <button class="reveal-btn">Hide Answer</button>
+            </div>
+            <h4>Is Each Collection a Partition of <code>{a, b, c, d, e, f, g}</code>?</h4>
+            <div class="solution-body">
+              <ol class="step-list">
+                <li><code>{a, b, c}, {d, f}, {e, g}</code> → <span class="badge true">YES</span> (pairwise disjoint and union equals the full set)</li>
+                <li><code>{d, e}, {a, c, d}, {g}, {h}</code> → <span class="badge false">NO</span> (<code>d</code> overlaps, <code>b, f</code> are missing, and <code>h</code> is outside the set)</li>
+                <li><code>{a, b, c}, {b, c, d, e}, {f, g}</code> → <span class="badge false">NO</span> (<code>b, c</code> appear in two blocks)</li>
+                <li><code>{a, c, e}, {d, f, g}</code> → <span class="badge false">NO</span> (element <code>b</code> is missing)</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SECTION 4.6 ==================== -->
+      <article id="sec-4-6" class="topic-section searchable-block">
+        <div class="section-header">
+          <span class="sec-badge">4.6</span>
+          <h3>Partial Orderings</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag def">Definition 1 &amp; Examples 1 – 4</div>
+            <h4>Posets and Hasse Diagram Construction</h4>
+            <p class="def-box">
+              A relation <code>R</code> on <code>S</code> is a <strong>partial ordering</strong> if it is <strong>reflexive, antisymmetric, and transitive</strong>. <code>(S, R)</code> (written <code>(S, ≼)</code>) is a <strong>poset</strong>.
+            </p>
+            <ul class="clean-list compact">
+              <li><strong>Examples 1–3 (Posets):</strong> <code>(ℤ, ≥)</code>, <code>(ℤ⁺, |)</code> (divisibility), and <code>(P(S), ⊆)</code>.</li>
+              <li><strong>Example 4 (Not a Poset):</strong> "is older than" on people fails reflexivity (no one is older than themselves).</li>
+              <li><strong>Building a Hasse Diagram (Helmut Hasse):</strong><br />
+                1) Remove all self-loops <code>(a, a)</code>.<br />
+                2) Remove transitive edges <code>(x, y)</code> whenever <code>∃z ∈ S</code> with <code>x ≺ z ≺ y</code> (keep only <strong>covering</strong> edges: <code>y</code> covers <code>x</code>).<br />
+                3) Draw <code>y</code> above <code>x</code> whenever <code>x ≺ y</code> and remove arrowheads.</li>
+            </ul>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag def">Definitions 2 – 9</div>
+            <h4>Eight Important Elements in a Poset <code>(S, ≼)</code></h4>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Element</th><th>Definition</th><th>Unique?</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Maximal</strong></td><td>No <code>b ∈ S</code> with <code>a ≺ b</code> ("top" vertices)</td><td>No (can be many)</td></tr>
+                  <tr><td><strong>Minimal</strong></td><td>No <code>b ∈ S</code> with <code>b ≺ a</code> ("bottom" vertices)</td><td>No (can be many)</td></tr>
+                  <tr><td><strong>Greatest</strong></td><td><code>b ≼ a</code> for all <code>b ∈ S</code></td><td>Yes, if it exists</td></tr>
+                  <tr><td><strong>Least</strong></td><td><code>a ≼ b</code> for all <code>b ∈ S</code></td><td>Yes, if it exists</td></tr>
+                  <tr><td><strong>Upper bound of <code>A</code></strong></td><td><code>u ∈ S</code> such that <code>a ≼ u</code> for all <code>a ∈ A</code></td><td>No</td></tr>
+                  <tr><td><strong>Lower bound of <code>A</code></strong></td><td><code>v ∈ S</code> such that <code>v ≼ a</code> for all <code>a ∈ A</code></td><td>No</td></tr>
+                  <tr><td><strong><code>lub(A)</code></strong></td><td>Upper bound <code>x</code> with <code>x ≼ z</code> for all upper bounds <code>z</code></td><td>Yes, if it exists</td></tr>
+                  <tr><td><strong><code>glb(A)</code></strong></td><td>Lower bound <code>y</code> with <code>z ≼ y</code> for all lower bounds <code>z</code></td><td>Yes, if it exists</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hasse Diagrams for Example 5, Exercise 1, Example 6 -->
+        <div class="card searchable-item">
+          <div class="card-tag example">Example 5, Exercise 1 &amp; Example 6</div>
+          <h4>Classic Hasse Diagrams</h4>
+          <div class="svg-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+            <div class="svg-card">
+              <svg viewBox="0 0 200 180">
+                <line x1="100" y1="160" x2="60" y2="120" stroke="#00fff1" stroke-width="1.5"/>
+                <line x1="100" y1="160" x2="140" y2="120" stroke="#00fff1" stroke-width="1.5"/>
+                <line x1="60" y1="120" x2="40" y2="80" stroke="#00fff1" stroke-width="1.5"/>
+                <line x1="60" y1="120" x2="110" y2="80" stroke="#00fff1" stroke-width="1.5"/>
+                <line x1="140" y1="120" x2="110" y2="80" stroke="#00fff1" stroke-width="1.5"/>
+                <line x1="40" y1="80" x2="40" y2="40" stroke="#00fff1" stroke-width="1.5"/>
+                <line x1="40" y1="80" x2="110" y2="40" stroke="#00fff1" stroke-width="1.5"/>
+                <line x1="110" y1="80" x2="110" y2="40" stroke="#00fff1" stroke-width="1.5"/>
+                <line x1="40" y1="40" x2="80" y2="14" stroke="#00fff1" stroke-width="1.5"/>
+                <line x1="110" y1="40" x2="80" y2="14" stroke="#00fff1" stroke-width="1.5"/>
+                <circle cx="80" cy="14" r="4" fill="#b2ff00"/><text x="88" y="18" fill="#fff" font-size="11">24</text>
+                <circle cx="40" cy="40" r="4" fill="#00fff1"/><text x="22" y="44" fill="#fff" font-size="11">8</text>
+                <circle cx="110" cy="40" r="4" fill="#00fff1"/><text x="118" y="44" fill="#fff" font-size="11">12</text>
+                <circle cx="40" cy="80" r="4" fill="#00fff1"/><text x="22" y="84" fill="#fff" font-size="11">4</text>
+                <circle cx="110" cy="80" r="4" fill="#00fff1"/><text x="118" y="84" fill="#fff" font-size="11">6</text>
+                <circle cx="60" cy="120" r="4" fill="#00fff1"/><text x="44" y="124" fill="#fff" font-size="11">2</text>
+                <circle cx="140" cy="120" r="4" fill="#00fff1"/><text x="148" y="124" fill="#fff" font-size="11">3</text>
+                <circle cx="100" cy="160" r="4" fill="#b2ff00"/><text x="108" y="164" fill="#fff" font-size="11">1</text>
+              </svg>
+              <strong>Example 5: Divisors of 24</strong>
+              <span>Greatest: <code>24</code> • Least: <code>1</code></span>
+            </div>
+
+            <div class="svg-card">
+              <svg viewBox="0 0 200 180">
+                <line x1="100" y1="164" x2="45" y2="122" stroke="#b2ff00" stroke-width="1.5"/>
+                <line x1="100" y1="164" x2="100" y2="122" stroke="#b2ff00" stroke-width="1.5"/>
+                <line x1="100" y1="164" x2="155" y2="122" stroke="#b2ff00" stroke-width="1.5"/>
+                <line x1="45" y1="122" x2="45" y2="66" stroke="#b2ff00" stroke-width="1.5"/>
+                <line x1="45" y1="122" x2="100" y2="66" stroke="#b2ff00" stroke-width="1.5"/>
+                <line x1="100" y1="122" x2="45" y2="66" stroke="#b2ff00" stroke-width="1.5"/>
+                <line x1="100" y1="122" x2="155" y2="66" stroke="#b2ff00" stroke-width="1.5"/>
+                <line x1="155" y1="122" x2="100" y2="66" stroke="#b2ff00" stroke-width="1.5"/>
+                <line x1="155" y1="122" x2="155" y2="66" stroke="#b2ff00" stroke-width="1.5"/>
+                <line x1="45" y1="66" x2="100" y2="20" stroke="#b2ff00" stroke-width="1.5"/>
+                <line x1="100" y1="66" x2="100" y2="20" stroke="#b2ff00" stroke-width="1.5"/>
+                <line x1="155" y1="66" x2="100" y2="20" stroke="#b2ff00" stroke-width="1.5"/>
+                <circle cx="100" cy="20" r="4" fill="#b2ff00"/><text x="76" y="13" fill="#fff" font-size="10">{a,b,c}</text>
+                <circle cx="45" cy="66" r="4" fill="#00fff1"/><text x="12" y="69" fill="#fff" font-size="10">{a,c}</text>
+                <circle cx="100" cy="66" r="4" fill="#00fff1"/><text x="106" y="69" fill="#fff" font-size="10">{a,b}</text>
+                <circle cx="155" cy="66" r="4" fill="#00fff1"/><text x="161" y="69" fill="#fff" font-size="10">{b,c}</text>
+                <circle cx="45" cy="122" r="4" fill="#00fff1"/><text x="22" y="125" fill="#fff" font-size="10">{a}</text>
+                <circle cx="100" cy="122" r="4" fill="#00fff1"/><text x="106" y="125" fill="#fff" font-size="10">{c}</text>
+                <circle cx="155" cy="122" r="4" fill="#00fff1"/><text x="161" y="125" fill="#fff" font-size="10">{b}</text>
+                <circle cx="100" cy="164" r="4" fill="#b2ff00"/><text x="108" y="167" fill="#fff" font-size="11">∅</text>
+              </svg>
+              <strong>Exercise 1: <code>(P({a,b,c}), ⊆)</code></strong>
+              <span>Greatest: <code>{a,b,c}</code> • Least: <code>∅</code></span>
+            </div>
+
+            <div class="svg-card">
+              <svg viewBox="0 0 200 180">
+                <line x1="45" y1="150" x2="45" y2="90" stroke="#00fff1" stroke-width="1.5"/>
+                <line x1="45" y1="150" x2="105" y2="90" stroke="#00fff1" stroke-width="1.5"/>
+                <line x1="105" y1="150" x2="105" y2="90" stroke="#00fff1" stroke-width="1.5"/>
+                <line x1="105" y1="150" x2="165" y2="90" stroke="#00fff1" stroke-width="1.5"/>
+                <line x1="45" y1="90" x2="45" y2="30" stroke="#00fff1" stroke-width="1.5"/>
+                <line x1="45" y1="90" x2="105" y2="30" stroke="#00fff1" stroke-width="1.5"/>
+                <line x1="105" y1="90" x2="105" y2="30" stroke="#00fff1" stroke-width="1.5"/>
+                <circle cx="45" cy="30" r="4" fill="#b2ff00"/><text x="53" y="34" fill="#fff" font-size="11">12</text>
+                <circle cx="105" cy="30" r="4" fill="#b2ff00"/><text x="113" y="34" fill="#fff" font-size="11">20</text>
+                <circle cx="45" cy="90" r="4" fill="#00fff1"/><text x="53" y="94" fill="#fff" font-size="11">4</text>
+                <circle cx="105" cy="90" r="4" fill="#00fff1"/><text x="113" y="94" fill="#fff" font-size="11">10</text>
+                <circle cx="165" cy="90" r="4" fill="#b2ff00"/><text x="173" y="94" fill="#fff" font-size="11">25</text>
+                <circle cx="45" cy="150" r="4" fill="#00fff1"/><text x="53" y="154" fill="#fff" font-size="11">2</text>
+                <circle cx="105" cy="150" r="4" fill="#00fff1"/><text x="113" y="154" fill="#fff" font-size="11">5</text>
+              </svg>
+              <strong>Example 6: <code>({2,4,5,10,12,20,25}, |)</code></strong>
+              <span>Maximal: <code>12, 20, 25</code> • Minimal: <code>2, 5</code></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exercise 2, Bounds Examples, and Exercise 3 -->
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag example">Exercise 2 &amp; Bounds Examples (Slides 20–25)</div>
+            <h4>Greatest/Least Elements &amp; Upper/Lower Bounds</h4>
+            <ul class="clean-list compact">
+              <li><strong>Exercise 2 (4 Poset Diagrams):</strong><br />
+                • <strong>(a)</strong> Least: <code>a</code>; Greatest: <strong>none</strong> (<code>c, d</code> incomparable)<br />
+                • <strong>(b)</strong> Least: <strong>none</strong> (<code>a, b</code>); Greatest: <strong>none</strong> (<code>c, d</code>)<br />
+                • <strong>(c)</strong> Least: <strong>none</strong> (<code>a, b</code>); Greatest: <code>d</code><br />
+                • <strong>(d)</strong> Least: <code>a</code>; Greatest: <code>d</code>.</li>
+              <li><strong>Bounds on Poset <code>{a,b,c,d,e,f,g,h,j}</code> (Slides 22–25):</strong><br />
+                • Upper bounds of <code>{a, b, c}</code>: <code>e, f, j, h</code>; Lower bound: <code>a</code><br />
+                • Upper bounds of <code>{j, h}</code>: <strong>none</strong>; Lower bounds: <code>a, b, c, d, e, f</code><br />
+                • Upper bounds of <code>{a, c, d, f}</code>: <code>f, h, j</code>; Lower bound: <code>a</code><br />
+                • For <code>{b, d, g}</code>: upper bounds are <code>g, h ⇒ lub = g</code>; lower bounds are <code>a, b ⇒ glb = b</code>.</li>
+            </ul>
+          </div>
+
+          <div class="card exercise-card searchable-item">
+            <div class="card-header-flex">
+              <span class="card-tag exercise">Exercise 3 (Section 4.6 — Slides 26–27)</span>
+              <button class="reveal-btn">Hide Answer</button>
+            </div>
+            <h4>Divisibility Poset on <code>A = {1, 2, ..., 12}</code> for Subsets <code>B, C, D</code></h4>
+            <div class="solution-body">
+              <div class="table-wrap">
+                <table class="mini-tt">
+                  <thead>
+                    <tr>
+                      <th>Subset</th>
+                      <th>Minimal</th>
+                      <th>Maximal</th>
+                      <th>Least</th>
+                      <th>Greatest</th>
+                      <th>Upper Bnds</th>
+                      <th>Lower Bnds</th>
+                      <th>lub</th>
+                      <th>glb</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>B = {2, 4, 6}</code></td>
+                      <td><code>2</code></td>
+                      <td><code>4, 6</code></td>
+                      <td><code>2</code></td>
+                      <td>none</td>
+                      <td><code>12</code></td>
+                      <td><code>2, 1</code></td>
+                      <td><code>12</code></td>
+                      <td><code>2</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>C = {4, 6, 9}</code></td>
+                      <td><code>4, 6, 9</code></td>
+                      <td><code>4, 6, 9</code></td>
+                      <td>none</td>
+                      <td>none</td>
+                      <td>none</td>
+                      <td><code>1</code></td>
+                      <td>none</td>
+                      <td><code>1</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>D = {1, 2, 5, 10}</code></td>
+                      <td><code>1</code></td>
+                      <td><code>10</code></td>
+                      <td><code>1</code></td>
+                      <td><code>10</code></td>
+                      <td><code>10</code></td>
+                      <td><code>1</code></td>
+                      <td><code>10</code></td>
+                      <td><code>1</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== INTERACTIVE RELATION & WARSHALL ANALYZER ==================== -->
+      <article id="relation-sandbox" class="topic-section">
+        <div class="section-header">
+          <span class="sec-badge">⚡</span>
+          <h3>Interactive Relation Properties &amp; Warshall Closure Analyzer</h3>
+        </div>
+        <div class="card sandbox-card">
+          <p>Enter elements of set <code>A</code> and ordered pairs of relation <code>R</code> to check all 6 properties, classification (Equivalence Relation / Poset), and compute <code>r(R)</code>, <code>s(R)</code>, and <code>t(R)</code> via Warshall's Algorithm.</p>
+          <div class="sandbox-controls">
+            <input type="text" id="relSetInput" value="1, 2, 3, 4" placeholder="Set A (comma-separated), e.g., 1, 2, 3, 4" />
+            <input type="text" id="relPairsInput" value="(1,2), (2,4), (4,1), (4,3)" placeholder="Pairs in R, e.g., (1,2), (2,4), (4,1)" />
+            <button id="analyzeRelBtn" class="action-btn accent">Analyze Relation</button>
+          </div>
+          <div class="preset-chips">
+            <button class="rel-chip" data-set="1, 2, 3, 4" data-pairs="(1,2), (2,4), (4,1), (4,3)">Sec 4.4 Warshall Exercise</button>
+            <button class="rel-chip" data-set="1, 2, 3" data-pairs="(1,1), (1,2), (2,1), (2,2), (3,3)">Sec 4.5 Ex 1 (Equivalence)</button>
+            <button class="rel-chip" data-set="a, b, c" data-pairs="(a,a), (b,b), (c,c), (a,b), (b,c), (c,b), (c,a)">Sec 4.3 Fig. 9</button>
+            <button class="rel-chip" data-set="1, 2, 3, 4" data-pairs="(1,1),(2,2),(3,3),(4,4),(1,2),(1,3),(1,4),(2,4)">Poset Example</button>
+          </div>
+          <div id="relOutput"></div>
+        </div>
+      </article>
+
+      <!-- Bottom Chapter Pagination -->
+      <nav class="chapter-pager" aria-label="Chapter Navigation">
+        <a href="chapter3.html" class="pager-btn">← Previous: Chapter 3 (Set Theory)</a>
+        <a href="index.html" class="pager-btn">⌂ Main Course Index</a>
+        <a href="chapter5.html" class="pager-btn next">Next: Chapter 5 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      function parsePairs(str) {
+        const matches = [...str.matchAll(/\(\s*([^,()]+?)\s*,\s*([^,()]+?)\s*\)/g)];
+        return matches.map((m) => [m[1].trim(), m[2].trim()]);
+      }
+
+      function renderMatrixHTML(mat) {
+        return `<div class="matrix-box">${mat
+          .map((row) => `<div class="matrix-row">${row.map((v) => `<span>${v}</span>`).join("")}</div>`)
+          .join("")}</div>`;
+      }
+
+      function formatPairs(pairs) {
+        return pairs.length ? `{ ${pairs.map(([x, y]) => `(${x}, ${y})`).join(", ")} }` : "∅";
+      }
+
+      function analyzeRelation() {
+        const elems = Array.from(
+          new Set(
+            document
+              .getElementById("relSetInput")
+              .value.split(",")
+              .map((s) => s.trim())
+              .filter(Boolean)
+          )
+        );
+        const rawPairs = parsePairs(document.getElementById("relPairsInput").value);
+        const n = elems.length;
+        const idxMap = Object.fromEntries(elems.map((e, i) => [e, i]));
+
+        if (n === 0 || n > 10) {
+          document.getElementById("relOutput").innerHTML =
+            `<p class="sandbox-status"><span class="badge false">Error</span> &nbsp;Enter 1 to 10 elements in Set A.</p>`;
+          return;
+        }
+
+        const M = Array.from({ length: n }, () => Array(n).fill(0));
+        rawPairs.forEach(([a, b]) => {
+          if (a in idxMap && b in idxMap) {
+            M[idxMap[a]][idxMap[b]] = 1;
+          }
+        });
+
+        let reflexive = true,
+          irreflexive = true,
+          symmetric = true,
+          antisymmetric = true,
+          asymmetric = true,
+          transitive = true;
+
+        for (let i = 0; i < n; i++) {
+          if (M[i][i] === 0) reflexive = false;
+          if (M[i][i] === 1) {
+            irreflexive = false;
+            asymmetric = false;
+          }
+          for (let j = 0; j < n; j++) {
+            if (M[i][j] !== M[j][i]) symmetric = false;
+            if (i !== j && M[i][j] === 1 && M[j][i] === 1) {
+              antisymmetric = false;
+              asymmetric = false;
+            }
+            if (M[i][j] === 1) {
+              for (let k = 0; k < n; k++) {
+                if (M[j][k] === 1 && M[i][k] === 0) transitive = false;
+              }
+            }
+          }
+        }
+
+        const isEquiv = reflexive && symmetric && transitive;
+        const isPoset = reflexive && antisymmetric && transitive;
+
+        // Closures
+        const rMat = M.map((row, i) => row.map((v, j) => (i === j ? 1 : v)));
+        const sMat = M.map((row, i) => row.map((v, j) => (v || M[j][i] ? 1 : 0)));
+        const tMat = M.map((row) => [...row]);
+        for (let k = 0; k < n; k++) {
+          for (let i = 0; i < n; i++) {
+            for (let j = 0; j < n; j++) {
+              if (tMat[i][k] && tMat[k][j]) tMat[i][j] = 1;
+            }
+          }
+        }
+
+        const matToPairs = (mat) => {
+          const out = [];
+          for (let i = 0; i < n; i++) {
+            for (let j = 0; j < n; j++) {
+              if (mat[i][j]) out.push([elems[i], elems[j]]);
+            }
+          }
+          return out;
+        };
+
+        const badge = (label, ok) =>
+          `<span class="badge ${ok ? "true" : "false"}">${ok ? "✓" : "✕"} ${label}</span>`;
+
+        document.getElementById("relOutput").innerHTML = `
+          <div class="prop-pills">
+            ${badge("Reflexive", reflexive)}
+            ${badge("Irreflexive", irreflexive)}
+            ${badge("Symmetric", symmetric)}
+            ${badge("Antisymmetric", antisymmetric)}
+            ${badge("Asymmetric", asymmetric)}
+            ${badge("Transitive", transitive)}
+            ${badge("Equivalence Relation", isEquiv)}
+            ${badge("Partial Order (Poset)", isPoset)}
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Representation / Closure</th><th>Matrix</th><th>Ordered Pairs</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Original <code>R</code></strong></td><td>${renderMatrixHTML(M)}</td><td><code>${formatPairs(matToPairs(M))}</code></td></tr>
+                <tr><td><strong>Reflexive Closure <code>r(R)</code></strong></td><td>${renderMatrixHTML(rMat)}</td><td><code>${formatPairs(matToPairs(rMat))}</code></td></tr>
+                <tr><td><strong>Symmetric Closure <code>s(R)</code></strong></td><td>${renderMatrixHTML(sMat)}</td><td><code>${formatPairs(matToPairs(sMat))}</code></td></tr>
+                <tr><td><strong>Transitive Closure <code>t(R)</code> (Warshall)</strong></td><td>${renderMatrixHTML(tMat)}</td><td><code>${formatPairs(matToPairs(tMat))}</code></td></tr>
+              </tbody>
+            </table>
+          </div>`;
+      }
+
+      document.getElementById("analyzeRelBtn").addEventListener("click", analyzeRelation);
+      document.querySelectorAll(".rel-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          document.getElementById("relSetInput").value = chip.dataset.set;
+          document.getElementById("relPairsInput").value = chip.dataset.pairs;
+          analyzeRelation();
+        });
+      });
+
+      analyzeRelation();
+    });
+  </script>
+</body>
+</html>

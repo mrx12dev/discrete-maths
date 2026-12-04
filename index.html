@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discrete Mathematics by MRX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .chapter-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+      margin-top: 1.25rem;
+    }
+    .hub-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .hub-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 255, 241, 0.38);
+    }
+    .hub-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.65rem;
+    }
+    .hub-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0b0e14;
+      background: var(--accent-lime);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+    .hub-status {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      background: rgba(0, 255, 241, 0.1);
+      border: 1px solid rgba(0, 255, 241, 0.28);
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+    }
+    .hub-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 0.45rem;
+      color: var(--text-primary);
+    }
+    .hub-card p {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.9rem;
+    }
+    .hub-topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.05rem;
+    }
+    .hub-topics span {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 0.18rem 0.5rem;
+    }
+    .hub-open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      width: 100%;
+      padding: 0.62rem 1rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: 0.18s ease;
+    }
+    .hub-card:hover .hub-open-btn {
+      background: var(--accent-lime);
+      color: #0b0e14;
+      border-color: var(--accent-lime);
+    }
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.1rem;
+    }
+    .stat-tile {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.95rem;
+    }
+    .stat-tile strong {
+      display: block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1.15rem;
+      color: var(--accent-lime);
+    }
+    .stat-tile span {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+    @media (max-width: 860px) {
+      .chapter-cards-grid,
+      .stats-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-page="index">
+  <div class="app-shell">
+    <!-- Shared Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="brand">
+        <div class="brand-badge">DM</div>
+        <div>
+          <h1>Discrete Math</h1>
+          <p>Course Index (Ch 1–6)</p>
+        </div>
+      </a>
+
+      <div class="nav-group-label">Navigation</div>
+      <nav class="chapter-nav" aria-label="Course Chapters">
+        <a href="index.html" class="chapter-link active" data-nav="index">
+          <span class="ch-num">⌂</span>
+          <span class="ch-info">
+            <strong>Main Index</strong>
+            <small>All 6 Chapters Complete</small>
+          </span>
+        </a>
+
+        <a href="chapter1.html" class="chapter-link" data-nav="1">
+          <span class="ch-num">01</span>
+          <span class="ch-info">
+            <strong>Propositional Logic</strong>
+            <small>4 Sections • Complete</small>
+          </span>
+          <span class="status-dot ready" data-dot="1"></span>
+        </a>
+
+        <a href="chapter2.html" class="chapter-link" data-nav="2">
+          <span class="ch-num">02</span>
+          <span class="ch-info">
+            <strong>Predicate Logic</strong>
+            <small>4 Sections • Complete</small>
+          </span>
+          <span class="status-dot ready" data-dot="2"></span>
+        </a>
+
+        <a href="chapter3.html" class="chapter-link" data-nav="3">
+          <span class="ch-num">03</span>
+          <span class="ch-info">
+            <strong>Set Theory</strong>
+            <small>3 Sections • Complete</small>
+          </span>
+          <span class="status-dot ready" data-dot="3"></span>
+        </a>
+
+        <a href="chapter4.html" class="chapter-link" data-nav="4">
+          <span class="ch-num">04</span>
+          <span class="ch-info">
+            <strong>Relations</strong>
+            <small>6 Sections • Complete</small>
+          </span>
+          <span class="status-dot ready" data-dot="4"></span>
+        </a>
+
+        <a href="chapter5.html" class="chapter-link" data-nav="5">
+          <span class="ch-num">05</span>
+          <span class="ch-info">
+            <strong>Graphs</strong>
+            <small>4 Sections • Complete</small>
+          </span>
+          <span class="status-dot ready" data-dot="5"></span>
+        </a>
+
+        <a href="chapter6.html" class="chapter-link" data-nav="6">
+          <span class="ch-num">06</span>
+          <span class="ch-info">
+            <strong>Algebra Structures</strong>
+            <small>4 Sections • Complete</small>
+          </span>
+          <span class="status-dot ready" data-dot="6"></span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="legend-card">
+          <p class="legend-title">Study Tools Included</p>
+          <ul>
+            <li><strong>Live Search:</strong> Filter definitions &amp; proofs</li>
+            <li><strong>Practice Mode:</strong> Hide/reveal all answers</li>
+            <li><strong>Interactive Labs:</strong> Truth tables, Sets, Warshall, Euler, &amp; Modular Rings</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Index Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="searchInput" placeholder="Filter chapters by topic (e.g., truth tables, quantifiers, power sets, Warshall, Euler, rings)..." />
+          <button id="clearSearchBtn" class="clear-btn" title="Clear search">✕</button>
+        </div>
+      </header>
+
+      <div class="chapter-hero">
+        <div class="hero-tag">Dalian Polytechnic University • Discrete Mathematics</div>
+        <h2>Complete Course Study Hub (Chapters 1 – 6)</h2>
+        <p>
+          Structured lecture extractions, complete truth tables, matrix representations, solved exercises, and interactive verification sandboxes across all six course chapters.
+        </p>
+
+        <div class="stats-strip">
+          <div class="stat-tile">
+            <strong>06 / 06</strong>
+            <span>Chapters Complete</span>
+          </div>
+          <div class="stat-tile">
+            <strong>25</strong>
+            <span>Course Sections</span>
+          </div>
+          <div class="stat-tile">
+            <strong>05</strong>
+            <span>Interactive Calculators</span>
+          </div>
+          <div class="stat-tile">
+            <strong>100%</strong>
+            <span>Exercises Solved</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="chapter-cards-grid">
+        <!-- Chapter 1 -->
+        <article class="hub-card searchable-item">
+          <div>
+            <div class="hub-card-top">
+              <span class="hub-num">CHAPTER 01</span>
+              <span class="hub-status">✓ Complete • 4 Sections</span>
+            </div>
+            <h3>Propositional Logic</h3>
+            <p>Propositions, logical connectives, truth tables, tautologies &amp; logical equivalences, normal forms (DNF/CNF, PDNF/PCNF), and rules of inference.</p>
+            <div class="hub-topics">
+              <span>1.1 Propositions</span>
+              <span>1.2 Equivalences</span>
+              <span>1.3 Normal Forms</span>
+              <span>1.4 Inference</span>
+              <span>⚡ Truth Table Lab</span>
+            </div>
+          </div>
+          <a href="chapter1.html" class="hub-open-btn">Open Chapter 1 →</a>
+        </article>
+
+        <!-- Chapter 2 -->
+        <article class="hub-card searchable-item">
+          <div>
+            <div class="hub-card-top">
+              <span class="hub-num">CHAPTER 02</span>
+              <span class="hub-status">✓ Complete • 4 Sections</span>
+            </div>
+            <h3>Predicate Logic</h3>
+            <p>Predicates &amp; propositional functions, universal/existential quantifiers, nested quantifiers, De Morgan's quantifier laws, and formal predicate proofs.</p>
+            <div class="hub-topics">
+              <span>2.1 Predicates</span>
+              <span>2.2 Quantifiers</span>
+              <span>2.3 Equivalences</span>
+              <span>2.4 Predicate Inference</span>
+            </div>
+          </div>
+          <a href="chapter2.html" class="hub-open-btn">Open Chapter 2 →</a>
+        </article>
+
+        <!-- Chapter 3 -->
+        <article class="hub-card searchable-item">
+          <div>
+            <div class="hub-card-top">
+              <span class="hub-num">CHAPTER 03</span>
+              <span class="hub-status">✓ Complete • 3 Sections</span>
+            </div>
+            <h3>Set Theory</h3>
+            <p>Set builder notation, subsets &amp; power sets, Cartesian products, union/intersection/difference/symmetric difference, Venn diagrams, and set identities.</p>
+            <div class="hub-topics">
+              <span>3.1 Basic Concepts</span>
+              <span>3.2 Set Operations</span>
+              <span>3.3 Set Identities</span>
+              <span>⚡ Set Calculator</span>
+            </div>
+          </div>
+          <a href="chapter3.html" class="hub-open-btn">Open Chapter 3 →</a>
+        </article>
+
+        <!-- Chapter 4 -->
+        <article class="hub-card searchable-item">
+          <div>
+            <div class="hub-card-top">
+              <span class="hub-num">CHAPTER 04</span>
+              <span class="hub-status">✓ Complete • 6 Sections</span>
+            </div>
+            <h3>Relations</h3>
+            <p>Binary relations &amp; composition, zero-one matrices &amp; digraphs, reflexive/symmetric/transitive properties, Warshall's algorithm, equivalence partitions, and Hasse diagrams.</p>
+            <div class="hub-topics">
+              <span>4.1–4.3 Matrices &amp; Props</span>
+              <span>4.4 Warshall</span>
+              <span>4.5 Equivalence</span>
+              <span>4.6 Posets</span>
+              <span>⚡ Warshall Lab</span>
+            </div>
+          </div>
+          <a href="chapter4.html" class="hub-open-btn">Open Chapter 4 →</a>
+        </article>
+
+        <!-- Chapter 5 -->
+        <article class="hub-card searchable-item">
+          <div>
+            <div class="hub-card-top">
+              <span class="hub-num">CHAPTER 05</span>
+              <span class="hub-status">✓ Complete • 4 Sections</span>
+            </div>
+            <h3>Graphs</h3>
+            <p>Simple/multigraphs/pseudographs, Handshaking Theorem, adjacency &amp; incidence matrices, counting walks via <code>Aᵏ</code>, Hierholzer's Euler circuits, and Hamilton graphs.</p>
+            <div class="hub-topics">
+              <span>5.1 Terminology</span>
+              <span>5.2 Matrices</span>
+              <span>5.3 Connectivity</span>
+              <span>5.4 Euler &amp; Hamilton</span>
+              <span>⚡ Graph Lab</span>
+            </div>
+          </div>
+          <a href="chapter5.html" class="hub-open-btn">Open Chapter 5 →</a>
+        </article>
+
+        <!-- Chapter 6 -->
+        <article class="hub-card searchable-item">
+          <div>
+            <div class="hub-card-top">
+              <span class="hub-num">CHAPTER 06</span>
+              <span class="hub-status">✓ Complete • 4 Sections</span>
+            </div>
+            <h3>Algebra Structures</h3>
+            <p>Binary &amp; unary operations, Cayley tables, semigroups &amp; subsemigroups, groups, rings &amp; fields, modular arithmetic <code>⟨ℤₙ, ⊕, ⊗⟩</code>, and Boolean algebras.</p>
+            <div class="hub-topics">
+              <span>6.1 Operations</span>
+              <span>6.2 Groups</span>
+              <span>6.3 Rings &amp; Fields</span>
+              <span>6.4 Boolean Algebras</span>
+              <span>⚡ ℤₙ Analyzer</span>
+            </div>
+          </div>
+          <a href="chapter6.html" class="hub-open-btn">Open Chapter 6 →</a>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

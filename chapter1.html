@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 1: Propositional Logic — Discrete Mathematics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="1">
+  <div class="app-shell">
+    <!-- Shared Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="brand">
+        <div class="brand-badge">DM</div>
+        <div>
+          <h1>Discrete Math</h1>
+          <p>Course Index (Ch 1–6)</p>
+        </div>
+      </a>
+
+      <div class="nav-group-label">Navigation</div>
+      <nav class="chapter-nav" aria-label="Course Chapters">
+        <a href="index.html" class="chapter-link" data-nav="index">
+          <span class="ch-num">⌂</span>
+          <span class="ch-info">
+            <strong>Main Index</strong>
+            <small>Back to All Chapters</small>
+          </span>
+        </a>
+
+        <a href="chapter1.html" class="chapter-link active" data-nav="1">
+          <span class="ch-num">01</span>
+          <span class="ch-info">
+            <strong>Propositional Logic</strong>
+            <small>4 Sections • Complete</small>
+          </span>
+          <span class="status-dot ready" data-dot="1"></span>
+        </a>
+
+        <a href="chapter2.html" class="chapter-link" data-nav="2">
+          <span class="ch-num">02</span>
+          <span class="ch-info">
+            <strong>Predicate Logic</strong>
+            <small>Next Chapter</small>
+          </span>
+          <span class="status-dot pending" data-dot="2"></span>
+        </a>
+
+        <a href="chapter3.html" class="chapter-link" data-nav="3">
+          <span class="ch-num">03</span>
+          <span class="ch-info">
+            <strong>Chapter 3</strong>
+            <small>Pending Upload</small>
+          </span>
+          <span class="status-dot pending" data-dot="3"></span>
+        </a>
+
+        <a href="chapter4.html" class="chapter-link" data-nav="4">
+          <span class="ch-num">04</span>
+          <span class="ch-info">
+            <strong>Chapter 4</strong>
+            <small>Pending Upload</small>
+          </span>
+          <span class="status-dot pending" data-dot="4"></span>
+        </a>
+
+        <a href="chapter5.html" class="chapter-link" data-nav="5">
+          <span class="ch-num">05</span>
+          <span class="ch-info">
+            <strong>Chapter 5</strong>
+            <small>Pending Upload</small>
+          </span>
+          <span class="status-dot pending" data-dot="5"></span>
+        </a>
+
+        <a href="chapter6.html" class="chapter-link" data-nav="6">
+          <span class="ch-num">06</span>
+          <span class="ch-info">
+            <strong>Chapter 6</strong>
+            <small>Pending Upload</small>
+          </span>
+          <span class="status-dot pending" data-dot="6"></span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="legend-card">
+          <p class="legend-title">Proof Notation (离散数学)</p>
+          <ul>
+            <li><code>P</code> — Premise</li>
+            <li><code>T</code> — Rule / Law Applied</li>
+            <li><code>E</code> — Logical Equivalence</li>
+            <li><code>I</code> — Rule of Inference</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Chapter 1 Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="searchInput" placeholder="Filter Chapter 1 definitions, laws, rules, examples, or exercises..." />
+          <button id="clearSearchBtn" class="clear-btn" title="Clear search">✕</button>
+        </div>
+        <div class="topbar-actions">
+          <button id="toggleAnswersBtn" class="action-btn accent">
+            Practice Mode: Hide Solutions
+          </button>
+        </div>
+      </header>
+
+      <div class="chapter-hero">
+        <div class="hero-tag">Chapter 01 • Discrete Mathematics</div>
+        <h2>Propositional Logic</h2>
+        <p>
+          Complete extraction of Sections 1.1–1.4, truth tables, equivalence laws, rules of inference,
+          formal proofs, and fully solved exercises.
+        </p>
+
+        <div class="section-pills">
+          <a href="#sec-1-1" class="pill">1.1 Propositions &amp; Connectives</a>
+          <a href="#sec-1-2" class="pill">1.2 Propositional WFF &amp; Assignment</a>
+          <a href="#sec-1-3" class="pill">1.3 Propositional Equivalences</a>
+          <a href="#sec-1-4" class="pill">1.4 Rules of Inference</a>
+          <a href="#sandbox-tool" class="pill special">⚡ Truth Table Generator</a>
+        </div>
+      </div>
+
+      <!-- ==================== SECTION 1.1 ==================== -->
+      <article id="sec-1-1" class="topic-section searchable-block">
+        <div class="section-header">
+          <span class="sec-badge">1.1</span>
+          <h3>Propositions and Connectives</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <h4>Guidance &amp; Foundations</h4>
+            <ul class="clean-list">
+              <li><strong>Logic:</strong> The study of reasoning.</li>
+              <li>
+                <strong>Mathematical Logic:</strong> The study of reasoning by mathematical methods =
+                <span class="highlight-cyan">A symbol system</span> + <span class="highlight-lime">A set of rules</span>.
+              </li>
+              <li><strong>Scope:</strong> Concept of proposition, truth values, primitive vs. compound propositions, and logical connectives (<code>¬, ∧, ∨, ⊕, →, ↔</code>).</li>
+            </ul>
+          </div>
+
+          <div class="card searchable-item">
+            <h4>Definition &amp; Symbolization</h4>
+            <p class="def-box">
+              <strong>Proposition:</strong> A declarative sentence that is either <strong>true</strong> or <strong>false</strong>, but not both.
+            </p>
+            <ul class="clean-list">
+              <li><strong>Variables:</strong> Lowercase letters <code>p, q, r, s, ...</code> denote propositions.</li>
+              <li><strong>Truth Values:</strong> True is denoted by <code>T</code> or <code>1</code>; False is denoted by <code>F</code> or <code>0</code>.</li>
+              <li><strong>Primitive Proposition:</strong> An atomic statement that cannot be broken down into simpler propositions.</li>
+              <li><strong>Compound Proposition:</strong> Formed by applying logical operators to one or more primitive propositions.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card searchable-item">
+            <div class="card-tag example">Example 1</div>
+            <h4>Identifying Truth Values of Propositions</h4>
+            <ol class="step-list">
+              <li>Washington, D.C., is the capital of the United States of America. <span class="badge true">True (1)</span></li>
+              <li>Toronto is the capital of Canada. <span class="badge false">False (0)</span> <em>(Capital is Ottawa)</em></li>
+              <li><code>1 + 1 = 2</code>. <span class="badge true">True (1)</span></li>
+              <li><code>2 + 2 = 3</code>. <span class="badge false">False (0)</span> <em>(2 + 2 = 4)</em></li>
+            </ol>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag example">Example 2</div>
+            <h4>Proposition or Not? (Y / N)</h4>
+            <ol class="step-list">
+              <li>What time is it? <span class="badge neutral">N</span> <em>(Question)</em></li>
+              <li>Read this carefully. <span class="badge neutral">N</span> <em>(Command)</em></li>
+              <li><code>x + 1 = 2</code>. <span class="badge neutral">N</span> <em>(Open variable)</em></li>
+              <li><code>x + y = z</code>. <span class="badge neutral">N</span> <em>(Open variables)</em></li>
+              <li>We'll live on the Moon by the end of this century. <span class="badge true">Y</span> <em>(Declarative)</em></li>
+            </ol>
+          </div>
+
+          <div class="card exercise-card searchable-item">
+            <div class="card-header-flex">
+              <span class="card-tag exercise">Exercises 1</span>
+              <button class="reveal-btn">Hide Answer</button>
+            </div>
+            <h4>Classify Sentences (Y / N)</h4>
+            <div class="solution-body">
+              <ol class="step-list">
+                <li>Dalian is a beautiful city. <span class="badge true">Y</span></li>
+                <li><code>1 + 4 = 5</code>. <span class="badge true">Y</span></li>
+                <li>It is sunny on July 1st, 2021. <span class="badge true">Y</span></li>
+                <li>Is 8 a positive integer? <span class="badge neutral">N</span> <em>(Interrogative)</em></li>
+                <li>No smoking. <span class="badge neutral">N</span> <em>(Imperative)</em></li>
+                <li>I am lying. <span class="badge neutral">N</span> <em>(Liar paradox — neither T nor F)</em></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="card searchable-item">
+          <h4>Logical Connectives (Operators) Summary</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Symbol</th>
+                  <th>Formal Name</th>
+                  <th>English Reading</th>
+                  <th>Truth Condition</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>¬p</code></td>
+                  <td>Negation</td>
+                  <td>not <code>p</code> ("It is not the case that p")</td>
+                  <td>Opposite truth value of <code>p</code></td>
+                </tr>
+                <tr>
+                  <td><code>p ∧ q</code></td>
+                  <td>Conjunction</td>
+                  <td><code>p</code> and <code>q</code></td>
+                  <td>True only when <strong>both</strong> <code>p</code> and <code>q</code> are true</td>
+                </tr>
+                <tr>
+                  <td><code>p ∨ q</code></td>
+                  <td>Disjunction</td>
+                  <td><code>p</code> or <code>q</code> (inclusive)</td>
+                  <td>False only when <strong>both</strong> <code>p</code> and <code>q</code> are false</td>
+                </tr>
+                <tr>
+                  <td><code>p ⊕ q</code></td>
+                  <td>Exclusive Or (XOR)</td>
+                  <td><code>p</code> xor <code>q</code></td>
+                  <td>True when <strong>exactly one</strong> of <code>p, q</code> is true</td>
+                </tr>
+                <tr>
+                  <td><code>p → q</code></td>
+                  <td>Conditional / Implication</td>
+                  <td>if <code>p</code>, then <code>q</code></td>
+                  <td>False <strong>only</strong> when hypothesis <code>p</code> is T and conclusion <code>q</code> is F</td>
+                </tr>
+                <tr>
+                  <td><code>p ↔ q</code></td>
+                  <td>Biconditional</td>
+                  <td><code>p</code> if and only if (iff) <code>q</code></td>
+                  <td>True when <code>p</code> and <code>q</code> have the <strong>same truth value</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card searchable-item">
+            <div class="card-tag def">Definition 1 &amp; Table 1</div>
+            <h4>Negation (<code>¬p</code>)</h4>
+            <p>Opposite truth value of <code>p</code>.</p>
+            <table class="mini-tt">
+              <thead><tr><th>p</th><th>¬p</th></tr></thead>
+              <tbody>
+                <tr><td>T (1)</td><td>F (0)</td></tr>
+                <tr><td>F (0)</td><td>T (1)</td></tr>
+              </tbody>
+            </table>
+            <p class="note"><strong>Example 3:</strong> Negation of "Today is Friday" → "It is not the case that today is Friday" / "Today is not Friday."</p>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag def">Definition 2 &amp; Table 2</div>
+            <h4>Conjunction (<code>p ∧ q</code>)</h4>
+            <p>True when both <code>p</code> and <code>q</code> are true.</p>
+            <table class="mini-tt">
+              <thead><tr><th>p</th><th>q</th><th>p ∧ q</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>1</td><td class="t-val">1</td></tr>
+                <tr><td>1</td><td>0</td><td class="f-val">0</td></tr>
+                <tr><td>0</td><td>1</td><td class="f-val">0</td></tr>
+                <tr><td>0</td><td>0</td><td class="f-val">0</td></tr>
+              </tbody>
+            </table>
+            <p class="note"><strong>Example 4:</strong> (a) "Today is Friday and it is raining today." (b) "Jack is an intelligent child (<code>p</code>), but not diligent in his work (<code>¬q</code>)" → <code>p ∧ ¬q</code>.</p>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag def">Definition 3 &amp; Table 3</div>
+            <h4>Disjunction (<code>p ∨ q</code>)</h4>
+            <p>False when both <code>p</code> and <code>q</code> are false.</p>
+            <table class="mini-tt">
+              <thead><tr><th>p</th><th>q</th><th>p ∨ q</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>1</td><td class="t-val">1</td></tr>
+                <tr><td>1</td><td>0</td><td class="t-val">1</td></tr>
+                <tr><td>0</td><td>1</td><td class="t-val">1</td></tr>
+                <tr><td>0</td><td>0</td><td class="f-val">0</td></tr>
+              </tbody>
+            </table>
+            <p class="note"><strong>Example 5:</strong> "Today is Friday or it is raining today" (<code>p ∨ q</code>) — true on Fridays, rainy days, or rainy Fridays.</p>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag def">Definition 4 &amp; Table 4</div>
+            <h4>Exclusive Or (<code>p ⊕ q</code>)</h4>
+            <p>True when exactly one of <code>p, q</code> is true.</p>
+            <table class="mini-tt">
+              <thead><tr><th>p</th><th>q</th><th>p ⊕ q</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>1</td><td class="f-val">0</td></tr>
+                <tr><td>1</td><td>0</td><td class="t-val">1</td></tr>
+                <tr><td>0</td><td>1</td><td class="t-val">1</td></tr>
+                <tr><td>0</td><td>0</td><td class="f-val">0</td></tr>
+              </tbody>
+            </table>
+            <p class="note"><strong>Example 6:</strong> "I will have one lesson of Discrete Math (<code>p</code>) or Operating System (<code>q</code>) from 8:00–9:00 am" → <code>p ⊕ q</code>.</p>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag def">Definition 5 &amp; Table 5</div>
+            <h4>Conditional (<code>p → q</code>)</h4>
+            <p><code>p</code> = hypothesis/antecedent/premise; <code>q</code> = conclusion/consequence.</p>
+            <table class="mini-tt">
+              <thead><tr><th>p</th><th>q</th><th>p → q</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>1</td><td class="t-val">1</td></tr>
+                <tr><td>1</td><td>0</td><td class="f-val">0</td></tr>
+                <tr><td>0</td><td>1</td><td class="t-val">1</td></tr>
+                <tr><td>0</td><td>0</td><td class="t-val">1</td></tr>
+              </tbody>
+            </table>
+            <p class="note"><strong>Example 7:</strong> <code>if 2+2=4 then x:=x+1</code> with initial <code>x=0</code> → since <code>2+2=4</code> is True, <code>x = 1</code>.</p>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag def">Definition 6 &amp; Table 6</div>
+            <h4>Biconditional (<code>p ↔ q</code>)</h4>
+            <p>Equivalent to <code>(p → q) ∧ (q → p)</code>.</p>
+            <table class="mini-tt">
+              <thead><tr><th>p</th><th>q</th><th>p → q</th><th>q → p</th><th>p ↔ q</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>1</td><td>1</td><td>1</td><td class="t-val">1</td></tr>
+                <tr><td>1</td><td>0</td><td>0</td><td>1</td><td class="f-val">0</td></tr>
+                <tr><td>0</td><td>1</td><td>1</td><td>0</td><td class="f-val">0</td></tr>
+                <tr><td>0</td><td>0</td><td>1</td><td>1</td><td class="t-val">1</td></tr>
+              </tbody>
+            </table>
+            <p class="note"><strong>Flight Example:</strong> "You can take the flight (<code>p</code>) iff you buy a ticket (<code>q</code>)" → <code>p ↔ q</code>.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <h4>Alternative Ways to Express <code>p → q</code> and <code>p ↔ q</code></h4>
+            <div class="split-cols">
+              <div>
+                <p class="sub-label">Conditional (<code>p → q</code>)</p>
+                <ul class="clean-list compact">
+                  <li>"if <code>p</code>, then <code>q</code>"</li>
+                  <li>"<code>p</code> implies <code>q</code>"</li>
+                  <li>"<code>p</code> only if <code>q</code>"</li>
+                  <li>"<code>p</code> is sufficient for <code>q</code>"</li>
+                  <li>"<code>q</code> is necessary for <code>p</code>"</li>
+                  <li>"<code>q</code> if <code>p</code>" / "<code>q</code> whenever <code>p</code>"</li>
+                  <li>"<code>q</code> follows from <code>p</code>"</li>
+                  <li>"<code>q</code> unless <code>¬p</code>" <em>(Slide prints "q unless p")</em></li>
+                </ul>
+              </div>
+              <div>
+                <p class="sub-label">Biconditional (<code>p ↔ q</code>)</p>
+                <ul class="clean-list compact">
+                  <li>"<code>p</code> if and only if <code>q</code>"</li>
+                  <li>"<code>p</code> iff <code>q</code>"</li>
+                  <li>"<code>p</code> is necessary and sufficient for <code>q</code>"</li>
+                  <li>"if <code>p</code>, then <code>q</code>, and conversely"</li>
+                  <li><code>(p → q) ∧ (q → p)</code></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag example">Examples 8, 9, 10</div>
+            <h4>Converse, Contrapositive &amp; Translations</h4>
+            <ul class="clean-list">
+              <li>
+                <strong>Example 8:</strong> Statement: <em>"If today is Thursday, then I have a test today."</em><br />
+                • <strong>Converse (<code>q → p</code>):</strong> "If I have a test today, then today is Thursday."<br />
+                • <strong>Contrapositive (<code>¬q → ¬p</code>):</strong> "If I do not have a test today, then today is not Thursday."
+              </li>
+              <li>
+                <strong>Example 9:</strong> <em>"You can access the Internet from campus (<code>p</code>) only if you are a CS major (<code>q</code>) or you are not a freshman (<code>¬r</code>)."</em> → <code>p → (q ∨ ¬r)</code>
+              </li>
+              <li>
+                <strong>Example 10:</strong> <em>"You cannot ride the roller coaster (<code>¬r</code>) if you are under 4 feet tall (<code>p</code>) unless you are older than 16 (<code>q</code>)."</em> → <code>(p ∧ ¬q) → ¬r</code>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card exercise-card searchable-item">
+          <div class="card-header-flex">
+            <span class="card-tag exercise">Exercises 2 (Section 1.1)</span>
+            <button class="reveal-btn">Hide Answer</button>
+          </div>
+          <h4>Translate into Symbolic Form (<code>p</code>: It is sunny, <code>q</code>: I'll go climbing, <code>r</code>: I'm free)</h4>
+          <div class="solution-body">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>English Statement</th>
+                    <th>Symbolic Form</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>1</td><td>I am not free.</td><td><code>¬r</code></td><td>Direct negation</td></tr>
+                  <tr><td>2</td><td>If it is sunny, I'll go climbing.</td><td><code>p → q</code></td><td>Standard conditional</td></tr>
+                  <tr><td>3</td><td>I'm free, but it is not sunny.</td><td><code>r ∧ ¬p</code></td><td>"but" translates to conjunction <code>∧</code></td></tr>
+                  <tr><td>4</td><td>I'll go climbing only if I'm free and it is sunny.</td><td><code>q → (r ∧ p)</code></td><td>"A only if B" means <code>A → B</code></td></tr>
+                  <tr><td>5</td><td>Whenever it is sunny, I'll go climbing.</td><td><code>p → q</code></td><td>"Whenever p, q" means <code>p → q</code></td></tr>
+                  <tr><td>6</td><td>If I'm free, I'll go climbing unless it is not sunny.</td><td><code>(r ∧ p) → q</code></td><td>Climbing happens if free AND sunny</td></tr>
+                  <tr><td>7</td><td>Sunny day and free time are sufficient for going climbing.</td><td><code>(p ∧ r) → q</code> <em>(Slide: <code>p ∧ r ↔ q</code>)</em></td><td>"Sufficient" is <code>→</code>; "necessary &amp; sufficient" is <code>↔</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SECTION 1.2 ==================== -->
+      <article id="sec-1-2" class="topic-section searchable-block">
+        <div class="section-header">
+          <span class="sec-badge">1.2</span>
+          <h3>Propositional WFF and Assignment</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag def">Definition 1</div>
+            <h4>Well-Formed Formula (WFF)</h4>
+            <p>Capital letters (<code>A, B, C, P, Q, R</code>) denote wffs. Recursive formation rules:</p>
+            <ol class="step-list">
+              <li>A propositional variable is a wff.</li>
+              <li>If <code>A</code> is a wff, then <code>¬A</code> is a wff.</li>
+              <li>If <code>A, B</code> are wffs, then <code>A ∧ B</code>, <code>A ∨ B</code>, <code>A → B</code>, <code>A ↔ B</code> are wffs.</li>
+            </ol>
+            <p class="note">A string of variables, connectives, and parentheses is a propositional wff <strong>iff</strong> generated by applying (1)–(3) a finite number of times.</p>
+          </div>
+
+          <div class="card searchable-item">
+            <h4>Operator Precedence &amp; WFF Validation (Example 1)</h4>
+            <p class="def-box">
+              <strong>Priority (High → Low):</strong> <code>¬</code> &gt; <code>∧</code> &gt; <code>∨</code> &gt; <code>→</code> &gt; <code>↔</code>
+            </p>
+            <p class="note">Example: <code>A = p → q ∧ r</code> parses as <code>C = (p → (q ∧ r))</code>, so <code>A = C</code>; whereas <code>B = (p → q) ∧ r</code> evaluates <code>→</code> first.</p>
+            <p class="sub-label">Example 1 — Which strings are WFFs?</p>
+            <ul class="clean-list compact">
+              <li>(1) <code>p ∧ q → r</code> → <span class="badge true">Valid WFF</span></li>
+              <li>(2) <code>(p ↔ s) ∨ r</code> → <span class="badge true">Valid WFF</span></li>
+              <li>(3) <code>¬p</code> → <span class="badge true">Valid WFF</span></li>
+              <li>(4) <code>p q ∨ r</code> → <span class="badge false">Invalid</span> (missing connective between <code>p</code> and <code>q</code>)</li>
+              <li>(5) <code>(p ∨ q</code> → <span class="badge false">Invalid</span> (unclosed parenthesis)</li>
+              <li>(6) <code>→ r</code> → <span class="badge false">Invalid</span> (missing left operand for <code>→</code>)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card searchable-item">
+            <div class="card-tag example">Example 2</div>
+            <h4>Integer Relation Truth Values</h4>
+            <p>Let <code>R(x,y,z)</code>: <code>x + y = z</code> and <code>Q(x,y,z)</code>: <code>x - y = z</code> (<code>x,y,z ∈ ℤ</code>):</p>
+            <ul class="clean-list">
+              <li><code>R(2, -1, 5)</code>: <code>2 + (-1) = 1 ≠ 5</code> → <span class="badge false">F</span></li>
+              <li><code>R(3, 4, 7)</code>: <code>3 + 4 = 7</code> → <span class="badge true">T</span></li>
+              <li><code>Q(2, -1, 3)</code>: <code>2 - (-1) = 3</code> → <span class="badge true">T</span></li>
+              <li><code>Q(3, 4, 7)</code>: <code>3 - 4 = -1 ≠ 7</code> → <span class="badge false">F</span></li>
+            </ul>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag example">Example 3 (Assignment)</div>
+            <h4>Evaluating WFF Under Specific Assignment</h4>
+            <p>Let <code>A = (p ∨ q) → r</code> with:</p>
+            <ul class="clean-list compact">
+              <li><code>p</code>: "2 is a prime" (<code>1</code>)</li>
+              <li><code>q</code>: "3 is an even" (<code>0</code>)</li>
+              <li><code>r</code>: "5 is a rational number" (<code>1</code>)</li>
+            </ul>
+            <table class="mini-tt">
+              <thead><tr><th>p</th><th>q</th><th>r</th><th>p ∨ q</th><th>A</th></tr></thead>
+              <tbody><tr><td>1</td><td>0</td><td>1</td><td>1</td><td class="t-val">1</td></tr></tbody>
+            </table>
+          </div>
+
+          <div class="card exercise-card searchable-item">
+            <div class="card-header-flex">
+              <span class="card-tag exercise">Thinking Question (Solved)</span>
+              <button class="reveal-btn">Hide Answer</button>
+            </div>
+            <h4>How many assignments of truth values are there in a wff containing 3 variables?</h4>
+            <div class="solution-body">
+              <p class="def-box">
+                <strong>Answer:</strong> There are <strong><code>2³ = 8</code></strong> distinct truth-value assignments.
+              </p>
+              <p class="note">In general, a wff with <code>n</code> distinct propositional variables has <code>2ⁿ</code> rows in its truth table because each variable independently takes 2 possible values (<code>0</code> or <code>1</code>).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card searchable-item">
+          <h4>Steps to Construct a Truth Table &amp; Hierarchy Formulas</h4>
+          <p>
+            1. List all <code>2ⁿ</code> combinations of truth values for all variables. &nbsp;|&nbsp;
+            2. Compute intermediate columns for <strong>hierarchy formulas</strong> (subformulas, e.g., <code>¬p</code> and <code>q ∨ r</code> in <code>¬p → q ∨ r</code>). &nbsp;|&nbsp;
+            3. Compute the final column for the complete wff.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag example">Example 3 — Tables 1 &amp; 2</div>
+            <h4>Truth Tables for <code>p → (p ∨ q)</code> and <code>(p ∨ q) → r</code></h4>
+            <div class="split-cols">
+              <div>
+                <p class="sub-label">Table 1: <code>p → (p ∨ q)</code> (Tautology)</p>
+                <table class="mini-tt">
+                  <thead><tr><th>p</th><th>q</th><th>p ∨ q</th><th>p → (p ∨ q)</th></tr></thead>
+                  <tbody>
+                    <tr><td>0</td><td>0</td><td>0</td><td class="t-val">1</td></tr>
+                    <tr><td>0</td><td>1</td><td>1</td><td class="t-val">1</td></tr>
+                    <tr><td>1</td><td>0</td><td>1</td><td class="t-val">1</td></tr>
+                    <tr><td>1</td><td>1</td><td>1</td><td class="t-val">1</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div>
+                <p class="sub-label">Table 2: <code>p ∨ q → r</code> (Contingency)</p>
+                <table class="mini-tt">
+                  <thead><tr><th>p</th><th>q</th><th>r</th><th>p ∨ q</th><th>p ∨ q → r</th></tr></thead>
+                  <tbody>
+                    <tr><td>0</td><td>0</td><td>0</td><td>0</td><td class="t-val">1</td></tr>
+                    <tr><td>0</td><td>0</td><td>1</td><td>0</td><td class="t-val">1</td></tr>
+                    <tr><td>0</td><td>1</td><td>0</td><td>1</td><td class="f-val">0</td></tr>
+                    <tr><td>0</td><td>1</td><td>1</td><td>1</td><td class="t-val">1</td></tr>
+                    <tr><td>1</td><td>0</td><td>0</td><td>1</td><td class="f-val">0</td></tr>
+                    <tr><td>1</td><td>0</td><td>1</td><td>1</td><td class="t-val">1</td></tr>
+                    <tr><td>1</td><td>1</td><td>0</td><td>1</td><td class="f-val">0</td></tr>
+                    <tr><td>1</td><td>1</td><td>1</td><td>1</td><td class="t-val">1</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card exercise-card searchable-item">
+            <div class="card-header-flex">
+              <span class="card-tag exercise">Exercises 1 — Tables 3 &amp; 4</span>
+              <button class="reveal-btn">Hide Answer</button>
+            </div>
+            <h4>Truth Tables for (1) <code>p ∧ (¬p ∧ q)</code> and (2) <code>q ∧ (¬r → p)</code></h4>
+            <div class="solution-body">
+              <div class="split-cols">
+                <div>
+                  <p class="sub-label">Table 3: <code>p ∧ (¬p ∧ q)</code> (Contradiction)</p>
+                  <table class="mini-tt">
+                    <thead><tr><th>p</th><th>q</th><th>¬p</th><th>¬p ∧ q</th><th>p ∧ (¬p ∧ q)</th></tr></thead>
+                    <tbody>
+                      <tr><td>0</td><td>0</td><td>1</td><td>0</td><td class="f-val">0</td></tr>
+                      <tr><td>0</td><td>1</td><td>1</td><td>1</td><td class="f-val">0</td></tr>
+                      <tr><td>1</td><td>0</td><td>0</td><td>0</td><td class="f-val">0</td></tr>
+                      <tr><td>1</td><td>1</td><td>0</td><td>0</td><td class="f-val">0</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div>
+                  <p class="sub-label">Table 4: <code>q ∧ (¬r → p)</code> (Contingency)</p>
+                  <table class="mini-tt">
+                    <thead><tr><th>p</th><th>q</th><th>r</th><th>¬r</th><th>¬r → p</th><th>q ∧ (¬r → p)</th></tr></thead>
+                    <tbody>
+                      <tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td class="f-val">0</td></tr>
+                      <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td class="f-val">0</td></tr>
+                      <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td class="f-val">0</td></tr>
+                      <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td class="t-val">1</td></tr>
+                      <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td class="f-val">0</td></tr>
+                      <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td class="f-val">0</td></tr>
+                      <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td class="t-val">1</td></tr>
+                      <tr><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td class="t-val">1</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card searchable-item">
+          <div class="card-tag def">Definition 2 &amp; Classification</div>
+          <h4>Tautology, Contradiction, Contingency, and Satisfiability</h4>
+          <div class="grid-4">
+            <div class="mini-box">
+              <strong>Tautology</strong>
+              <p>True for <strong>all</strong> truth-value assignments (e.g., <code>p → (p ∨ q)</code>).</p>
+            </div>
+            <div class="mini-box">
+              <strong>Contradiction</strong>
+              <p>False for <strong>all</strong> truth-value assignments (e.g., <code>p ∧ (¬p ∧ q)</code>).</p>
+            </div>
+            <div class="mini-box">
+              <strong>Contingency</strong>
+              <p>Neither a tautology nor a contradiction (e.g., <code>p ∨ q → r</code>, <code>q ∧ (¬r → p)</code>).</p>
+            </div>
+            <div class="mini-box">
+              <strong>Satisfiable Formula</strong>
+              <p>True for <strong>at least one</strong> assignment. Tautologies and contingencies are satisfiable; contradictions are unsatisfiable.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SECTION 1.3 ==================== -->
+      <article id="sec-1-3" class="topic-section searchable-block">
+        <div class="section-header">
+          <span class="sec-badge">1.3</span>
+          <h3>Propositional Equivalences</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag def">Definition 1 &amp; Tables 1–2</div>
+            <h4>Logical Equivalence (<code>A ≡ B</code>)</h4>
+            <p class="def-box">
+              Two wffs <code>A</code> and <code>B</code> are <strong>logically equivalent</strong>, denoted <code>A ≡ B</code>, if <code>A ↔ B</code> is a tautology (they share identical truth values across all assignments).
+            </p>
+            <div class="split-cols">
+              <div>
+                <p class="sub-label">Table 1: Negation Laws</p>
+                <table class="mini-tt">
+                  <thead><tr><th>p</th><th>¬p</th><th>p ∨ ¬p</th><th>p ∧ ¬p</th></tr></thead>
+                  <tbody>
+                    <tr><td>0</td><td>1</td><td class="t-val">1</td><td class="f-val">0</td></tr>
+                    <tr><td>1</td><td>0</td><td class="t-val">1</td><td class="f-val">0</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div>
+                <p class="sub-label">Table 2: De Morgan's Law</p>
+                <table class="mini-tt">
+                  <thead><tr><th>p</th><th>q</th><th>¬(p ∨ q)</th><th>¬p ∧ ¬q</th></tr></thead>
+                  <tbody>
+                    <tr><td>0</td><td>0</td><td class="t-val">1</td><td class="t-val">1</td></tr>
+                    <tr><td>0</td><td>1</td><td class="f-val">0</td><td class="f-val">0</td></tr>
+                    <tr><td>1</td><td>0</td><td class="f-val">0</td><td class="f-val">0</td></tr>
+                    <tr><td>1</td><td>1</td><td class="f-val">0</td><td class="f-val">0</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag example">Examples 1 &amp; 2</div>
+            <h4>Proving Equivalences (Truth Table &amp; Algebraic)</h4>
+            <p><strong>Example 1 (Table 3):</strong> Show <code>p → q ≡ ¬p ∨ q</code></p>
+            <table class="mini-tt">
+              <thead><tr><th>p</th><th>q</th><th>¬p</th><th>¬p ∨ q</th><th>p → q</th></tr></thead>
+              <tbody>
+                <tr><td>0</td><td>0</td><td>1</td><td class="t-val">1</td><td class="t-val">1</td></tr>
+                <tr><td>0</td><td>1</td><td>1</td><td class="t-val">1</td><td class="t-val">1</td></tr>
+                <tr><td>1</td><td>0</td><td>0</td><td class="f-val">0</td><td class="f-val">0</td></tr>
+                <tr><td>1</td><td>1</td><td>0</td><td class="t-val">1</td><td class="t-val">1</td></tr>
+              </tbody>
+            </table>
+            <p style="margin-top: 0.75rem;"><strong>Example 2:</strong> Show <code>p → (q → r) ≡ q → (p → r)</code></p>
+            <div class="proof-box">
+              <code>p → (q → r) ≡ p → (¬q ∨ r)</code> &nbsp;<span>(Conditional law)</span><br />
+              <code>≡ ¬p ∨ (¬q ∨ r)</code> &nbsp;<span>(Conditional law)</span><br />
+              <code>≡ ¬q ∨ (¬p ∨ r)</code> &nbsp;<span>(Associative &amp; Commutative laws)</span><br />
+              <code>≡ q → (¬p ∨ r) ≡ q → (p → r)</code> &nbsp;<span>(Conditional law)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag def">Tables 4 &amp; 5</div>
+            <h4>Fundamental Logical Equivalences</h4>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Equivalence</th><th>Law Name</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>p ∨ F ≡ p</code> &nbsp;|&nbsp; <code>p ∧ T ≡ p</code></td><td>Identity laws</td></tr>
+                  <tr><td><code>p ∨ T ≡ T</code> &nbsp;|&nbsp; <code>p ∧ F ≡ F</code></td><td>Domination laws</td></tr>
+                  <tr><td><code>p ∨ p ≡ p</code> &nbsp;|&nbsp; <code>p ∧ p ≡ p</code></td><td>Idempotent laws</td></tr>
+                  <tr><td><code>¬(¬p) ≡ p</code></td><td>Double negation law</td></tr>
+                  <tr><td><code>p ∨ q ≡ q ∨ p</code> &nbsp;|&nbsp; <code>p ∧ q ≡ q ∧ p</code></td><td>Commutative laws</td></tr>
+                  <tr><td><code>(p ∨ q) ∨ r ≡ p ∨ (q ∨ r)</code><br /><code>(p ∧ q) ∧ r ≡ p ∧ (q ∧ r)</code></td><td>Associative laws</td></tr>
+                  <tr><td><code>p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r)</code><br /><code>p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)</code></td><td>Distributive laws</td></tr>
+                  <tr><td><code>¬(p ∧ q) ≡ ¬p ∨ ¬q</code><br /><code>¬(p ∨ q) ≡ ¬p ∧ ¬q</code></td><td>De Morgan's laws</td></tr>
+                  <tr><td><code>p ∨ (p ∧ q) ≡ p</code> &nbsp;|&nbsp; <code>p ∧ (p ∨ q) ≡ p</code></td><td>Absorption laws</td></tr>
+                  <tr><td><code>p ∧ ¬p ≡ F</code> &nbsp;|&nbsp; <code>p ∨ ¬p ≡ T</code></td><td>Negation laws</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag def">Tables 6 &amp; 7</div>
+            <h4>Conditional &amp; Biconditional Equivalences</h4>
+            <p class="sub-label">Table 6: Conditional Statements</p>
+            <div class="table-wrap">
+              <table>
+                <tbody>
+                  <tr><td><code>p → q ≡ ¬p ∨ q</code></td><td><code>p → q ≡ ¬q → ¬p</code></td></tr>
+                  <tr><td><code>p ∨ q ≡ ¬p → q</code></td><td><code>p ∧ q ≡ ¬(p → ¬q)</code></td></tr>
+                  <tr><td><code>¬(p → q) ≡ p ∧ ¬q</code></td><td><code>(p → q) ∧ (p → r) ≡ p → (q ∧ r)</code></td></tr>
+                  <tr><td><code>(p → r) ∧ (q → r) ≡ (p ∨ q) → r</code></td><td><code>(p → q) ∨ (p → r) ≡ p → (q ∨ r)</code></td></tr>
+                  <tr><td colspan="2"><code>(p → r) ∨ (q → r) ≡ (p ∧ q) → r</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="sub-label" style="margin-top: 1rem;">Table 7: Biconditional Statements</p>
+            <div class="table-wrap">
+              <table>
+                <tbody>
+                  <tr><td><code>p ↔ q ≡ (p → q) ∧ (q → p)</code></td><td><code>p ↔ q ≡ ¬p ↔ ¬q</code></td></tr>
+                  <tr><td><code>p ↔ q ≡ (p ∧ q) ∨ (¬p ∧ ¬q)</code></td><td><code>¬(p ↔ q) ≡ p ↔ ¬q</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SECTION 1.4 ==================== -->
+      <article id="sec-1-4" class="topic-section searchable-block">
+        <div class="section-header">
+          <span class="sec-badge">1.4</span>
+          <h3>Rules of Inference</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <h4>Arguments, Validity &amp; Fallacies</h4>
+            <p class="def-box">
+              An <strong>argument</strong> is a sequence of premises <code>p₁, p₂, ..., pₙ</code> ending with a conclusion <code>q</code>. It is <strong>valid</strong> iff <code>(p₁ ∧ p₂ ∧ ... ∧ pₙ) → q</code> is a <strong>tautology</strong>.
+            </p>
+            <ul class="clean-list">
+              <li>
+                <span class="badge true">Valid (Modus Ponens)</span> If it snows today (<code>p</code>), we go skiing (<code>q</code>). It snows today (<code>p</code>). ∴ We go skiing (<code>q</code>).<br />
+                <code>(p ∧ (p → q)) → q</code> is a tautology.
+              </li>
+              <li>
+                <span class="badge false">Fallacy (Affirming Consequent)</span> If Portland is the capital of Maine (<code>p</code>), it is in Maine (<code>q</code>). Portland is in Maine (<code>q</code>). ∴ Portland is the capital of Maine (<code>p</code>).<br />
+                <code>((p → q) ∧ q) → p</code> is <strong>not</strong> a tautology (Capital is Augusta).
+              </li>
+              <li>
+                <span class="badge false">Invalid Converse</span> True: If <code>n &gt; 1</code>, then <code>n² &gt; 1</code>. Invalid to conclude <code>n &gt; 1</code> when <code>n² &gt; 1</code> (e.g., <code>n = -2</code>).
+              </li>
+            </ul>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag example">Examples 1–4</div>
+            <h4>Direct Rule Applications</h4>
+            <ul class="clean-list">
+              <li><strong>Example 1 (Modus Ponens):</strong> It snows today (<code>p</code>); if it snows, we ski (<code>p → q</code>) ∴ we ski (<code>q</code>).</li>
+              <li><strong>Example 2 (Addition):</strong> "It is below freezing now (<code>p</code>). Therefore, it is either below freezing or snowing now (<code>p ∨ q</code>)."</li>
+              <li><strong>Example 3 (Simplification):</strong> "It is below freezing and snowing now (<code>p ∧ q</code>). Therefore, it is below freezing now (<code>p</code>)."</li>
+              <li><strong>Example 4 (Hypothetical Syllogism):</strong> If it rains today (<code>p</code>), no BBQ today (<code>q</code>); if no BBQ today (<code>q</code>), BBQ tomorrow (<code>r</code>) ∴ if it rains today (<code>p</code>), BBQ tomorrow (<code>r</code>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card searchable-item">
+          <h4>Master Table: Collection of Rules of Inference</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rule of Inference</th>
+                  <th>Tautology</th>
+                  <th>Name</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>p</code><br /><code>∴ p ∨ q</code></td>
+                  <td><code>p → (p ∨ q)</code></td>
+                  <td><strong>Addition</strong></td>
+                </tr>
+                <tr>
+                  <td><code>p ∧ q</code><br /><code>∴ p</code></td>
+                  <td><code>(p ∧ q) → p</code></td>
+                  <td><strong>Simplification</strong></td>
+                </tr>
+                <tr>
+                  <td><code>p</code>, &nbsp;<code>q</code><br /><code>∴ p ∧ q</code></td>
+                  <td><code>((p) ∧ (q)) → (p ∧ q)</code></td>
+                  <td><strong>Conjunction</strong></td>
+                </tr>
+                <tr>
+                  <td><code>p</code>, &nbsp;<code>p → q</code><br /><code>∴ q</code></td>
+                  <td><code>(p ∧ (p → q)) → q</code></td>
+                  <td><strong>Modus ponens</strong></td>
+                </tr>
+                <tr>
+                  <td><code>¬q</code>, &nbsp;<code>p → q</code><br /><code>∴ ¬p</code></td>
+                  <td><code>(¬q ∧ (p → q)) → ¬p</code></td>
+                  <td><strong>Modus tollens</strong></td>
+                </tr>
+                <tr>
+                  <td><code>p → q</code>, &nbsp;<code>q → r</code><br /><code>∴ p → r</code></td>
+                  <td><code>((p → q) ∧ (q → r)) → (p → r)</code></td>
+                  <td><strong>Hypothetical syllogism</strong></td>
+                </tr>
+                <tr>
+                  <td><code>p ∨ q</code>, &nbsp;<code>¬p</code><br /><code>∴ q</code></td>
+                  <td><code>((p ∨ q) ∧ ¬p) → q</code></td>
+                  <td><strong>Disjunctive syllogism</strong></td>
+                </tr>
+                <tr>
+                  <td><code>p ∨ q</code>, &nbsp;<code>¬p ∨ r</code><br /><code>∴ q ∨ r</code></td>
+                  <td><code>((p ∨ q) ∧ (¬p ∨ r)) → (q ∨ r)</code></td>
+                  <td><strong>Resolution</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card searchable-item">
+          <div class="card-tag example">Example 5 — Formal Two-Column Proof</div>
+          <h4>Sailing Race &amp; Trophy Argument</h4>
+          <p>
+            <strong>Variables:</strong> <code>r</code>: it rains; <code>f</code>: it is foggy; <code>s</code>: sailing race goes on; <code>l</code>: lifesaving demonstration goes on; <code>t</code>: trophy was awarded.<br />
+            <strong>Premises:</strong> <code>(¬r ∨ ¬f) → (s ∧ l)</code>, &nbsp;<code>s → t</code>, &nbsp;<code>¬t</code>. &nbsp;|&nbsp; <strong>Conclusion:</strong> <code>r</code> (it rained).
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Step</th>
+                  <th>WFF</th>
+                  <th>Descriptive Reason</th>
+                  <th>Textbook Code</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>①</td><td><code>(¬r ∨ ¬f) → (s ∧ l)</code></td><td>Premise</td><td><code>P</code></td></tr>
+                <tr><td>②</td><td><code>¬(s ∧ l) → ¬(¬r ∨ ¬f)</code></td><td>Contraposition of ①</td><td><code>T①E</code></td></tr>
+                <tr><td>③</td><td><code>(¬s ∨ ¬l) → (r ∧ f)</code></td><td>De Morgan's laws of ②</td><td><code>T②E</code></td></tr>
+                <tr><td>④</td><td><code>s → t</code></td><td>Premise</td><td><code>P</code></td></tr>
+                <tr><td>⑤</td><td><code>¬t</code></td><td>Premise</td><td><code>P</code></td></tr>
+                <tr><td>⑥</td><td><code>¬s</code></td><td>Modus tollens of ④ and ⑤</td><td><code>T④,⑤I</code></td></tr>
+                <tr><td>⑦</td><td><code>¬s ∨ ¬l</code></td><td>Addition of ⑥</td><td><code>T⑥I</code></td></tr>
+                <tr><td>⑧</td><td><code>r ∧ f</code></td><td>Modus ponens of ③ and ⑦</td><td><code>T③,⑦I</code></td></tr>
+                <tr><td>⑨</td><td><code>r</code></td><td>Simplification of ⑧</td><td><code>T⑧I</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card exercise-card searchable-item">
+            <div class="card-header-flex">
+              <span class="card-tag exercise">Exercise 1.4.1</span>
+              <button class="reveal-btn">Hide Answer</button>
+            </div>
+            <h4>Premises: <code>(p ∧ q) ∨ r</code>, <code>r → s</code> &nbsp;⇒&nbsp; Conclusion: <code>p ∨ s</code></h4>
+            <div class="solution-body">
+              <table class="mini-tt left-align">
+                <thead><tr><th>Step</th><th>WFF</th><th>Reason</th><th>Code</th></tr></thead>
+                <tbody>
+                  <tr><td>①</td><td><code>(p ∧ q) ∨ r</code></td><td>Premise</td><td><code>P</code></td></tr>
+                  <tr><td>②</td><td><code>(p ∨ r) ∧ (q ∨ r)</code></td><td>Distributive law on ①</td><td><code>T①E</code></td></tr>
+                  <tr><td>③</td><td><code>p ∨ r</code></td><td>Simplification of ②</td><td><code>T②I</code></td></tr>
+                  <tr><td>④</td><td><code>r → s</code></td><td>Premise</td><td><code>P</code></td></tr>
+                  <tr><td>⑤</td><td><code>¬r ∨ s</code></td><td>Conditional equivalence on ④</td><td><code>T④E</code></td></tr>
+                  <tr><td>⑥</td><td><code>p ∨ s</code></td><td>Resolution of ③ and ⑤</td><td><code>T③,⑤I</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card exercise-card searchable-item">
+            <div class="card-header-flex">
+              <span class="card-tag exercise">Exercise 1.4.2</span>
+              <button class="reveal-btn">Hide Answer</button>
+            </div>
+            <h4>E-mail &amp; Program: <code>p → q</code>, <code>¬p → r</code>, <code>r → s</code> &nbsp;⇒&nbsp; <code>¬q → s</code></h4>
+            <div class="solution-body">
+              <p class="note"><code>p</code>: send e-mail; <code>q</code>: finish program; <code>r</code>: sleep early; <code>s</code>: wake refreshed.</p>
+              <table class="mini-tt left-align">
+                <thead><tr><th>Step</th><th>WFF</th><th>Reason</th><th>Code</th></tr></thead>
+                <tbody>
+                  <tr><td>①</td><td><code>p → q</code></td><td>Premise</td><td><code>P</code></td></tr>
+                  <tr><td>②</td><td><code>¬q → ¬p</code></td><td>Contraposition of ①</td><td><code>T①E</code></td></tr>
+                  <tr><td>③</td><td><code>¬p → r</code></td><td>Premise</td><td><code>P</code></td></tr>
+                  <tr><td>④</td><td><code>¬q → r</code></td><td>Hypothetical syllogism (②, ③)</td><td><code>T②,③I</code></td></tr>
+                  <tr><td>⑤</td><td><code>r → s</code></td><td>Premise</td><td><code>P</code></td></tr>
+                  <tr><td>⑥</td><td><code>¬q → s</code></td><td>Hypothetical syllogism (④, ⑤)</td><td><code>T④,⑤I</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card exercise-card searchable-item">
+            <div class="card-header-flex">
+              <span class="card-tag exercise">Exercise 1.4.3</span>
+              <button class="reveal-btn">Hide Answer</button>
+            </div>
+            <h4>Canoe Trip: <code>¬p ∧ q</code>, <code>r → p</code>, <code>¬r → s</code>, <code>s → t</code> &nbsp;⇒&nbsp; <code>t</code></h4>
+            <div class="solution-body">
+              <p class="note"><code>p</code>: sunny; <code>q</code>: colder; <code>r</code>: swim; <code>s</code>: canoe trip; <code>t</code>: home by sunset.</p>
+              <table class="mini-tt left-align">
+                <thead><tr><th>Step</th><th>WFF</th><th>Reason</th><th>Code</th></tr></thead>
+                <tbody>
+                  <tr><td>①</td><td><code>¬p ∧ q</code></td><td>Premise</td><td><code>P</code></td></tr>
+                  <tr><td>②</td><td><code>¬p</code></td><td>Simplification of ①</td><td><code>T①I</code></td></tr>
+                  <tr><td>③</td><td><code>r → p</code></td><td>Premise</td><td><code>P</code></td></tr>
+                  <tr><td>④</td><td><code>¬r</code></td><td>Modus tollens (②, ③)</td><td><code>T②,③I</code></td></tr>
+                  <tr><td>⑤</td><td><code>¬r → s</code></td><td>Premise</td><td><code>P</code></td></tr>
+                  <tr><td>⑥</td><td><code>s</code></td><td>Modus ponens (④, ⑤)</td><td><code>T④,⑤I</code></td></tr>
+                  <tr><td>⑦</td><td><code>s → t</code></td><td>Premise</td><td><code>P</code></td></tr>
+                  <tr><td>⑧</td><td><code>t</code></td><td>Modus ponens (⑥, ⑦)</td><td><code>T⑥,⑦I</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card exercise-card searchable-item">
+            <div class="card-header-flex">
+              <span class="card-tag exercise">Exercise 1.4.4</span>
+              <button class="reveal-btn">Hide Answer</button>
+            </div>
+            <h4>New Year's Party: <code>(¬p ∨ ¬q) → (r ∧ s)</code>, <code>r → t</code>, <code>¬t</code> &nbsp;⇒&nbsp; <code>p</code></h4>
+            <div class="solution-body">
+              <p class="note"><code>p</code>: band played rock; <code>q</code>: refreshments on time; <code>r</code>: party canceled; <code>s</code>: Alicia angry; <code>t</code>: refunds made.</p>
+              <table class="mini-tt left-align">
+                <thead><tr><th>Step</th><th>WFF</th><th>Reason</th><th>Code</th></tr></thead>
+                <tbody>
+                  <tr><td>①</td><td><code>r → t</code></td><td>Premise</td><td><code>P</code></td></tr>
+                  <tr><td>②</td><td><code>¬t</code></td><td>Premise</td><td><code>P</code></td></tr>
+                  <tr><td>③</td><td><code>¬r</code></td><td>Modus tollens (①, ②)</td><td><code>T①,②I</code></td></tr>
+                  <tr><td>④</td><td><code>¬r ∨ ¬s</code></td><td>Addition of ③</td><td><code>T③I</code></td></tr>
+                  <tr><td>⑤</td><td><code>¬(r ∧ s)</code></td><td>De Morgan's law on ④</td><td><code>T④E</code></td></tr>
+                  <tr><td>⑥</td><td><code>(¬p ∨ ¬q) → (r ∧ s)</code></td><td>Premise</td><td><code>P</code></td></tr>
+                  <tr><td>⑦</td><td><code>¬(¬p ∨ ¬q)</code></td><td>Modus tollens (⑤, ⑥)</td><td><code>T⑤,⑥I</code></td></tr>
+                  <tr><td>⑧</td><td><code>p ∧ q</code></td><td>De Morgan's &amp; Double Negation on ⑦</td><td><code>T⑦E</code></td></tr>
+                  <tr><td>⑨</td><td><code>p</code></td><td>Simplification of ⑧</td><td><code>T⑧I</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card exercise-card searchable-item">
+          <div class="card-header-flex">
+            <span class="card-tag exercise">Exercise 1.4.5</span>
+            <button class="reveal-btn">Hide Answer</button>
+          </div>
+          <h4>Premises: <code>p → q</code> and <code>¬(q ∨ r)</code> &nbsp;⇒&nbsp; Conclusion: <code>¬p</code></h4>
+          <div class="solution-body">
+            <table class="mini-tt left-align">
+              <thead><tr><th>Step</th><th>WFF</th><th>Reason</th><th>Code</th></tr></thead>
+              <tbody>
+                <tr><td>①</td><td><code>¬(q ∨ r)</code></td><td>Premise</td><td><code>P</code></td></tr>
+                <tr><td>②</td><td><code>¬q ∧ ¬r</code></td><td>De Morgan's laws using ①</td><td><code>T①E</code></td></tr>
+                <tr><td>③</td><td><code>¬q</code></td><td>Simplification using ②</td><td><code>T②I</code></td></tr>
+                <tr><td>④</td><td><code>p → q</code></td><td>Premise</td><td><code>P</code></td></tr>
+                <tr><td>⑤</td><td><code>¬p</code></td><td>Modus tollens using ③ and ④</td><td><code>T③,④I</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== INTERACTIVE TRUTH TABLE SANDBOX ==================== -->
+      <article id="sandbox-tool" class="topic-section">
+        <div class="section-header">
+          <span class="sec-badge">⚡</span>
+          <h3>Interactive Truth Table &amp; WFF Classifier</h3>
+        </div>
+        <div class="card sandbox-card">
+          <p>Test any formula from Chapter 1 or your own homework. Supported operators: <code>!</code> / <code>~</code> (¬), <code>&amp;</code> (∧), <code>|</code> (∨), <code>^</code> (⊕), <code>-&gt;</code> (→), <code>&lt;-&gt;</code> (↔).</p>
+          <div class="sandbox-controls">
+            <input type="text" id="wffInput" value="(p -> q) <-> (!p | q)" placeholder="Enter formula, e.g., (p & (p -> q)) -> q" />
+            <button id="generateTtBtn" class="action-btn accent">Generate Table</button>
+          </div>
+          <div class="preset-chips">
+            <button class="chip" data-formula="p -> (p | q)">p → (p ∨ q)</button>
+            <button class="chip" data-formula="(p | q) -> r">(p ∨ q) → r</button>
+            <button class="chip" data-formula="p & (!p & q)">p ∧ (¬p ∧ q)</button>
+            <button class="chip" data-formula="q & (!r -> p)">q ∧ (¬r → p)</button>
+            <button class="chip" data-formula="((p -> q) & (q -> r)) -> (p -> r)">Hypothetical Syllogism</button>
+            <button class="chip" data-formula="((p | q) & (!p | r)) -> (q | r)">Resolution</button>
+          </div>
+          <div id="sandboxStatus" class="sandbox-status"></div>
+          <div id="sandboxOutput" class="table-wrap"></div>
+        </div>
+      </article>
+
+      <!-- Bottom Chapter Pagination -->
+      <nav class="chapter-pager" aria-label="Chapter Navigation">
+        <a href="index.html" class="pager-btn">← Main Course Index</a>
+        <a href="chapter2.html" class="pager-btn next">Next: Chapter 2 (Predicate Logic) →</a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

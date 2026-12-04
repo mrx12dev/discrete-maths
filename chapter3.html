@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 3: Set Theory — Discrete Mathematics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .venn-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.75rem;
+    }
+    .venn-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.85rem;
+      text-align: center;
+    }
+    .venn-card svg {
+      width: 100%;
+      max-width: 210px;
+      height: auto;
+      display: block;
+      margin: 0 auto 0.45rem;
+    }
+    .venn-card strong {
+      display: block;
+      color: var(--accent-lime);
+      font-size: 0.86rem;
+    }
+    .venn-card span {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+    .calc-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      flex-wrap: wrap;
+    }
+    .calc-tab {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .calc-tab.active {
+      border-color: var(--accent-lime);
+      color: var(--accent-lime);
+      background: rgba(178, 255, 0, 0.08);
+    }
+    @media (max-width: 860px) {
+      .venn-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-page="3">
+  <div class="app-shell">
+    <!-- Shared Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="brand">
+        <div class="brand-badge">DM</div>
+        <div>
+          <h1>Discrete Math</h1>
+          <p>Course Index (Ch 1–6)</p>
+        </div>
+      </a>
+
+      <div class="nav-group-label">Navigation</div>
+      <nav class="chapter-nav" aria-label="Course Chapters">
+        <a href="index.html" class="chapter-link" data-nav="index">
+          <span class="ch-num">⌂</span>
+          <span class="ch-info">
+            <strong>Main Index</strong>
+            <small>Back to All Chapters</small>
+          </span>
+        </a>
+
+        <a href="chapter1.html" class="chapter-link" data-nav="1">
+          <span class="ch-num">01</span>
+          <span class="ch-info">
+            <strong>Propositional Logic</strong>
+            <small>4 Sections • Complete</small>
+          </span>
+          <span class="status-dot ready" data-dot="1"></span>
+        </a>
+
+        <a href="chapter2.html" class="chapter-link" data-nav="2">
+          <span class="ch-num">02</span>
+          <span class="ch-info">
+            <strong>Predicate Logic</strong>
+            <small>4 Sections • Complete</small>
+          </span>
+          <span class="status-dot ready" data-dot="2"></span>
+        </a>
+
+        <a href="chapter3.html" class="chapter-link active" data-nav="3">
+          <span class="ch-num">03</span>
+          <span class="ch-info">
+            <strong>Set Theory</strong>
+            <small>3 Sections • Complete</small>
+          </span>
+          <span class="status-dot ready" data-dot="3"></span>
+        </a>
+
+        <a href="chapter4.html" class="chapter-link" data-nav="4">
+          <span class="ch-num">04</span>
+          <span class="ch-info">
+            <strong>Chapter 4</strong>
+            <small>Pending Upload</small>
+          </span>
+          <span class="status-dot pending" data-dot="4"></span>
+        </a>
+
+        <a href="chapter5.html" class="chapter-link" data-nav="5">
+          <span class="ch-num">05</span>
+          <span class="ch-info">
+            <strong>Chapter 5</strong>
+            <small>Pending Upload</small>
+          </span>
+          <span class="status-dot pending" data-dot="5"></span>
+        </a>
+
+        <a href="chapter6.html" class="chapter-link" data-nav="6">
+          <span class="ch-num">06</span>
+          <span class="ch-info">
+            <strong>Chapter 6</strong>
+            <small>Pending Upload</small>
+          </span>
+          <span class="status-dot pending" data-dot="6"></span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="legend-card">
+          <p class="legend-title">Set Notation Quick Key</p>
+          <ul>
+            <li><code>∈ / ∉</code> — Element / Not Element</li>
+            <li><code>⊆ / ⊂</code> — Subset / Proper Subset</li>
+            <li><code>P(S)</code> — Power Set (<code>|P(S)| = 2ⁿ</code>)</li>
+            <li><code>A ⊕ B</code> — Symmetric Difference</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Chapter 3 Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="searchInput" placeholder="Filter Chapter 3 sets, subsets, power sets, identities, membership tables, or inclusion-exclusion..." />
+          <button id="clearSearchBtn" class="clear-btn" title="Clear search">✕</button>
+        </div>
+        <div class="topbar-actions">
+          <button id="toggleAnswersBtn" class="action-btn accent">
+            Practice Mode: Hide Solutions
+          </button>
+        </div>
+      </header>
+
+      <div class="chapter-hero">
+        <div class="hero-tag">Chapter 03 • Discrete Mathematics</div>
+        <h2>Set Theory</h2>
+        <p>
+          Complete extraction of Sections 3.1–3.3: set representations &amp; standard number sets, subsets &amp; Venn diagrams,
+          cardinality &amp; power sets, set operations &amp; algebraic identities, membership tables, and the Inclusion-Exclusion Principle.
+        </p>
+
+        <div class="section-pills">
+          <a href="#sec-3-1" class="pill">3.1 Sets</a>
+          <a href="#sec-3-2" class="pill">3.2 Set Operations</a>
+          <a href="#sec-3-3" class="pill">3.3 Inclusion-Exclusion</a>
+          <a href="#set-sandbox" class="pill special">⚡ Set &amp; Inclusion-Exclusion Calculator</a>
+        </div>
+      </div>
+
+      <!-- ==================== SECTION 3.1 ==================== -->
+      <article id="sec-3-1" class="topic-section searchable-block">
+        <div class="section-header">
+          <span class="sec-badge">3.1</span>
+          <h3>Sets</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag def">Guidance &amp; Definition 1</div>
+            <h4>Sets, Elements, and Representations</h4>
+            <p class="def-box">
+              A <strong>set</strong> is an unordered collection of objects, called <strong>elements</strong> or <strong>members</strong>.
+              <code>a ∈ A</code> denotes that <code>a</code> is an element of <code>A</code>; <code>a ∉ A</code> denotes that <code>a</code> is not in <code>A</code>.
+              Sets use upper-case letters (<code>A, B, S</code>) and elements use lower-case letters (<code>a, b, x</code>).
+            </p>
+            <ul class="clean-list compact">
+              <li><strong>Enumeration (Roster):</strong> <code>{2, 3, 5}</code></li>
+              <li><strong>Set-Builder Notation:</strong> <code>{x | P(x)}</code>, where <code>P</code> is a mathematically definite property.</li>
+              <li><strong>Multiple Representations of the Same Set:</strong> <code>{2, 3, 5}</code> = <em>"All prime numbers in [1, 7)"</em> = <em>"All real roots of x³ - 10x² + 31x - 30 = 0"</em> = <code>{x | x³ - 10x² + 31x - 30 = 0, x ∈ ℝ}</code>.</li>
+              <li><strong>Example 1:</strong> English vowels <code>V = {a, e, i, o, u}</code>; odd positive integers less than 10: <code>O = {1, 3, 5, 7, 9} = {x ∈ ℤ⁺ | x is odd and x &lt; 10}</code>.</li>
+            </ul>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag def">Standard Sets &amp; Intervals</div>
+            <h4>Number Systems &amp; Real Intervals</h4>
+            <ul class="clean-list compact">
+              <li><code>ℕ = {0, 1, 2, 3, ...}</code> — Natural numbers</li>
+              <li><code>ℤ = {..., -2, -1, 0, 1, 2, ...}</code> — Integers</li>
+              <li><code>ℤ⁺ = {1, 2, 3, ...}</code> — Positive integers</li>
+              <li><code>ℚ = {p/q | p ∈ ℤ, q ∈ ℤ, and q ≠ 0}</code> — Rational numbers</li>
+              <li><code>ℝ</code> — Real numbers &nbsp;|&nbsp; <code>ℝ⁺</code> — Positive real numbers</li>
+              <li><code>ℂ</code> — Complex numbers</li>
+            </ul>
+            <p class="sub-label" style="margin-top: 0.75rem;">Real Number Intervals (<code>a &lt; b</code>):</p>
+            <div class="split-cols">
+              <div class="mini-box">
+                <strong>Closed / Half-Open</strong>
+                <code>[a, b] = {x | a ≤ x ≤ b}</code><br />
+                <code>[a, b) = {x | a ≤ x &lt; b}</code>
+              </div>
+              <div class="mini-box">
+                <strong>Half-Open / Open</strong>
+                <code>(a, b] = {x | a &lt; x ≤ b}</code><br />
+                <code>(a, b) = {x | a &lt; x &lt; b}</code>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Definitions 2 & 3 + Empty Set + Venn Diagram -->
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag def">Definitions 2 &amp; 3</div>
+            <h4>Set Equality, Subsets, and the Empty Set</h4>
+            <ul class="clean-list">
+              <li>
+                <strong>Set Equality (Definition 2):</strong> Two sets are equal iff they have the exact same elements:
+                <code>A = B ⇔ ∀x(x ∈ A ↔ x ∈ B)</code>. Order and repeated elements do not matter: <code>{1, 3, 5} = {3, 5, 1} = {1, 3, 3, 3, 5, 5, 5, 5}</code>.
+              </li>
+              <li>
+                <strong>Subset (Definition 3):</strong> <code>A ⊆ B ⇔ ∀x(x ∈ A → x ∈ B)</code>.
+              </li>
+              <li>
+                <strong>Proper Subset (<code>A ⊂ B</code>):</strong> <code>A ⊆ B</code> and there exists at least one <code>a ∈ B</code> with <code>a ∉ A</code>.
+              </li>
+              <li>
+                <strong>Not a Subset (<code>A ⊈ B</code>):</strong> There exists at least one <code>x</code> such that <code>x ∈ A</code> and <code>x ∉ B</code>.
+              </li>
+              <li>
+                <strong>Double-Inclusion Criterion:</strong> For any two sets <code>A, B</code>: <code>A = B ⇔ A ⊆ B and B ⊆ A</code>.
+              </li>
+              <li>
+                <strong>Unique Empty Set (<code>∅</code>):</strong> A set with no elements (e.g., <code>{x | x is an integer and x &gt; x}</code>). <code>∅</code> is a subset of every set (<code>∀B, ∅ ⊆ B</code>), and any two empty sets satisfy <code>∅₁ ⊆ ∅₂</code> and <code>∅₂ ⊆ ∅₁</code>, hence <code>∅₁ = ∅₂</code>.
+              </li>
+            </ul>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag def">Venn Diagrams &amp; Definitions 4–5</div>
+            <h4>Venn Diagrams, Cardinality, Finite &amp; Infinite Sets</h4>
+            <p class="note">Introduced by English mathematician <strong>John Venn (1881)</strong>: a rectangle represents the universal set <code>U</code> (or <code>E</code>), and circles inside represent sets.</p>
+            <div class="venn-card" style="margin: 0.65rem 0;">
+              <svg viewBox="0 0 220 120" aria-label="Venn diagram of A subset B inside E">
+                <rect x="4" y="4" width="212" height="112" rx="8" fill="#1c263b" stroke="#00fff1" stroke-width="1.5"/>
+                <text x="16" y="24" fill="#00fff1" font-size="13" font-weight="700">E (U)</text>
+                <ellipse cx="122" cy="64" rx="74" ry="42" fill="rgba(0, 255, 241, 0.12)" stroke="#00fff1" stroke-width="1.5"/>
+                <text x="172" y="68" fill="#f1f5f9" font-size="13" font-weight="700">B</text>
+                <circle cx="96" cy="64" r="26" fill="rgba(178, 255, 0, 0.22)" stroke="#b2ff00" stroke-width="1.5"/>
+                <text x="91" y="68" fill="#b2ff00" font-size="13" font-weight="700">A</text>
+              </svg>
+              <strong>Subset Relation: <code>A ⊆ B ⊆ E</code></strong>
+            </div>
+            <ul class="clean-list compact">
+              <li><strong>Finite Set &amp; Cardinality (Definition 4):</strong> If <code>S</code> has <code>n</code> distinct elements (<code>n ≥ 0</code>), <code>S</code> is finite and its cardinality is <code>|S| = n</code>. Examples: <code>|{1,3,5,7,9}| = 5</code>, <code>|English alphabet| = 26</code>, <code>|∅| = 0</code>.</li>
+              <li><strong>Infinite Set (Definition 5):</strong> A set that is not finite (e.g., <code>ℕ, ℤ, ℤ⁺, ℚ, ℝ, ℝ⁺, ℂ</code>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Power Set & Exercises -->
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag def">Power Set</div>
+            <h4>Definition &amp; Cardinality Formula</h4>
+            <p class="def-box">
+              Given a set <code>S</code>, the <strong>power set</strong> <code>P(S)</code> is the set of all subsets of <code>S</code>:
+              <code>P(S) = {x | x ⊆ S}</code>.
+            </p>
+            <ul class="clean-list compact">
+              <li><code>P({a, b}) = {∅, {a}, {b}, {a, b}}</code> (4 subsets)</li>
+              <li><code>P(∅) = {∅}</code> (1 subset, so <code>|P(∅)| = 1</code>)</li>
+              <li><strong>Cardinality Theorem:</strong> If <code>|A| = n</code>, then <code>|P(A)| = 2ⁿ</code>.</li>
+            </ul>
+          </div>
+
+          <div class="card exercise-card searchable-item">
+            <div class="card-header-flex">
+              <span class="card-tag exercise">Exercises (Section 3.1 — Slide 18, Solved)</span>
+              <button class="reveal-btn">Hide Answer</button>
+            </div>
+            <h4>Power Set of <code>{0, 1, 2}</code> &amp; Nested Power Set <code>B = P(P(A))</code></h4>
+            <div class="solution-body">
+              <ol class="step-list">
+                <li>
+                  <strong>What is <code>P({0, 1, 2})</code>?</strong> (<code>2³ = 8</code> subsets):<br />
+                  <code>P({0, 1, 2}) = {∅, {0}, {1}, {2}, {0, 1}, {0, 2}, {1, 2}, {0, 1, 2}}</code>
+                </li>
+                <li>
+                  <strong>Let <code>A = {∅}</code> and <code>B = P(P(A))</code>. Which statements are true?</strong><br />
+                  First expand step-by-step: <code>P(A) = {∅, {∅}}</code> (size 2), so<br />
+                  <code>B = P(P(A)) = { ∅, {∅}, {{∅}}, {∅, {∅}} }</code> (size <code>2² = 4</code>).<br />
+                  • <code>∅ ∈ B</code> → <span class="badge true">True</span> (<code>∅</code> is the first element of <code>B</code>)<br />
+                  • <code>∅ ⊆ B</code> → <span class="badge true">True</span> (the empty set is a subset of every set)<br />
+                  • <code>{{∅}, {{∅}}} ∈ B</code> → <span class="badge false">False</span> (<code>{{∅}}</code> is not an element of <code>P(A)</code>, so this set is not a subset of <code>P(A)</code>)<br />
+                  • <code>{∅, {∅}} ∈ B</code> → <span class="badge true">True</span> (since <code>P(A) ⊆ P(A)</code>, <code>P(A) ∈ B</code>)
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SECTION 3.2 ==================== -->
+      <article id="sec-3-2" class="topic-section searchable-block">
+        <div class="section-header">
+          <span class="sec-badge">3.2</span>
+          <h3>Set Operations</h3>
+        </div>
+
+        <!-- Definitions 1–6 with Visual Venn Diagrams -->
+        <div class="card searchable-item">
+          <div class="card-tag def">Definitions 1 – 6</div>
+          <h4>Fundamental Set Operations &amp; Venn Diagrams</h4>
+          <div class="venn-grid">
+            <div class="venn-card">
+              <svg viewBox="0 0 200 110">
+                <rect x="2" y="2" width="196" height="106" rx="6" fill="#121824" stroke="#64748b"/>
+                <circle cx="80" cy="55" r="34" fill="rgba(0, 255, 241, 0.35)" stroke="#00fff1" stroke-width="1.5"/>
+                <circle cx="120" cy="55" r="34" fill="rgba(0, 255, 241, 0.35)" stroke="#00fff1" stroke-width="1.5"/>
+                <text x="64" y="59" fill="#fff" font-size="12" font-weight="700">A</text>
+                <text x="128" y="59" fill="#fff" font-size="12" font-weight="700">B</text>
+              </svg>
+              <strong>1. Union: <code>A ∪ B</code></strong>
+              <span><code>{x | x ∈ A ∨ x ∈ B}</code></span>
+            </div>
+
+            <div class="venn-card">
+              <svg viewBox="0 0 200 110">
+                <rect x="2" y="2" width="196" height="106" rx="6" fill="#121824" stroke="#64748b"/>
+                <defs>
+                  <clipPath id="clipA"><circle cx="80" cy="55" r="34"/></clipPath>
+                </defs>
+                <circle cx="80" cy="55" r="34" fill="transparent" stroke="#00fff1" stroke-width="1.5"/>
+                <circle cx="120" cy="55" r="34" fill="transparent" stroke="#00fff1" stroke-width="1.5"/>
+                <circle cx="120" cy="55" r="34" fill="rgba(178, 255, 0, 0.45)" clip-path="url(#clipA)"/>
+                <text x="60" y="59" fill="#fff" font-size="12" font-weight="700">A</text>
+                <text x="132" y="59" fill="#fff" font-size="12" font-weight="700">B</text>
+              </svg>
+              <strong>2. Intersection: <code>A ∩ B</code></strong>
+              <span><code>{x | x ∈ A ∧ x ∈ B}</code></span>
+            </div>
+
+            <div class="venn-card">
+              <svg viewBox="0 0 200 110">
+                <rect x="2" y="2" width="196" height="106" rx="6" fill="#121824" stroke="#64748b"/>
+                <circle cx="62" cy="55" r="28" fill="rgba(0, 255, 241, 0.25)" stroke="#00fff1" stroke-width="1.5"/>
+                <circle cx="138" cy="55" r="28" fill="rgba(178, 255, 0, 0.25)" stroke="#b2ff00" stroke-width="1.5"/>
+                <text x="57" y="59" fill="#fff" font-size="12" font-weight="700">A</text>
+                <text x="133" y="59" fill="#fff" font-size="12" font-weight="700">B</text>
+              </svg>
+              <strong>3. Disjoint Sets</strong>
+              <span><code>A ∩ B = ∅</code></span>
+            </div>
+
+            <div class="venn-card">
+              <svg viewBox="0 0 200 110">
+                <rect x="2" y="2" width="196" height="106" rx="6" fill="#121824" stroke="#64748b"/>
+                <circle cx="80" cy="55" r="34" fill="rgba(0, 255, 241, 0.35)" stroke="#00fff1" stroke-width="1.5"/>
+                <circle cx="120" cy="55" r="34" fill="#121824" stroke="#00fff1" stroke-width="1.5"/>
+                <text x="58" y="59" fill="#fff" font-size="12" font-weight="700">A</text>
+                <text x="128" y="59" fill="#fff" font-size="12" font-weight="700">B</text>
+              </svg>
+              <strong>4. Difference: <code>A - B</code></strong>
+              <span><code>{x | x ∈ A ∧ x ∉ B}</code></span>
+            </div>
+
+            <div class="venn-card">
+              <svg viewBox="0 0 200 110">
+                <rect x="2" y="2" width="196" height="106" rx="6" fill="rgba(0, 255, 241, 0.25)" stroke="#00fff1"/>
+                <circle cx="100" cy="55" r="30" fill="#121824" stroke="#00fff1" stroke-width="1.5"/>
+                <text x="14" y="22" fill="#00fff1" font-size="11" font-weight="700">E</text>
+                <text x="95" y="59" fill="#fff" font-size="12" font-weight="700">A</text>
+              </svg>
+              <strong>5. Complement: <code>A&#772; = U - A</code></strong>
+              <span><code>{x ∈ U | x ∉ A}</code></span>
+            </div>
+
+            <div class="venn-card">
+              <svg viewBox="0 0 200 110">
+                <rect x="2" y="2" width="196" height="106" rx="6" fill="#121824" stroke="#64748b"/>
+                <defs>
+                  <clipPath id="clipA2"><circle cx="80" cy="55" r="34"/></clipPath>
+                </defs>
+                <circle cx="80" cy="55" r="34" fill="rgba(178, 255, 0, 0.35)" stroke="#b2ff00" stroke-width="1.5"/>
+                <circle cx="120" cy="55" r="34" fill="rgba(178, 255, 0, 0.35)" stroke="#b2ff00" stroke-width="1.5"/>
+                <circle cx="120" cy="55" r="34" fill="#121824" clip-path="url(#clipA2)"/>
+                <text x="58" y="59" fill="#fff" font-size="12" font-weight="700">A</text>
+                <text x="132" y="59" fill="#fff" font-size="12" font-weight="700">B</text>
+              </svg>
+              <strong>6. Symmetric Diff: <code>A ⊕ B</code></strong>
+              <span><code>(A - B) ∪ (B - A) = (A ∪ B) - (A ∩ B)</code></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Set Operation Exercises (Slides 11–13) -->
+        <div class="grid-2">
+          <div class="card exercise-card searchable-item">
+            <div class="card-header-flex">
+              <span class="card-tag exercise">Exercises 1 (Section 3.2 — Slide 11)</span>
+              <button class="reveal-btn">Hide Answer</button>
+            </div>
+            <h4>Compute Operations for <code>U = {1..10}</code>, <code>A = {1,2,3,4,5}</code>, <code>B = {3,4,5,6,7}</code>, <code>C = {7,8,9}</code></h4>
+            <div class="solution-body">
+              <ul class="clean-list compact">
+                <li><code>A ∪ B = {1, 2, 3, 4, 5, 6, 7}</code></li>
+                <li><code>A ∩ B = {3, 4, 5}</code></li>
+                <li><code>A ∪ C = {1, 2, 3, 4, 5, 7, 8, 9}</code></li>
+                <li><code>A ∩ C = ∅</code> (disjoint)</li>
+                <li><code>A - B = {1, 2}</code> &nbsp;|&nbsp; <code>B - A = {6, 7}</code></li>
+                <li><code>A ⊕ B = {1, 2, 6, 7}</code></li>
+                <li><code>A&#772; = U - A = {6, 7, 8, 9, 10}</code></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card exercise-card searchable-item">
+            <div class="card-header-flex">
+              <span class="card-tag exercise">Exercises 2 — True or False (Slides 12–13)</span>
+              <button class="reveal-btn">Hide Answer</button>
+            </div>
+            <h4>Evaluate All 9 Set Statements</h4>
+            <div class="solution-body">
+              <ol class="step-list">
+                <li><code>A ∈ {{A}}</code> → <span class="badge false">False</span> (the element of <code>{{A}}</code> is <code>{A}</code>, not <code>A</code>)</li>
+                <li><code>{A} ∈ {{A}}</code> → <span class="badge true">True</span></li>
+                <li><code>x ∈ {x} - {{x}}</code> → <span class="badge true">True</span> (since <code>x ≠ {x}</code>, <code>{x} - {{x}} = {x}</code>)</li>
+                <li><code>{x} ⊆ {x} - {{x}}</code> → <span class="badge true">True</span> (every set is a subset of itself)</li>
+                <li><code>A - B = A ⇔ B = ∅</code> → <span class="badge false">False</span> (holds whenever <code>A ∩ B = ∅</code>)</li>
+                <li><code>A - B = ∅ ⇔ A = B</code> → <span class="badge false">False</span> (<code>A - B = ∅ ⇔ A ⊆ B</code>)</li>
+                <li><code>A - (B ∪ C) = (A - B) ∩ (A - C)</code> → <span class="badge true">True</span> (De Morgan's Law)</li>
+                <li>If <code>A ∩ B = B</code>, then <code>A = E</code> → <span class="badge false">False</span> (only implies <code>B ⊆ A</code>)</li>
+                <li>If <code>A = {x} ∪ x</code>, then <code>x ∈ A</code> and <code>{x} ⊆ A</code> → <span class="badge true">True</span> (<code>x ∈ {x} ⊆ A</code>)</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table 1 Set Identities vs Table 5 Logical Equivalences -->
+        <div class="card searchable-item">
+          <div class="card-tag def">Table 1 — Set Identities &amp; Propositional Duality</div>
+          <h4>Algebraic Laws of Set Operations</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Law Name</th>
+                  <th>Set Identity (Table 1)</th>
+                  <th>Corresponding Logical Equivalence</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Identity laws</strong></td>
+                  <td><code>A ∪ ∅ = A</code> &nbsp;|&nbsp; <code>A ∩ U = A</code></td>
+                  <td><code>p ∨ F ⇔ p</code> &nbsp;|&nbsp; <code>p ∧ T ⇔ p</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Domination laws</strong></td>
+                  <td><code>A ∪ U = U</code> &nbsp;|&nbsp; <code>A ∩ ∅ = ∅</code></td>
+                  <td><code>p ∨ T ⇔ T</code> &nbsp;|&nbsp; <code>p ∧ F ⇔ F</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Idempotent laws</strong></td>
+                  <td><code>A ∪ A = A</code> &nbsp;|&nbsp; <code>A ∩ A = A</code></td>
+                  <td><code>p ∨ p ⇔ p</code> &nbsp;|&nbsp; <code>p ∧ p ⇔ p</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Complementation law</strong></td>
+                  <td><code>(A&#772;)&#772; = A</code></td>
+                  <td><code>¬(¬p) ⇔ p</code> (Double negation)</td>
+                </tr>
+                <tr>
+                  <td><strong>Commutative laws</strong></td>
+                  <td><code>A ∪ B = B ∪ A</code> &nbsp;|&nbsp; <code>A ∩ B = B ∩ A</code></td>
+                  <td><code>p ∨ q ⇔ q ∨ p</code> &nbsp;|&nbsp; <code>p ∧ q ⇔ q ∧ p</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Associative laws</strong></td>
+                  <td><code>A ∪ (B ∪ C) = (A ∪ B) ∪ C</code><br /><code>A ∩ (B ∩ C) = (A ∩ B) ∩ C</code></td>
+                  <td><code>(p ∨ q) ∨ r ⇔ p ∨ (q ∨ r)</code><br /><code>(p ∧ q) ∧ r ⇔ p ∧ (q ∧ r)</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Distributive laws</strong></td>
+                  <td><code>A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)</code><br /><code>A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)</code></td>
+                  <td><code>p ∧ (q ∨ r) ⇔ (p ∧ q) ∨ (p ∧ r)</code><br /><code>p ∨ (q ∧ r) ⇔ (p ∨ q) ∧ (p ∨ r)</code></td>
+                </tr>
+                <tr>
+                  <td><strong>De Morgan's laws</strong></td>
+                  <td><code>(A ∪ B)&#772; = A&#772; ∩ B&#772;</code><br /><code>(A ∩ B)&#772; = A&#772; ∪ B&#772;</code></td>
+                  <td><code>¬(p ∨ q) ⇔ ¬p ∧ ¬q</code><br /><code>¬(p ∧ q) ⇔ ¬p ∨ ¬q</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Set Equality Proof Examples & Membership Tables -->
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag example">Examples — Set Equality Proofs (Slides 17–18)</div>
+            <h4>Set-Builder Proof &amp; Set-Identity Proof</h4>
+            <p class="sub-label">1. Show <code>(A ∩ B)&#772; = A&#772; ∪ B&#772;</code> via Set-Builder Notation:</p>
+            <div class="proof-box">
+              <code>(A ∩ B)&#772; = {x | x ∉ A ∩ B}</code><br />
+              <code>= {x | ¬(x ∈ (A ∩ B))}</code><br />
+              <code>= {x | ¬(x ∈ A ∧ x ∈ B)}</code><br />
+              <code>= {x | x ∉ A ∨ x ∉ B}</code> <span>(De Morgan's law)</span><br />
+              <code>= {x | x ∈ A&#772; ∨ x ∈ B&#772;} = A&#772; ∪ B&#772;</code>
+            </div>
+            <p class="sub-label">2. Show <code>(A ∪ (B ∩ C))&#772; = (C&#772; ∪ B&#772;) ∩ A&#772;</code> via Set Identities:</p>
+            <div class="proof-box">
+              <code>(A ∪ (B ∩ C))&#772; = A&#772; ∩ (B ∩ C)&#772;</code> <span>(De Morgan's law)</span><br />
+              <code>= A&#772; ∩ (B&#772; ∪ C&#772;)</code> <span>(De Morgan's law)</span><br />
+              <code>= (B&#772; ∪ C&#772;) ∩ A&#772;</code> <span>(Commutative law)</span><br />
+              <code>= (C&#772; ∪ B&#772;) ∩ A&#772;</code> <span>(Commutative law)</span>
+            </div>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag def">Table 2 — Membership Table Method (Slides 19–21)</div>
+            <h4>Proving <code>A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)</code></h4>
+            <p class="note"><code>1</code> indicates an element belongs to the set; <code>0</code> indicates it does not. Identical columns prove set equality.</p>
+            <div class="table-wrap">
+              <table class="mini-tt">
+                <thead>
+                  <tr>
+                    <th>A</th>
+                    <th>B</th>
+                    <th>C</th>
+                    <th>B ∪ C</th>
+                    <th class="highlight-cyan">A ∩ (B ∪ C)</th>
+                    <th>A ∩ B</th>
+                    <th>A ∩ C</th>
+                    <th class="highlight-lime">(A ∩ B) ∪ (A ∩ C)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>1</td><td>1</td><td>1</td><td>1</td><td class="t-val">1</td><td>1</td><td>1</td><td class="t-val">1</td></tr>
+                  <tr><td>1</td><td>1</td><td>0</td><td>1</td><td class="t-val">1</td><td>1</td><td>0</td><td class="t-val">1</td></tr>
+                  <tr><td>1</td><td>0</td><td>1</td><td>1</td><td class="t-val">1</td><td>0</td><td>1</td><td class="t-val">1</td></tr>
+                  <tr><td>1</td><td>0</td><td>0</td><td>0</td><td class="f-val">0</td><td>0</td><td>0</td><td class="f-val">0</td></tr>
+                  <tr><td>0</td><td>1</td><td>1</td><td>1</td><td class="f-val">0</td><td>0</td><td>0</td><td class="f-val">0</td></tr>
+                  <tr><td>0</td><td>1</td><td>0</td><td>1</td><td class="f-val">0</td><td>0</td><td>0</td><td class="f-val">0</td></tr>
+                  <tr><td>0</td><td>0</td><td>1</td><td>1</td><td class="f-val">0</td><td>0</td><td>0</td><td class="f-val">0</td></tr>
+                  <tr><td>0</td><td>0</td><td>0</td><td>0</td><td class="f-val">0</td><td>0</td><td>0</td><td class="f-val">0</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SECTION 3.3 ==================== -->
+      <article id="sec-3-3" class="topic-section searchable-block">
+        <div class="section-header">
+          <span class="sec-badge">3.3</span>
+          <h3>Inclusion-Exclusion Principle</h3>
+        </div>
+
+        <!-- Formulas for 2, 3, and r sets -->
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag def">Two &amp; Three Sets Formulas</div>
+            <h4>Correcting Overcounts in Set Unions</h4>
+            <div class="def-box">
+              <strong>Two Sets:</strong> <code>|A ∪ B| = |A| + |B| - |A ∩ B|</code><br />
+              <span>(<code>|A| + |B|</code> counts elements in <code>A ∩ B</code> twice, so we subtract <code>|A ∩ B|</code> once.)</span>
+            </div>
+            <div class="def-box">
+              <strong>Three Sets:</strong><br />
+              <code>|A ∪ B ∪ C| = |A| + |B| + |C| - |A ∩ B| - |A ∩ C| - |B ∩ C| + |A ∩ B ∩ C|</code>
+            </div>
+            <ul class="clean-list compact">
+              <li><strong>Step 1 (<code>|A|+|B|+|C|</code>):</strong> Counts single-set regions <code>1×</code>, 2-set overlaps <code>2×</code>, triple overlap <code>3×</code>.</li>
+              <li><strong>Step 2 (Subtract pairs):</strong> Reduces 2-set overlaps to <code>1×</code>, but reduces triple overlap to <code>3 - 3 = 0×</code>.</li>
+              <li><strong>Step 3 (Add <code>|A ∩ B ∩ C|</code>):</strong> Restores triple overlap to <code>0 + 1 = 1×</code>.</li>
+            </ul>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag def">General Formula (r Sets)</div>
+            <h4>Inclusion-Exclusion for <code>r</code> Finite Sets</h4>
+            <div class="def-box">
+              <code>|A₁ ∪ A₂ ∪ ... ∪ Aᵣ| = ∑ |Aᵢ| - ∑ |Aᵢ ∩ Aⱼ| + ∑ |Aᵢ ∩ Aⱼ ∩ Aₖ| - ... + (-1)ʳ⁻¹ |A₁ ∩ A₂ ∩ ... ∩ Aᵣ|</code>
+            </div>
+            <p class="note">
+              Alternate signs: add all single set sizes (<code>1 ≤ i ≤ r</code>), subtract all pairwise intersections (<code>1 ≤ i &lt; j ≤ r</code>),
+              add all 3-way intersections (<code>1 ≤ i &lt; j &lt; k ≤ r</code>), and continue up to <code>(-1)ʳ⁻¹</code> times the <code>r</code>-way intersection.
+            </p>
+          </div>
+        </div>
+
+        <!-- Example 1 & Example 2 -->
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag example">Example 1 (Slides 5–6)</div>
+            <h4>Football &amp; Basketball Survey (2 Sets)</h4>
+            <p class="note">Class size <code>|U| = 48</code>; football <code>|A| = 15</code>; basketball <code>|B| = 25</code>; both <code>|A ∩ B| = 8</code>. How many like neither?</p>
+            <div class="proof-box">
+              <code>|A ∪ B| = |A| + |B| - |A ∩ B| = 15 + 25 - 8 = 32</code><br />
+              By De Morgan's Law: <code>|A&#772; ∩ B&#772;| = |(A ∪ B)&#772;| = |U| - |A ∪ B| = 48 - 32 = 16</code> students.
+            </div>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag example">Example 2 (Slides 11–13)</div>
+            <h4>Course Selection Among 272 Students (3 Sets)</h4>
+            <p class="note"><code>|U| = 272</code>; Math <code>|M| = 64</code>, Computing <code>|C| = 94</code>, Finance <code>|F| = 58</code>; <code>|M ∩ F| = 28</code>, <code>|M ∩ C| = 26</code>, <code>|C ∩ F| = 22</code>; all three <code>|M ∩ C ∩ F| = 14</code>.</p>
+            <div class="proof-box">
+              <code>|M ∪ C ∪ F| = 64 + 94 + 58 - 28 - 26 - 22 + 14 = 154</code><br />
+              • <strong>Select none:</strong> <code>272 - 154 = 118</code><br />
+              • <strong>Disjoint regions:</strong> All three = <code>14</code>; <code>M∩C</code> only = <code>12</code>; <code>M∩F</code> only = <code>14</code>; <code>C∩F</code> only = <code>8</code>; Only <code>M</code> = <code>24</code>; Only <code>C</code> = <code>60</code>; Only <code>F</code> = <code>22</code>.<br />
+              • <strong>Select only one course:</strong> <code>24 + 60 + 22 = 106</code>.
+            </div>
+          </div>
+        </div>
+
+        <!-- Unanswered Exercise on Slide 14 -->
+        <div class="card exercise-card searchable-item">
+          <div class="card-header-flex">
+            <span class="card-tag exercise">Exercises (Section 3.3 — Slide 14, Solved)</span>
+            <button class="reveal-btn">Hide Answer</button>
+          </div>
+          <h4>Vegetable Survey Among 300 College Students</h4>
+          <p>
+            In a survey of <code>300</code> college students: <code>70</code> like Brussels sprouts (<code>Bₛ</code>), <code>80</code> like broccoli (<code>Bᵣ</code>), <code>60</code> like cauliflower (<code>C</code>),
+            <code>50</code> like both Brussels sprouts and broccoli, <code>40</code> like both Brussels sprouts and cauliflower, <code>30</code> like both broccoli and cauliflower, and <code>20</code> like all three.
+            <strong>How many of the 300 students do not like any of the vegetables?</strong>
+          </p>
+          <div class="solution-body">
+            <div class="proof-box">
+              <strong>1. Find the union cardinality <code>|Bₛ ∪ Bᵣ ∪ C|</code>:</strong><br />
+              <code>|Bₛ ∪ Bᵣ ∪ C| = |Bₛ| + |Bᵣ| + |C| - |Bₛ ∩ Bᵣ| - |Bₛ ∩ C| - |Bᵣ ∩ C| + |Bₛ ∩ Bᵣ ∩ C|</code><br />
+              <code>= 70 + 80 + 60 - 50 - 40 - 30 + 20 = 110</code> students like at least one vegetable.<br /><br />
+              <strong>2. Subtract from the total survey size <code>|U| = 300</code>:</strong><br />
+              <code>|(Bₛ ∪ Bᵣ ∪ C)&#772;| = 300 - 110 = 190</code> students do not like any of the three vegetables.<br />
+              <span>(Disjoint region check: All 3 = 20; Bₛ∩Bᵣ only = 30; Bₛ∩C only = 20; Bᵣ∩C only = 10; Only Bₛ = 0; Only Bᵣ = 20; Only C = 10 → Sum = 110.)</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== INTERACTIVE SET & INCLUSION-EXCLUSION CALCULATOR ==================== -->
+      <article id="set-sandbox" class="topic-section">
+        <div class="section-header">
+          <span class="sec-badge">⚡</span>
+          <h3>Interactive Set Operations &amp; Inclusion-Exclusion Calculator</h3>
+        </div>
+        <div class="card sandbox-card">
+          <div class="calc-tabs">
+            <button class="calc-tab active" data-tab="opsTab">Set Operations (U, A, B)</button>
+            <button class="calc-tab" data-tab="ieTab">3-Set Inclusion-Exclusion Solver</button>
+          </div>
+
+          <!-- Tab 1: Set Operations -->
+          <div id="opsTab">
+            <p>Enter comma-separated elements for Universal Set <code>U</code>, Set <code>A</code>, and Set <code>B</code>:</p>
+            <div class="sandbox-controls">
+              <input type="text" id="setUInput" value="1, 2, 3, 4, 5, 6, 7, 8, 9, 10" placeholder="Universal Set U" />
+              <input type="text" id="setAInput" value="1, 2, 3, 4, 5" placeholder="Set A" />
+              <input type="text" id="setBInput" value="3, 4, 5, 6, 7" placeholder="Set B" />
+              <button id="calcSetsBtn" class="action-btn accent">Compute Sets</button>
+            </div>
+            <div id="setOpsOutput" class="table-wrap"></div>
+          </div>
+
+          <!-- Tab 2: Inclusion-Exclusion -->
+          <div id="ieTab" style="display: none;">
+            <p>Compute union size, outside count, and every disjoint Venn region for 3 sets (preloaded with Slide 14's vegetable survey):</p>
+            <div class="sandbox-controls">
+              <input type="number" id="ieU" value="300" placeholder="|U| Total" />
+              <input type="number" id="ieA" value="70" placeholder="|A|" />
+              <input type="number" id="ieB" value="80" placeholder="|B|" />
+              <input type="number" id="ieC" value="60" placeholder="|C|" />
+            </div>
+            <div class="sandbox-controls">
+              <input type="number" id="ieAB" value="50" placeholder="|A ∩ B|" />
+              <input type="number" id="ieAC" value="40" placeholder="|A ∩ C|" />
+              <input type="number" id="ieBC" value="30" placeholder="|B ∩ C|" />
+              <input type="number" id="ieABC" value="20" placeholder="|A ∩ B ∩ C|" />
+              <button id="calcIeBtn" class="action-btn accent">Solve Regions</button>
+            </div>
+            <div class="preset-chips">
+              <button class="ie-preset" data-vals="300,70,80,60,50,40,30,20">Slide 14: Vegetables (300)</button>
+              <button class="ie-preset" data-vals="272,64,94,58,26,28,22,14">Example 2: Courses (272)</button>
+            </div>
+            <div id="ieOutput" class="table-wrap"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bottom Chapter Pagination -->
+      <nav class="chapter-pager" aria-label="Chapter Navigation">
+        <a href="chapter2.html" class="pager-btn">← Previous: Chapter 2 (Predicate Logic)</a>
+        <a href="index.html" class="pager-btn">⌂ Main Course Index</a>
+        <a href="chapter4.html" class="pager-btn next">Next: Chapter 4 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Calculator Tabs
+      document.querySelectorAll(".calc-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".calc-tab").forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          const target = tab.dataset.tab;
+          document.getElementById("opsTab").style.display = target === "opsTab" ? "block" : "none";
+          document.getElementById("ieTab").style.display = target === "ieTab" ? "block" : "none";
+        });
+      });
+
+      // Set Operations Calculator
+      const parseSet = (str) =>
+        Array.from(
+          new Set(
+            str
+              .split(",")
+              .map((s) => s.trim())
+              .filter(Boolean)
+          )
+        );
+      const fmtSet = (arr) => (arr.length ? `{ ${arr.join(", ")} }` : "∅");
+
+      function runSetCalc() {
+        const U = parseSet(document.getElementById("setUInput").value);
+        const A = parseSet(document.getElementById("setAInput").value);
+        const B = parseSet(document.getElementById("setBInput").value);
+
+        const union = Array.from(new Set([...A, ...B]));
+        const inter = A.filter((x) => B.includes(x));
+        const diffAB = A.filter((x) => !B.includes(x));
+        const diffBA = B.filter((x) => !A.includes(x));
+        const symDiff = [...diffAB, ...diffBA];
+        const compA = U.filter((x) => !A.includes(x));
+        const compB = U.filter((x) => !B.includes(x));
+
+        document.getElementById("setOpsOutput").innerHTML = `
+          <table>
+            <thead><tr><th>Operation</th><th>Result</th><th>Cardinality</th></tr></thead>
+            <tbody>
+              <tr><td><code>A ∪ B</code> (Union)</td><td><code>${fmtSet(union)}</code></td><td>${union.length}</td></tr>
+              <tr><td><code>A ∩ B</code> (Intersection)</td><td><code>${fmtSet(inter)}</code></td><td>${inter.length}</td></tr>
+              <tr><td><code>A - B</code> (Difference)</td><td><code>${fmtSet(diffAB)}</code></td><td>${diffAB.length}</td></tr>
+              <tr><td><code>B - A</code> (Difference)</td><td><code>${fmtSet(diffBA)}</code></td><td>${diffBA.length}</td></tr>
+              <tr><td><code>A ⊕ B</code> (Symmetric Diff)</td><td><code>${fmtSet(symDiff)}</code></td><td>${symDiff.length}</td></tr>
+              <tr><td><code>A&#772; = U - A</code> (Complement of A)</td><td><code>${fmtSet(compA)}</code></td><td>${compA.length}</td></tr>
+              <tr><td><code>B&#772; = U - B</code> (Complement of B)</td><td><code>${fmtSet(compB)}</code></td><td>${compB.length}</td></tr>
+              <tr><td><code>|P(A)|</code> &amp; <code>|P(B)|</code> (Power Set Sizes)</td><td><code>2^${A.length}</code> and <code>2^${B.length}</code></td><td>${2 ** A.length} &amp; ${2 ** B.length}</td></tr>
+            </tbody>
+          </table>`;
+      }
+
+      document.getElementById("calcSetsBtn").addEventListener("click", runSetCalc);
+      runSetCalc();
+
+      // 3-Set Inclusion-Exclusion Calculator
+      function runIeCalc() {
+        const U = Number(document.getElementById("ieU").value) || 0;
+        const A = Number(document.getElementById("ieA").value) || 0;
+        const B = Number(document.getElementById("ieB").value) || 0;
+        const C = Number(document.getElementById("ieC").value) || 0;
+        const AB = Number(document.getElementById("ieAB").value) || 0;
+        const AC = Number(document.getElementById("ieAC").value) || 0;
+        const BC = Number(document.getElementById("ieBC").value) || 0;
+        const ABC = Number(document.getElementById("ieABC").value) || 0;
+
+        const unionSize = A + B + C - AB - AC - BC + ABC;
+        const noneCount = U - unionSize;
+        const abOnly = AB - ABC;
+        const acOnly = AC - ABC;
+        const bcOnly = BC - ABC;
+        const aOnly = A - abOnly - acOnly - ABC;
+        const bOnly = B - abOnly - bcOnly - ABC;
+        const cOnly = C - acOnly - bcOnly - ABC;
+        const exactlyOne = aOnly + bOnly + cOnly;
+
+        document.getElementById("ieOutput").innerHTML = `
+          <table>
+            <thead><tr><th>Metric / Disjoint Venn Region</th><th>Formula</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Union <code>|A ∪ B ∪ C|</code></strong></td><td><code>${A} + ${B} + ${C} - ${AB} - ${AC} - ${BC} + ${ABC}</code></td><td class="t-val">${unionSize}</td></tr>
+              <tr><td><strong>None <code>|(A ∪ B ∪ C)&#772;|</code></strong></td><td><code>${U} - ${unionSize}</code></td><td class="highlight-lime">${noneCount}</td></tr>
+              <tr><td><strong>Exactly One Set</strong></td><td><code>${aOnly} (only A) + ${bOnly} (only B) + ${cOnly} (only C)</code></td><td>${exactlyOne}</td></tr>
+              <tr><td><strong>Pairwise Only</strong></td><td><code>A∩B only: ${abOnly} • A∩C only: ${acOnly} • B∩C only: ${bcOnly}</code></td><td>${abOnly + acOnly + bcOnly}</td></tr>
+            </tbody>
+          </table>`;
+      }
+
+      document.getElementById("calcIeBtn").addEventListener("click", runIeCalc);
+      document.querySelectorAll(".ie-preset").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const [u, a, b, c, ab, ac, bc, abc] = btn.dataset.vals.split(",");
+          document.getElementById("ieU").value = u;
+          document.getElementById("ieA").value = a;
+          document.getElementById("ieB").value = b;
+          document.getElementById("ieC").value = c;
+          document.getElementById("ieAB").value = ab;
+          document.getElementById("ieAC").value = ac;
+          document.getElementById("ieBC").value = bc;
+          document.getElementById("ieABC").value = abc;
+          runIeCalc();
+        });
+      });
+      runIeCalc();
+    });
+  </script>
+</body>
+</html>

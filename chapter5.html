@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 5: Graphs — Discrete Mathematics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .matrix-box {
+      display: inline-grid;
+      gap: 0.25rem 0.65rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      background: var(--bg-elevated);
+      border-left: 2px solid var(--accent-cyan);
+      border-right: 2px solid var(--accent-cyan);
+      border-radius: 6px;
+      padding: 0.45rem 0.75rem;
+      margin: 0.35rem 0.45rem 0.35rem 0;
+      vertical-align: middle;
+    }
+    .matrix-row {
+      display: flex;
+      gap: 0.65rem;
+      justify-content: center;
+    }
+    .svg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.75rem;
+    }
+    .svg-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.85rem;
+      text-align: center;
+    }
+    .svg-card svg {
+      width: 100%;
+      max-width: 210px;
+      height: auto;
+      display: block;
+      margin: 0 auto 0.45rem;
+    }
+    .svg-card strong {
+      display: block;
+      color: var(--accent-lime);
+      font-size: 0.85rem;
+    }
+    .svg-card span {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+    .prop-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.75rem 0;
+    }
+    @media (max-width: 900px) {
+      .svg-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-page="5">
+  <div class="app-shell">
+    <!-- Shared Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="brand">
+        <div class="brand-badge">DM</div>
+        <div>
+          <h1>Discrete Math</h1>
+          <p>Course Index (Ch 1–6)</p>
+        </div>
+      </a>
+
+      <div class="nav-group-label">Navigation</div>
+      <nav class="chapter-nav" aria-label="Course Chapters">
+        <a href="index.html" class="chapter-link" data-nav="index">
+          <span class="ch-num">⌂</span>
+          <span class="ch-info">
+            <strong>Main Index</strong>
+            <small>Back to All Chapters</small>
+          </span>
+        </a>
+
+        <a href="chapter1.html" class="chapter-link" data-nav="1">
+          <span class="ch-num">01</span>
+          <span class="ch-info">
+            <strong>Propositional Logic</strong>
+            <small>4 Sections • Complete</small>
+          </span>
+          <span class="status-dot ready" data-dot="1"></span>
+        </a>
+
+        <a href="chapter2.html" class="chapter-link" data-nav="2">
+          <span class="ch-num">02</span>
+          <span class="ch-info">
+            <strong>Predicate Logic</strong>
+            <small>4 Sections • Complete</small>
+          </span>
+          <span class="status-dot ready" data-dot="2"></span>
+        </a>
+
+        <a href="chapter3.html" class="chapter-link" data-nav="3">
+          <span class="ch-num">03</span>
+          <span class="ch-info">
+            <strong>Set Theory</strong>
+            <small>3 Sections • Complete</small>
+          </span>
+          <span class="status-dot ready" data-dot="3"></span>
+        </a>
+
+        <a href="chapter4.html" class="chapter-link" data-nav="4">
+          <span class="ch-num">04</span>
+          <span class="ch-info">
+            <strong>Relations</strong>
+            <small>6 Sections • Complete</small>
+          </span>
+          <span class="status-dot ready" data-dot="4"></span>
+        </a>
+
+        <a href="chapter5.html" class="chapter-link active" data-nav="5">
+          <span class="ch-num">05</span>
+          <span class="ch-info">
+            <strong>Graphs</strong>
+            <small>4 Sections • Complete</small>
+          </span>
+          <span class="status-dot ready" data-dot="5"></span>
+        </a>
+
+        <a href="chapter6.html" class="chapter-link" data-nav="6">
+          <span class="ch-num">06</span>
+          <span class="ch-info">
+            <strong>Chapter 6</strong>
+            <small>Pending Upload</small>
+          </span>
+          <span class="status-dot pending" data-dot="6"></span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="legend-card">
+          <p class="legend-title">Key Graph Formulas</p>
+          <ul>
+            <li><strong>Handshaking:</strong> <code>∑ d(v) = 2m</code></li>
+            <li><strong>Complete <code>Kₙ</code>:</strong> <code>m = n(n-1)/2</code></li>
+            <li><strong>Walks of length <code>k</code>:</strong> <code>(Aᵏ)ᵢⱼ</code></li>
+            <li><strong>Euler Circuit:</strong> All <code>d(v)</code> even</li>
+            <li><strong>Euler Path:</strong> Exactly 2 odd <code>d(v)</code></li>
+            <li><strong>Ore's Theorem:</strong> <code>d(u)+d(v) ≥ n</code></li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Chapter 5 Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="searchInput" placeholder="Filter Chapter 5 terminology, degrees, adjacency/incidence matrices, walks, Euler, or Hamilton paths..." />
+          <button id="clearSearchBtn" class="clear-btn" title="Clear search">✕</button>
+        </div>
+        <div class="topbar-actions">
+          <button id="toggleAnswersBtn" class="action-btn accent">
+            Practice Mode: Hide Solutions
+          </button>
+        </div>
+      </header>
+
+      <div class="chapter-hero">
+        <div class="hero-tag">Chapter 05 • Discrete Mathematics</div>
+        <h2>Graphs</h2>
+        <p>
+          Complete extraction of Sections 5.1–5.4: graph models &amp; terminology, vertex degrees &amp; handshaking theorem,
+          adjacency &amp; incidence matrices, connectivity &amp; matrix walk counting, and Euler &amp; Hamilton paths and circuits.
+        </p>
+
+        <div class="section-pills">
+          <a href="#sec-5-1" class="pill">5.1 Graph Terminology</a>
+          <a href="#sec-5-2" class="pill">5.2 Representing Graphs</a>
+          <a href="#sec-5-3" class="pill">5.3 Connectivity</a>
+          <a href="#sec-5-4" class="pill">5.4 Euler &amp; Hamilton Paths</a>
+          <a href="#graph-sandbox" class="pill special">⚡ Interactive Graph &amp; Euler Analyzer</a>
+        </div>
+      </div>
+
+      <!-- ==================== SECTION 5.1 ==================== -->
+      <article id="sec-5-1" class="topic-section searchable-block">
+        <div class="section-header">
+          <span class="sec-badge">5.1</span>
+          <h3>Graph Terminology</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag def">Classic Graph Models (Slides 4–9)</div>
+            <h4>Königsberg Bridges &amp; Crossing the River</h4>
+            <ul class="clean-list compact">
+              <li>
+                <strong>Seven Bridges of Königsberg (Euler, 1736):</strong> Four land areas <code>A, B, C, D</code> (vertices) connected by 7 bridges (edges) across the Pregel River form a multigraph with degrees <code>d(A)=3, d(B)=3, d(C)=5, d(D)=3</code>. Because 4 vertices have odd degree, no closed walk crosses every bridge once.
+              </li>
+              <li>
+                <strong>Problem of "Crossing River" (<code>Fig. 3 &amp; 4</code>):</strong> A person (<code>P</code>), wolf (<code>W</code>), lamb (<code>L</code>), and cabbage (<code>C</code>) cross via a 2-capacity boat (only <code>P</code> rows; <code>WL</code> and <code>LC</code> cannot stay alone). Out of <code>2⁴ = 16</code> subsets, <strong>10 states</strong> are valid and 6 (<code>PW, PC, P, WLC, WL, LC</code>) are forbidden.
+              </li>
+              <li>
+                <strong>Shortest Path (7 Crossings):</strong> <code>PWLC → WC → PWC → C → PLC → L → PL → ∅</code>:<br />
+                1) Take <code>L</code> across; 2) Return, take <code>W</code> across, bring <code>L</code> back; 3) Take <code>C</code> across; 4) Return and take <code>L</code> across.
+              </li>
+            </ul>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag def">Definitions 1, 2, 3 &amp; Table 1</div>
+            <h4>Graph Types &amp; Basic Relations</h4>
+            <p class="def-box">
+              A <strong>graph</strong> <code>G = (V_G, E_G)</code> consists of a nonempty set of vertices <code>V_G</code> and a set of edges <code>E_G</code>. Two vertices sharing an edge are <strong>adjacent</strong> and are <strong>incident</strong> with that edge. An edge with identical endpoints is a <strong>loop</strong>; edges sharing the same endpoints are <strong>multiple (parallel) edges</strong>.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Type</th><th>Edges</th><th>Multiple Edges?</th><th>Loops?</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Simple graph</strong></td><td>Undirected</td><td>No</td><td>No</td></tr>
+                  <tr><td><strong>Multigraph</strong></td><td>Undirected</td><td>Yes</td><td>No</td></tr>
+                  <tr><td><strong>Pseudograph</strong></td><td>Undirected</td><td>Yes</td><td>Yes</td></tr>
+                  <tr><td><strong>Simple directed graph</strong></td><td>Directed</td><td>No</td><td>No</td></tr>
+                  <tr><td><strong>Directed multigraph</strong></td><td>Directed</td><td>Yes</td><td>Yes</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Example 1 & Unanswered Exercises 1 (Slide 16) -->
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag example">Example 1 (Slide 13)</div>
+            <h4>Identifying Graph Types in Figs. 7–11</h4>
+            <ul class="clean-list compact">
+              <li><strong>Fig. 7:</strong> <strong>Multigraph</strong> — undirected, parallel edges between <code>a</code> and <code>b</code>, no loops.</li>
+              <li><strong>Fig. 8:</strong> <strong>Pseudograph</strong> — undirected, parallel edges between <code>a, b</code> plus a loop at <code>c</code>.</li>
+              <li><strong>Fig. 9:</strong> <strong>Simple graph</strong> — undirected, 3 vertices <code>v₁, v₂, v₃</code> with single edges only.</li>
+              <li><strong>Fig. 10:</strong> <strong>Multigraph</strong> — undirected, parallel edges <code>e₁, e₂</code> between <code>v₁</code> and <code>v₂</code>.</li>
+              <li><strong>Fig. 11:</strong> <strong>Directed multigraph</strong> — directed edges with parallel edges from <code>b</code> to <code>d</code> and opposite edges between <code>a</code> and <code>b</code>.</li>
+            </ul>
+          </div>
+
+          <div class="card exercise-card searchable-item">
+            <div class="card-header-flex">
+              <span class="card-tag exercise">Exercises 1 (Section 5.1 — Slide 16, Solved)</span>
+              <button class="reveal-btn">Hide Answer</button>
+            </div>
+            <h4>Determine the Type of Each Graph (1)–(5)</h4>
+            <div class="solution-body">
+              <ol class="step-list">
+                <li><strong>Graph (1): Multigraph</strong> — undirected edges with 2 parallel edges between <code>a, b</code> and 3 parallel edges between <code>b, d</code>, and no loops.</li>
+                <li><strong>Graph (2): Simple graph</strong> — undirected 4-cycle <code>a–b–d–c–a</code> with no parallel edges and no loops.</li>
+                <li><strong>Graph (3): Pseudograph</strong> — undirected graph containing both multiple edges and self-loops (at <code>a, b, d</code>).</li>
+                <li><strong>Graph (4): Directed graph (with loops)</strong> — directed edges with no same-direction parallel edges (<code>(c,d)</code> and <code>(d,c)</code> have opposite directions) and loops at <code>c</code> and <code>e</code> <em>(classified under Directed multigraph in Table 1 due to loops)</em>.</li>
+                <li><strong>Graph (5): Directed multigraph</strong> — directed graph with multiple same-direction edges (e.g., two edges <code>a → b</code> and two edges <code>c → d</code>) and loops at <code>d, e</code>.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- Degrees, Handshaking Theorem, Thinking, Complete Graphs, Directed Degrees -->
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag def">Definitions 4–5 &amp; Theorem 1</div>
+            <h4>Vertex Degrees, Handshaking Theorem &amp; Complete Graphs</h4>
+            <ul class="clean-list compact">
+              <li><strong>Undirected Degree (Definition 4):</strong> <code>d(v)</code> = number of incident edges (<strong>each loop counts twice</strong>). <code>d(v) = 0</code> is <strong>isolated</strong>; <code>d(v) = 1</code> is a <strong>leaf (pendant vertex)</strong>.</li>
+              <li><strong>Example 2 (Fig. 12):</strong> <code>d(a) = 5</code>, <code>d(b) = 6</code>, <code>d(c) = 3</code>, <code>d(d) = 6</code> (sum = 20).</li>
+              <li><strong>Handshaking Theorem (Theorem 1):</strong> In any undirected graph with <code>m</code> edges, <code>∑_{i=1}^n d(vᵢ) = 2m</code>, and the number of odd-degree vertices is always <strong>even</strong>.</li>
+              <li><strong>Complete Graph <code>Kₙ</code>:</strong> Every pair of distinct vertices is adjacent; each vertex has <code>d(v) = n - 1</code> and total edges <code>m = n(n - 1)/2</code>. Any simple graph has <code>m ≤ n(n - 1)/2</code>.</li>
+              <li><strong>Directed Degrees (Definition 5 &amp; Example 3, Fig. 13):</strong> In-degree <code>d⁻(v)</code> (terminal), out-degree <code>d⁺(v)</code> (initial); a loop adds <code>1</code> to both.<br />
+                Fig. 13: <code>v₁: (d⁺=2, d⁻=1)</code>, <code>v₂: (d⁺=2, d⁻=1)</code>, <code>v₃: (d⁺=2, d⁻=3, d=5)</code>, <code>v₄: (0, 0)</code>, <code>v₅: (d⁺=0, d⁻=1)</code>.</li>
+            </ul>
+          </div>
+
+          <div class="card exercise-card searchable-item">
+            <div class="card-header-flex">
+              <span class="card-tag exercise">Thinking Exercise (Section 5.1 — Slide 20)</span>
+              <button class="reveal-btn">Hide Answer</button>
+            </div>
+            <h4>Minimum Vertices for 10 Edges &amp; Four Degree-3 Vertices</h4>
+            <p class="note">There are 10 edges and 4 vertices of degree 3 in graph <code>G</code>, and remaining vertices have degree <code>≤ 2</code>. What is the minimum number of vertices in <code>G</code>?</p>
+            <div class="solution-body">
+              <ol class="step-list">
+                <li>By Theorem 1, total degree sum is <code>∑ d(vᵢ) = 2m = 2(10) = 20</code>.</li>
+                <li>The 4 vertices of degree 3 account for <code>4 × 3 = 12</code> degrees, leaving <code>20 - 12 = 8</code> degrees for the remaining vertices.</li>
+                <li>To minimize the number of remaining vertices, give each the maximum allowed degree <code>2</code>: <code>8 ÷ 2 = 4</code> vertices of degree 2.</li>
+                <li><strong>Minimum total vertices:</strong> <code>4 + 4 = 8</code> vertices.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SECTION 5.2 ==================== -->
+      <article id="sec-5-2" class="topic-section searchable-block">
+        <div class="section-header">
+          <span class="sec-badge">5.2</span>
+          <h3>Representing Graphs</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag def">Definition 1 &amp; Examples 1 – 3</div>
+            <h4>Adjacency Matrix <code>A_G = [aᵢⱼ]</code></h4>
+            <p class="def-box">
+              For <code>|V| = n</code>, <code>aᵢⱼ</code> is the number of edges joining <code>vᵢ</code> and <code>vⱼ</code> (or directed edges from <code>vᵢ</code> to <code>vⱼ</code>). For undirected graphs, <code>A_G</code> is always symmetric (<code>aᵢⱼ = aⱼᵢ</code>).
+            </p>
+            <ul class="clean-list compact">
+              <li>
+                <strong>Example 1 (Undirected <code>Fig. 1</code>, <code>v₁..v₅</code>):</strong><br />
+                <div class="matrix-box">
+                  <div class="matrix-row"><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span></div>
+                  <div class="matrix-row"><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span></div>
+                  <div class="matrix-row"><span>1</span><span>0</span><span>0</span><span>1</span><span>1</span></div>
+                  <div class="matrix-row"><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span></div>
+                  <div class="matrix-row"><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span></div>
+                </div>
+              </li>
+              <li>
+                <strong>Example 2 (Directed <code>Fig. 2</code>) &amp; Example 3 (Directed Multigraph <code>Fig. 3</code>):</strong><br />
+                <code>A_{Fig.3} = [[0,2,0,0], [0,0,1,0], [0,0,0,1], [0,0,1,1]]</code> (2 edges <code>v₁→v₂</code>, loop at <code>v₄</code>).
+              </li>
+            </ul>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag def">Definitions 2 &amp; 3 + Examples 4 &amp; 5</div>
+            <h4>Incidence Matrix <code>M_G = [mᵢⱼ]</code> (<code>n</code> vertices × <code>m</code> edges)</h4>
+            <ul class="clean-list compact">
+              <li><strong>Undirected Incidence (Definition 2):</strong> <code>mᵢⱼ = 0</code> (not incident), <code>1</code> (incident), or <code>2</code> (<code>eⱼ</code> is a loop at <code>vᵢ</code>).</li>
+              <li>
+                <strong>Example 4 (<code>Fig. 4</code>, loop <code>e₁</code> at <code>v₁</code>):</strong><br />
+                <div class="matrix-box">
+                  <div class="matrix-row"><span>2</span><span>1</span><span>1</span><span>1</span><span>0</span></div>
+                  <div class="matrix-row"><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span></div>
+                  <div class="matrix-row"><span>0</span><span>0</span><span>0</span><span>1</span><span>1</span></div>
+                  <div class="matrix-row"><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span></div>
+                </div>
+              </li>
+              <li><strong>Directed Incidence without Loops (Definition 3):</strong> <code>mᵢⱼ = 1</code> if <code>vᵢ</code> is initial vertex of <code>eⱼ</code>, <code>-1</code> if terminal vertex, <code>0</code> otherwise.</li>
+              <li>
+                <strong>Example 5 (<code>Fig. 5</code>, <code>v₁..v₄</code>, <code>e₁..e₅</code>):</strong><br />
+                <div class="matrix-box">
+                  <div class="matrix-row"><span>-1</span><span>1</span><span>0</span><span>0</span><span>0</span></div>
+                  <div class="matrix-row"><span>1</span><span>-1</span><span>1</span><span>0</span><span>0</span></div>
+                  <div class="matrix-row"><span>0</span><span>0</span><span>0</span><span>1</span><span>1</span></div>
+                  <div class="matrix-row"><span>0</span><span>0</span><span>-1</span><span>-1</span><span>-1</span></div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SECTION 5.3 ==================== -->
+      <article id="sec-5-3" class="topic-section searchable-block">
+        <div class="section-header">
+          <span class="sec-badge">5.3</span>
+          <h3>Connectivity</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag def">Paths, Circuits, Components &amp; Subgraphs</div>
+            <h4>Connectivity Concepts (Slides 4–7)</h4>
+            <ul class="clean-list compact">
+              <li><strong><code>(v₀, vₖ)</code>-Path:</strong> Alternating sequence <code>v₀ e₁ v₁ e₂ ... vₖ₋₁ eₖ vₖ</code> (simplified to <code>v₀ v₁ ... vₖ</code> in simple graphs).</li>
+              <li><strong>Simple Path:</strong> No repeated vertices (<code>i ≠ j ⇒ vᵢ ≠ vⱼ</code>).</li>
+              <li><strong>Circuit (Cycle):</strong> A closed path where starting and ending vertices are identical (<code>v₀ = vₖ</code>).<br />
+                <em>Fig. 1 Examples:</em> Simple path <code>x c w h y e u a v</code>; Circuit <code>u e y h w b v a u</code>.</li>
+              <li><strong>Connected Graph:</strong> There is a <code>(u, v)</code>-path between every pair <code>u, v ∈ V_G</code> (1 connected component). Disconnected graphs split into maximal connected <strong>components</strong>.</li>
+              <li><strong>Subgraph <code>G' = ⟨V', E'⟩</code>:</strong> <code>V' ⊆ V, E' ⊆ E</code>. <strong>Proper</strong> if <code>V' ⊂ V</code> or <code>E' ⊂ E</code>; <strong>Spanning</strong> if <code>V' = V</code>.</li>
+            </ul>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag example">Theorem 1 &amp; Example 1 (Slides 8–9)</div>
+            <h4>Counting Walks of Length <code>k</code> Using <code>Aᵏ</code></h4>
+            <p class="def-box">
+              <strong>Theorem 1:</strong> If <code>A</code> is the adjacency matrix of graph <code>G</code>, the number of <code>(vᵢ, vⱼ)</code>-walks of length <code>k ≥ 1</code> is the <code>(i, j)</code>-th entry of <code>Aᵏ</code>.
+            </p>
+            <ul class="clean-list compact">
+              <li><strong>Example 1 (<code>Fig. 2</code>):</strong> Find walks of length <code>2, 3, 4</code> from <code>v₃</code> to <code>v₄</code>:<br />
+                <code>A = [[0,2,1,0], [0,0,1,0], [0,0,0,1], [0,0,1,1]]</code></li>
+              <li><code>A² = [[0,0,2,1], [0,0,0,1], [0,0,1,1], [0,0,1,2]]</code> → <code>(3,4)</code> entry = <strong>1 walk</strong> of length 2</li>
+              <li><code>A³ = [[0,0,1,3], [0,0,1,1], [0,0,1,2], [0,0,2,3]]</code> → <code>(3,4)</code> entry = <strong>2 walks</strong> of length 3</li>
+              <li><code>A⁴ = [[0,0,3,4], [0,0,1,2], [0,0,2,3], [0,0,3,5]]</code> → <code>(3,4)</code> entry = <strong>3 walks</strong> of length 4.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SECTION 5.4 ==================== -->
+      <article id="sec-5-4" class="topic-section searchable-block">
+        <div class="section-header">
+          <span class="sec-badge">5.4</span>
+          <h3>Euler and Hamilton Paths</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag def">Theorems 1 &amp; 2 + Examples 1 &amp; 2</div>
+            <h4>Euler Paths &amp; Euler Circuits (Edge Traversal)</h4>
+            <p class="def-box">
+              • <strong>Euler path:</strong> Traverses every <strong>edge</strong> of <code>G</code> exactly once.<br />
+              • <strong>Euler circuit:</strong> Closed circuit traversing every <strong>edge</strong> of <code>G</code> exactly once.<br />
+              • <strong>Theorem 1:</strong> Connected <code>G</code> is an <strong>Euler graph</strong> ⇔ every vertex has <strong>even degree</strong>.<br />
+              • <strong>Theorem 2:</strong> Connected <code>G</code> is a <strong>Semi-Euler graph</strong> ⇔ <code>G</code> has <strong>exactly 2 odd-degree vertices</strong>.
+            </p>
+            <ul class="clean-list compact">
+              <li><strong>Example 1:</strong> <code>G₁</code> (disconnected → neither); <code>G₂</code> (Euler path <code>b,a,d,c,b,e,f,g,h,e</code> between odd vertices <code>b, e</code>); <code>G₃</code> (Euler circuit <code>b,c,d,e,f,g,h,i,g,k,l,a,b,k,h,e,b</code>).</li>
+              <li><strong>Example 2:</strong> <code>G₁ = K₅</code> (all deg 4 → Euler circuit); <code>G₂</code> (odd deg only at <code>a, b</code> → Euler path); <code>G₃ = Q₃</code> (all 8 vertices deg 3 → neither).</li>
+              <li><strong>Ant Competition Problem (Slides 11–12):</strong> Odd vertices are <code>b</code> and <code>c</code>; <code>a</code> is even. <code>Ant₂</code> starts at <code>b</code> and follows an Euler path to <code>c</code> (distance = total edges), whereas <code>Ant₁</code> starts at <code>a</code> and must retrace edges. <strong><code>Ant₂</code> arrives at <code>c</code> first.</strong></li>
+            </ul>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag example">Algorithm 1 &amp; Applications (Slides 15–20)</div>
+            <h4>Constructing Euler Circuits by Splicing Subcircuits</h4>
+            <ul class="clean-list compact">
+              <li><strong>Algorithm 1 (Hierholzer's Splicing):</strong> Extract an initial closed circuit, delete its edges, repeatedly extract subcircuits from remaining components sharing a vertex with the main circuit, and splice them in:<br />
+                <code>C₁: 1,2,3,4,7,8,10,11,1</code> + <code>C₂: 4,5,2,12,11,9,8,6,4</code> + <code>C₃: 5,6,9,12,5</code> ⇒<br />
+                <code>1,2,3,4,5,6,9,12,5,2,12,11,9,8,6,4,7,8,10,11,1</code>.</li>
+              <li><strong>Mohammed's Scimitars (Slide 19):</strong> Every vertex has even degree → Euler circuit <code>a,b,d,c,b,e,i,h,k,g,h,j,i,f,d,g,f,e,a</code>.</li>
+              <li><strong>Street Sprinkler Route (Slide 20):</strong> All 6 intersections have even degree → Euler circuit <code>square → supermarket → appliance city → KTV → stationery store → supermarket → KTV → five-star cinema → stationery store → square</code>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Unanswered Continuous Drawing Exercise (Slide 14) -->
+        <div class="card exercise-card searchable-item">
+          <div class="card-header-flex">
+            <span class="card-tag exercise">Unanswered Puzzle (Section 5.4 — Slides 13–14, Solved)</span>
+            <button class="reveal-btn">Hide Answer</button>
+          </div>
+          <h4>Which Pictures Can Be Drawn in One Continuous Stroke Without Retracing Any Edge?</h4>
+          <div class="solution-body">
+            <ol class="step-list">
+              <li><strong>Olympic Rings (Slide 13):</strong> <span class="badge true">Possible (Euler Circuit)</span> — Connected graph where every ring intersection has degree <code>4</code> (all even). You can trace all 5 rings starting and ending at point <code>a</code>.</li>
+              <li><strong>A Boat (Slide 14, Left):</strong> <span class="badge false">Impossible</span> — Four vertices have odd degree <code>3</code> (top of mast, base of mast on deck, left corner of deck, right corner of deck), while the two hull bottom vertices have degree <code>2</code>. Because there are <code>4 &gt; 2</code> odd vertices, no continuous single-stroke drawing exists without lifting the pencil or retracing.</li>
+              <li><strong>12-Vertex Geometric Frame (Slide 14, Right):</strong> <span class="badge true">Possible (Euler Circuit)</span> — Connected graph where every vertex <code>1..12</code> has even degree (<code>2</code> or <code>4</code>), yielding the Euler circuit solved in Algorithm 1.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Hamilton Paths & Circuits -->
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag def">Hamilton's Game &amp; Theorem 3 (Slides 21–28)</div>
+            <h4>Hamilton Paths, Hamilton Circuits &amp; Sufficient Conditions</h4>
+            <ul class="clean-list compact">
+              <li><strong>Hamilton Circuit / Path (1859 Dodecahedron Game):</strong> Visits every <strong>vertex</strong> of <code>G</code> exactly once. A graph with a Hamilton circuit is a <strong>Hamilton graph</strong>; one with only a Hamilton path is <strong>semi-Hamilton</strong>.</li>
+              <li><strong>Ore's Sufficient Condition (Theorem 3):</strong> If <code>G</code> is a simple graph with <code>n = |V| ≥ 3</code> and <code>d(u) + d(v) ≥ n</code> for every pair of non-adjacent vertices <code>u, v</code>, then <code>G</code> is a Hamilton graph.</li>
+              <li><strong>Dirac's Corollary:</strong> If <code>d(v) ≥ n / 2</code> for every vertex <code>v ∈ V</code>, then <code>G</code> is a Hamilton graph.</li>
+              <li><strong>Sufficient, Not Necessary (Slide 28):</strong> The 10-vertex graph shown has <code>d(v) = 3 &lt; 10/2 = 5</code>, yet still contains a Hamilton circuit.</li>
+            </ul>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag example">Worked Examples (Slides 23–27)</div>
+            <h4>Hamilton Path/Circuit &amp; Round-Table Conference</h4>
+            <ul class="clean-list compact">
+              <li><strong>Graphs <code>G₁, G₂, G₃</code> (Slides 23–24):</strong><br />
+                • <code>G₁</code>: Has Hamilton circuit <code>a, b, c, d, e, a</code>.<br />
+                • <code>G₂</code>: No Hamilton circuit (leaf <code>a</code> forces edge <code>{a,b}</code> twice), but has Hamilton path <code>a, b, c, d</code>.<br />
+                • <code>G₃</code>: Neither (pendant edges <code>{a,b}, {c,d}, {e,f}</code> prevent visiting all vertices without retracing).</li>
+              <li><strong>15-Person International Conference (Slides 26–27):</strong> Let <code>V = {v₁, ..., v₁₅}</code> (<code>n = 15</code>) and connect delegates who share a common language. For any non-adjacent pair, <code>d(vᵢ) + d(vⱼ) ≥ 15</code>. By Ore's Theorem (Theorem 3), <code>G</code> contains a Hamilton circuit, so all 15 delegates can be seated at a round table where everyone speaks with both neighbors.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== INTERACTIVE GRAPH & EULER ANALYZER ==================== -->
+      <article id="graph-sandbox" class="topic-section">
+        <div class="section-header">
+          <span class="sec-badge">⚡</span>
+          <h3>Interactive Graph Degree, Adjacency Matrix &amp; Euler Analyzer</h3>
+        </div>
+        <div class="card sandbox-card">
+          <p>Enter undirected edges as <code>u-v</code> pairs (comma-separated) to compute vertex degrees, verify the Handshaking Theorem (<code>∑ d(v) = 2m</code>), build the Adjacency Matrix <code>A</code> and 2-step walk matrix <code>A²</code>, and find an Euler Circuit or Euler Path.</p>
+          <div class="sandbox-controls">
+            <input type="text" id="graphEdgesInput" value="a-b, b-c, c-d, d-a, a-c, b-d" placeholder="Edges, e.g., a-b, b-c, c-a" />
+            <button id="analyzeGraphBtn" class="action-btn accent">Analyze Graph</button>
+          </div>
+          <div class="preset-chips">
+            <button class="graph-chip" data-edges="A-C, A-C, B-C, B-C, A-D, B-D, C-D">Königsberg Bridges</button>
+            <button class="graph-chip" data-edges="a-b, a-d, b-c, b-e, c-d, e-f, e-h, f-g, g-h">Sec 5.4 Ex 1 (G₂)</button>
+            <button class="graph-chip" data-edges="a-b, a-c, a-d, a-e, b-c, b-d, b-e, c-d, c-e, d-e">Complete Graph K₅</button>
+            <button class="graph-chip" data-edges="a-b, a-d, a-e, b-c, b-d, c-d, c-e, d-e">Ant Competition Graph</button>
+          </div>
+          <div id="graphOutput"></div>
+        </div>
+      </article>
+
+      <!-- Bottom Chapter Pagination -->
+      <nav class="chapter-pager" aria-label="Chapter Navigation">
+        <a href="chapter4.html" class="pager-btn">← Previous: Chapter 4 (Relations)</a>
+        <a href="index.html" class="pager-btn">⌂ Main Course Index</a>
+        <a href="chapter6.html" class="pager-btn next">Next: Chapter 6 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      function renderMat(mat) {
+        return `<div class="matrix-box">${mat
+          .map((r) => `<div class="matrix-row">${r.map((x) => `<span>${x}</span>`).join("")}</div>`)
+          .join("")}</div>`;
+      }
+
+      function analyzeGraph() {
+        const raw = document.getElementById("graphEdgesInput").value;
+        const pairs = raw
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .map((e) => e.split("-").map((v) => v.trim()))
+          .filter((p) => p.length === 2 && p[0] && p[1]);
+
+        if (!pairs.length) {
+          document.getElementById("graphOutput").innerHTML =
+            `<p class="sandbox-status"><span class="badge false">Error</span> &nbsp;Enter at least one edge like <code>a-b, b-c</code>.</p>`;
+          return;
+        }
+
+        const verts = Array.from(new Set(pairs.flat())).sort();
+        const n = verts.length;
+        const idx = Object.fromEntries(verts.map((v, i) => [v, i]));
+        const A = Array.from({ length: n }, () => Array(n).fill(0));
+        const deg = Object.fromEntries(verts.map((v) => [v, 0]));
+        const adj = Object.fromEntries(verts.map((v) => [v, []]));
+
+        pairs.forEach(([u, v], edgeId) => {
+          const i = idx[u], j = idx[v];
+          if (u === v) {
+            A[i][i] += 1;
+            deg[u] += 2;
+            adj[u].push({ to: v, id: edgeId });
+          } else {
+            A[i][j] += 1;
+            A[j][i] += 1;
+            deg[u] += 1;
+            deg[v] += 1;
+            adj[u].push({ to: v, id: edgeId });
+            adj[v].push({ to: u, id: edgeId });
+          }
+        });
+
+        // Connectivity BFS
+        const visited = new Set([verts[0]]);
+        const queue = [verts[0]];
+        while (queue.length) {
+          const cur = queue.shift();
+          adj[cur].forEach(({ to }) => {
+            if (!visited.has(to)) {
+              visited.add(to);
+              queue.push(to);
+            }
+          });
+        }
+        const connected = visited.size === n;
+        const oddVerts = verts.filter((v) => deg[v] % 2 === 1);
+        const degSum = verts.reduce((s, v) => s + deg[v], 0);
+
+        let eulerStatus = "Neither Euler Circuit nor Euler Path";
+        let eulerRoute = "";
+        if (connected && (oddVerts.length === 0 || oddVerts.length === 2)) {
+          eulerStatus =
+            oddVerts.length === 0
+              ? "Euler Graph (Has Euler Circuit)"
+              : `Semi-Euler Graph (Euler Path between ${oddVerts[0]} and ${oddVerts[1]})`;
+
+          // Hierholzer's algorithm
+          const used = new Set();
+          const localAdj = Object.fromEntries(verts.map((v) => [v, [...adj[v]]]));
+          const start = oddVerts.length === 2 ? oddVerts[0] : verts[0];
+          const stack = [start];
+          const path = [];
+          while (stack.length) {
+            const v = stack[stack.length - 1];
+            while (localAdj[v].length && used.has(localAdj[v][0].id)) {
+              localAdj[v].shift();
+            }
+            if (localAdj[v].length) {
+              const edge = localAdj[v].shift();
+              used.add(edge.id);
+              stack.push(edge.to);
+            } else {
+              path.push(stack.pop());
+            }
+          }
+          eulerRoute = path.reverse().join(" → ");
+        }
+
+        // A^2 for 2-step walks
+        const A2 = Array.from({ length: n }, (_, i) =>
+          Array.from({ length: n }, (__, j) =>
+            verts.reduce((sum, _, k) => sum + A[i][k] * A[k][j], 0)
+          )
+        );
+
+        document.getElementById("graphOutput").innerHTML = `
+          <div class="prop-pills">
+            <span class="badge ${connected ? "true" : "false"}">${connected ? "✓ Connected" : "✕ Disconnected"}</span>
+            <span class="badge true">∑ d(v) = ${degSum} = 2(${pairs.length})</span>
+            <span class="badge ${oddVerts.length <= 2 && connected ? "true" : "false"}">${eulerStatus}</span>
+          </div>
+          <p class="note">
+            <strong>Degrees (${verts.join(", ")}):</strong> ${verts.map((v) => `<code>d(${v})=${deg[v]}</code>`).join(", ")}
+            ${eulerRoute ? `<br /><strong>Constructed Trail:</strong> <code>${eulerRoute}</code>` : ""}
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Adjacency Matrix <code>A</code> (Walks of length 1)</th><th><code>A²</code> (Walks of length 2)</th></tr></thead>
+              <tbody>
+                <tr><td>${renderMat(A)}</td><td>${renderMat(A2)}</td></tr>
+              </tbody>
+            </table>
+          </div>`;
+      }
+
+      document.getElementById("analyzeGraphBtn").addEventListener("click", analyzeGraph);
+      document.querySelectorAll(".graph-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          document.getElementById("graphEdgesInput").value = chip.dataset.edges;
+          analyzeGraph();
+        });
+      });
+
+      analyzeGraph();
+    });
+  </script>
+</body>
+</html>

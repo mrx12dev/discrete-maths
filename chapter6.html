@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 6: Algebra Structures — Discrete Mathematics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .cayley-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+    .prop-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.75rem 0;
+    }
+    .hierarchy-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      margin-top: 0.85rem;
+      font-size: 0.84rem;
+    }
+    .hierarchy-step {
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(0, 255, 241, 0.1);
+      border: 1px solid rgba(0, 255, 241, 0.28);
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+    @media (max-width: 860px) {
+      .cayley-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-page="6">
+  <div class="app-shell">
+    <!-- Shared Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="brand">
+        <div class="brand-badge">DM</div>
+        <div>
+          <h1>Discrete Math</h1>
+          <p>Course Index (Ch 1–6)</p>
+        </div>
+      </a>
+
+      <div class="nav-group-label">Navigation</div>
+      <nav class="chapter-nav" aria-label="Course Chapters">
+        <a href="index.html" class="chapter-link" data-nav="index">
+          <span class="ch-num">⌂</span>
+          <span class="ch-info">
+            <strong>Main Index</strong>
+            <small>Back to All Chapters</small>
+          </span>
+        </a>
+
+        <a href="chapter1.html" class="chapter-link" data-nav="1">
+          <span class="ch-num">01</span>
+          <span class="ch-info">
+            <strong>Propositional Logic</strong>
+            <small>4 Sections • Complete</small>
+          </span>
+          <span class="status-dot ready" data-dot="1"></span>
+        </a>
+
+        <a href="chapter2.html" class="chapter-link" data-nav="2">
+          <span class="ch-num">02</span>
+          <span class="ch-info">
+            <strong>Predicate Logic</strong>
+            <small>4 Sections • Complete</small>
+          </span>
+          <span class="status-dot ready" data-dot="2"></span>
+        </a>
+
+        <a href="chapter3.html" class="chapter-link" data-nav="3">
+          <span class="ch-num">03</span>
+          <span class="ch-info">
+            <strong>Set Theory</strong>
+            <small>3 Sections • Complete</small>
+          </span>
+          <span class="status-dot ready" data-dot="3"></span>
+        </a>
+
+        <a href="chapter4.html" class="chapter-link" data-nav="4">
+          <span class="ch-num">04</span>
+          <span class="ch-info">
+            <strong>Relations</strong>
+            <small>6 Sections • Complete</small>
+          </span>
+          <span class="status-dot ready" data-dot="4"></span>
+        </a>
+
+        <a href="chapter5.html" class="chapter-link" data-nav="5">
+          <span class="ch-num">05</span>
+          <span class="ch-info">
+            <strong>Graphs</strong>
+            <small>4 Sections • Complete</small>
+          </span>
+          <span class="status-dot ready" data-dot="5"></span>
+        </a>
+
+        <a href="chapter6.html" class="chapter-link active" data-nav="6">
+          <span class="ch-num">06</span>
+          <span class="ch-info">
+            <strong>Algebra Structures</strong>
+            <small>4 Sections • Complete</small>
+          </span>
+          <span class="status-dot ready" data-dot="6"></span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="legend-card">
+          <p class="legend-title">Algebraic Hierarchy</p>
+          <ul>
+            <li><strong>Semigroup:</strong> Closed + Assoc</li>
+            <li><strong>Group:</strong> Semigroup + <code>e</code> + <code>a⁻¹</code></li>
+            <li><strong>Ring:</strong> Abelian <code>(R,+)</code> + Semigroup <code>(R,·)</code> + Distrib</li>
+            <li><strong>Field:</strong> Ring + Abelian <code>(F-{0},·)</code></li>
+            <li><strong>Boolean Alg:</strong> <code>(B, +, ·, ¯, 0, 1)</code></li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Chapter 6 Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="searchInput" placeholder="Filter Chapter 6 operations, Cayley tables, semigroups, groups, rings, fields, or Boolean algebras..." />
+          <button id="clearSearchBtn" class="clear-btn" title="Clear search">✕</button>
+        </div>
+        <div class="topbar-actions">
+          <button id="toggleAnswersBtn" class="action-btn accent">
+            Practice Mode: Hide Solutions
+          </button>
+        </div>
+      </header>
+
+      <div class="chapter-hero">
+        <div class="hero-tag">Chapter 06 • Discrete Mathematics</div>
+        <h2>Algebra Structures</h2>
+        <p>
+          Complete extraction of Chapter 6: n-ary operations &amp; binary operation properties, Cayley operation tables,
+          semigroups &amp; groups, rings &amp; fields, and Boolean algebras.
+        </p>
+
+        <div class="section-pills">
+          <a href="#sec-6-1" class="pill">6.1 Basic Concepts</a>
+          <a href="#sec-6-2" class="pill">6.2 Semigroups &amp; Groups</a>
+          <a href="#sec-6-3" class="pill">6.3 Rings &amp; Fields</a>
+          <a href="#sec-6-4" class="pill">6.4 Boolean Algebras</a>
+          <a href="#algebra-sandbox" class="pill special">⚡ Modular Ring &amp; Field Analyzer</a>
+        </div>
+      </div>
+
+      <!-- ==================== SECTION 6.1 ==================== -->
+      <article id="sec-6-1" class="topic-section searchable-block">
+        <div class="section-header">
+          <span class="sec-badge">6.1</span>
+          <h3>Basic Concepts &amp; Operation Properties</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag def">Definition 1 &amp; Example 1</div>
+            <h4>Operations &amp; Algebraic Structures</h4>
+            <p class="def-box">
+              • <strong><code>n</code>-ary operation on <code>S</code>:</strong> A function <code>*: S × S × ... × S → S</code> (<code>n</code> factors).<br />
+              • <strong>Binary operation:</strong> <code>*: S × S → S</code> (<code>n = 2</code>); <strong>Unary operation:</strong> <code>*: S → S</code> (<code>n = 1</code>).<br />
+              • <strong>Algebraic structure:</strong> <code>(S, *₁, *₂, ..., *ₖ)</code> consisting of a nonempty domain set <code>S</code> and one or more <code>n</code>-ary operations closed on <code>S</code>.
+            </p>
+            <ul class="clean-list compact">
+              <li><code>(ℤ⁺, +)</code> and <code>(ℤ⁺, +, ×)</code> — positive integers with standard addition and multiplication.</li>
+              <li><code>⟨Mₙ(ℝ), +, ·⟩</code> — real <code>n × n</code> matrices (<code>n ≥ 2</code>) with matrix addition and multiplication.</li>
+              <li><code>⟨ℤₙ, ⊕, ⊗⟩</code> — residue classes <code>ℤₙ = {0, 1, ..., n-1}</code> with <code>x ⊕ y = (x + y) mod n</code> and <code>x ⊗ y = (xy) mod n</code>.</li>
+              <li><code>⟨P(S), ∪, ∩, ~⟩</code> — power set with union, intersection, and absolute complement.</li>
+            </ul>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag def">Binary Operation Properties</div>
+            <h4>Five Key Properties of a Binary Operation <code>*</code> on <code>S</code></h4>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Property</th><th>Condition for all <code>a, b, c ∈ S</code></th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Associative</strong></td>
+                    <td><code>a * (b * c) = (a * b) * c</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Commutative</strong></td>
+                    <td><code>a * b = b * a</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Identity Element <code>e ∈ S</code></strong></td>
+                    <td><code>e * a = a * e = a</code> for all <code>a ∈ S</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Inverse Element <code>a' ∈ S</code></strong></td>
+                    <td><code>a * a' = a' * a = e</code> (relative to identity <code>e</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Idempotent Element</strong></td>
+                    <td><code>a * a = a</code> (<code>*</code> is idempotent if true for all <code>a ∈ S</code>)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Operation Table & Example 2 -->
+        <div class="card exercise-card searchable-item">
+          <div class="card-header-flex">
+            <span class="card-tag exercise">Example 2 (Section 6.1 — Slide 9)</span>
+            <button class="reveal-btn">Hide Answer</button>
+          </div>
+          <h4>Find the Identity and Inverses from a Finite Operation Table</h4>
+          <p class="note">Given the binary operation table on <code>S = {a, b, c, d}</code> (note column headers ordered <code>b, c, a, d</code>):</p>
+          <div class="table-wrap">
+            <table class="mini-tt">
+              <thead>
+                <tr><th><code>*</code></th><th><code>b</code></th><th><code>c</code></th><th><code>a</code></th><th><code>d</code></th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong><code>a</code></strong></td><td><code>b</code></td><td><code>c</code></td><td><code>a</code></td><td><code>d</code></td></tr>
+                <tr><td><strong><code>b</code></strong></td><td><code>a</code></td><td><code>d</code></td><td><code>b</code></td><td><code>c</code></td></tr>
+                <tr><td><strong><code>c</code></strong></td><td><code>d</code></td><td><code>a</code></td><td><code>c</code></td><td><code>b</code></td></tr>
+                <tr><td><strong><code>d</code></strong></td><td><code>c</code></td><td><code>b</code></td><td><code>d</code></td><td><code>a</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="solution-body">
+            <ul class="clean-list compact">
+              <li><strong>Identity Element:</strong> <code>a</code> — row <code>a</code> matches the column headers <code>(b, c, a, d)</code> and column <code>a</code> matches the row labels <code>(a, b, c, d)</code>, so <code>a * x = x * a = x</code> for all <code>x ∈ S</code>.</li>
+              <li><strong>Inverses (pairs yielding identity <code>a</code>):</strong><br />
+                • Inverse of <code>a</code> is <strong><code>a</code></strong> (<code>a * a = a</code>)<br />
+                • Inverse of <code>b</code> is <strong><code>b</code></strong> (<code>b * b = a</code>)<br />
+                • Inverse of <code>c</code> is <strong><code>d</code></strong> (<code>c * d = d * c = a</code>)<br />
+                • Inverse of <code>d</code> is <strong><code>c</code></strong> (<code>d * c = c * d = a</code>).</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SECTION 6.2 ==================== -->
+      <article id="sec-6-2" class="topic-section searchable-block">
+        <div class="section-header">
+          <span class="sec-badge">6.2</span>
+          <h3>Semigroups and Groups</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag def">Definition 1 — Semigroups</div>
+            <h4>Semigroup &amp; Subsemigroup</h4>
+            <p class="def-box">
+              • A <strong>semigroup</strong> <code>(S, *)</code> consists of a nonempty set <code>S</code> and a closed, <strong>associative</strong> binary operation <code>*</code> on <code>S</code>.<br />
+              • A nonempty subset <code>T ⊆ S</code> is a <strong>subsemigroup</strong> of <code>(S, *)</code> if <code>T</code> is closed under <code>*</code> (i.e., <code>∀x, y ∈ T, x * y ∈ T</code>).
+            </p>
+            <ul class="clean-list compact">
+              <li><strong>Example:</strong> <code>(ℝ, +)</code> is a semigroup under standard addition. Since <code>ℚ ⊆ ℝ</code> and the sum of two rational numbers is rational, <code>(ℚ, +)</code> is a <strong>subsemigroup</strong> of <code>(ℝ, +)</code>.</li>
+            </ul>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag def">Definition 2 — Groups</div>
+            <h4>Group Axioms</h4>
+            <p class="def-box">
+              A <strong>group</strong> <code>(G, *)</code> consists of a nonempty set <code>G</code> with a closed binary operation <code>*</code> satisfying:<br />
+              1. <strong>Associativity:</strong> <code>(a * b) * c = a * (b * c)</code> for all <code>a, b, c ∈ G</code>;<br />
+              2. <strong>Identity:</strong> There exists <code>e ∈ G</code> with <code>e * a = a * e = a</code> for all <code>a ∈ G</code>;<br />
+              3. <strong>Inverses:</strong> For every <code>a ∈ G</code>, there exists <code>a⁻¹ ∈ G</code> with <code>a * a⁻¹ = a⁻¹ * a = e</code>.
+            </p>
+            <ul class="clean-list compact">
+              <li>If <code>*</code> is also commutative (<code>a * b = b * a</code>), <code>(G, *)</code> is an <strong>abelian (commutative) group</strong>.</li>
+              <li><strong>Example:</strong> <code>(Mₙ(ℝ), +)</code> is an abelian group under matrix addition, with the zero matrix <code>0ₙₓₙ</code> as identity and <code>-A</code> as inverse.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SECTION 6.3 ==================== -->
+      <article id="sec-6-3" class="topic-section searchable-block">
+        <div class="section-header">
+          <span class="sec-badge">6.3</span>
+          <h3>Rings and Fields</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag def">Definition 1 — Rings</div>
+            <h4>Ring Axioms <code>(R, +, ·)</code></h4>
+            <p class="def-box">
+              A <strong>ring</strong> <code>(R, +, ·)</code> is a set <code>R</code> closed under addition <code>+</code> and multiplication <code>·</code> such that:<br />
+              1. <code>(R, +)</code> is an <strong>abelian group</strong> (associative, additive identity <code>0</code>, additive inverse <code>-a</code>, and commutative <code>a + b = b + a</code>);<br />
+              2. <code>(R, ·)</code> is a <strong>semigroup</strong> (multiplication is associative: <code>a · (b · c) = (a · b) · c</code>);<br />
+              3. <strong>Distributive laws</strong> hold for all <code>a, b, c ∈ R</code>:<br />
+              &nbsp;&nbsp;&nbsp;• Left: <code>a · (b + c) = a · b + a · c</code><br />
+              &nbsp;&nbsp;&nbsp;• Right: <code>(a + b) · c = a · c + b · c</code>.
+            </p>
+            <ul class="clean-list compact">
+              <li><strong>Example:</strong> <code>⟨ℤₙ, ⊕, ⊗⟩</code> is a commutative ring with identity <code>1</code> for every integer <code>n ≥ 2</code>.</li>
+            </ul>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag def">Definition 2 — Fields</div>
+            <h4>Field Axioms <code>(F, +, ·)</code></h4>
+            <p class="def-box">
+              A <strong>field</strong> <code>(F, +, ·)</code> consists of a set <code>F</code> with two binary operations <code>+</code> and <code>·</code> such that:<br />
+              1. <code>(F, +, ·)</code> is a <strong>ring</strong>;<br />
+              2. <code>(F - {0}, ·)</code> is a <strong>commutative (abelian) group</strong> (multiplication is commutative, has identity <code>1 ≠ 0</code>, and every nonzero element <code>a ≠ 0</code> has a multiplicative inverse <code>a⁻¹ ∈ F</code>).
+            </p>
+            <ul class="clean-list compact">
+              <li><strong>Example:</strong> <code>(S, +, ×)</code> where <code>S = {a + b√3 | a, b ∈ ℚ}</code> is a field (every nonzero <code>a + b√3</code> has inverse <code>(a - b√3)/(a² - 3b²) ∈ S</code> since <code>3</code> is not a rational square).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Classification Example (Slide 7 & Slide 13) -->
+        <div class="card exercise-card searchable-item">
+          <div class="card-header-flex">
+            <span class="card-tag exercise">Classification Examples (Section 6.3 — Slide 7 &amp; Section 6.4 — Slide 6)</span>
+            <button class="reveal-btn">Hide Answer</button>
+          </div>
+          <h4>Classify Each Structure as Semigroup, Group, Ring, Field, or Boolean Algebra</h4>
+          <div class="solution-body">
+            <ol class="step-list">
+              <li>
+                <strong><code>(ℤ, +)</code> (Integers under addition):</strong><br />
+                <strong>Semigroup and Group</strong> (specifically an abelian group with identity <code>0</code> and inverses <code>-a</code>).
+              </li>
+              <li>
+                <strong><code>(ℤ, +, ×)</code> (Integers under addition and multiplication):</strong><br />
+                <strong>Ring (NOT a field)</strong>. <em>Important Correction to Slide 7/13:</em> The slide lists <code>(ℤ, +, ×)</code> as "a ring and a field," but in strict algebra <code>(ℤ, +, ×)</code> is a <strong>commutative ring with unity</strong> and <strong>not a field</strong>, because integers like <code>2</code> have no multiplicative inverse in <code>ℤ</code> (<code>1/2 ∉ ℤ</code>). By contrast, <code>(ℚ, +, ×)</code> and <code>(ℝ, +, ×)</code> are fields.
+              </li>
+              <li>
+                <strong><code>⟨Mₙ(ℝ), +, ·⟩</code> (<code>n × n</code> real matrices, <code>n ≥ 2</code>):</strong><br />
+                <strong>Ring</strong> (non-commutative ring with identity <code>Iₙ</code>; not a field because matrix multiplication is not commutative and singular matrices lack inverses).
+              </li>
+              <li>
+                <strong><code>⟨P(S), ∪, ∩, ~, ∅, S⟩</code> (Power set algebra):</strong><br />
+                <strong>Boolean Algebra</strong> (with zero element <code>∅</code> and unit element <code>S</code>).
+              </li>
+            </ol>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SECTION 6.4 ==================== -->
+      <article id="sec-6-4" class="topic-section searchable-block">
+        <div class="section-header">
+          <span class="sec-badge">6.4</span>
+          <h3>Boolean Algebras</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag def">Definition 1 — Boolean Algebra Laws</div>
+            <h4>Axioms of <code>(B, +, ·, ¯, 0, 1)</code></h4>
+            <p class="note">A set <code>B</code> closed under binary operations <code>+</code> and <code>·</code>, unary complement <code>¯</code>, and two distinct elements <code>0 ≠ 1</code> satisfying for all <code>a, b, c ∈ B</code>:</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Law</th><th>Additive Form (<code>+</code>)</th><th>Multiplicative Form (<code>·</code>)</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Commutative</strong></td>
+                    <td><code>a + b = b + a</code></td>
+                    <td><code>a · b = b · a</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Distributive</strong></td>
+                    <td><code>a + (b · c) = (a + b) · (a + c)</code></td>
+                    <td><code>a · (b + c) = (a · b) + (a · c)</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Identity</strong></td>
+                    <td><code>a + 0 = a</code></td>
+                    <td><code>a · 1 = a</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. Complement</strong></td>
+                    <td><code>a + a&#772; = 1</code></td>
+                    <td><code>a · a&#772; = 0</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag example">Canonical Examples (Slides 4 &amp; 6)</div>
+            <h4>Logic and Set Theory as Boolean Algebras</h4>
+            <ul class="clean-list compact">
+              <li>
+                <strong>Algebra of Propositions (Chapter 1):</strong><br />
+                <code>(Γ, ∨, ∧, ¬, F, T)</code> where <code>Γ</code> is the set of propositions, <code>+</code> is <code>∨</code>, <code>·</code> is <code>∧</code>, complement is <code>¬</code>, <code>0</code> is <code>F</code> (contradiction), and <code>1</code> is <code>T</code> (tautology).
+              </li>
+              <li>
+                <strong>Algebra of Sets (Chapter 3):</strong><br />
+                <code>⟨P(S), ∪, ∩, ~, ∅, S⟩</code> where <code>+</code> is <code>∪</code>, <code>·</code> is <code>∩</code>, complement is <code>~</code>, <code>0</code> is <code>∅</code>, and <code>1</code> is the universal set <code>S</code>.
+              </li>
+              <li>
+                <strong>Two-Element Switching Algebra (Circuit Design):</strong><br />
+                <code>({0, 1}, +, ·, ¯, 0, 1)</code> used directly in digital logic gate minimization.
+              </li>
+            </ul>
+            <div class="hierarchy-bar">
+              <span class="hierarchy-step">Set + Assoc → Semigroup</span>
+              <span>→</span>
+              <span class="hierarchy-step">+ Identity &amp; Inv → Group</span>
+              <span>→</span>
+              <span class="hierarchy-step">+ 2nd Op &amp; Distrib → Ring</span>
+              <span>→</span>
+              <span class="hierarchy-step">+ Mult Inv (≠0) → Field</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== INTERACTIVE MODULAR RING & FIELD ANALYZER ==================== -->
+      <article id="algebra-sandbox" class="topic-section">
+        <div class="section-header">
+          <span class="sec-badge">⚡</span>
+          <h3>Interactive Modular Structure <code>⟨ℤₙ, ⊕, ⊗⟩</code> Analyzer</h3>
+        </div>
+        <div class="card sandbox-card">
+          <p>Select a modulus <code>n</code> (<code>2 ≤ n ≤ 12</code>) to generate the Cayley tables for <code>(x + y) mod n</code> and <code>(xy) mod n</code>, compute additive and multiplicative inverses for every element, and verify whether <code>⟨ℤₙ, ⊕, ⊗⟩</code> is a <strong>Ring</strong> and a <strong>Field</strong>.</p>
+          <div class="sandbox-controls">
+            <input type="number" id="modNInput" min="2" max="12" value="5" placeholder="Modulus n (2 to 12)" />
+            <button id="analyzeModBtn" class="action-btn accent">Analyze ⟨ℤₙ, ⊕, ⊗⟩</button>
+          </div>
+          <div class="preset-chips">
+            <button class="mod-chip" data-n="2">ℤ₂ (Boolean Field)</button>
+            <button class="mod-chip" data-n="4">ℤ₄ (Ring, Not Field)</button>
+            <button class="mod-chip" data-n="5">ℤ₅ (Prime Field)</button>
+            <button class="mod-chip" data-n="6">ℤ₆ (Ring w/ Zero Divisors)</button>
+            <button class="mod-chip" data-n="7">ℤ₇ (Prime Field)</button>
+          </div>
+          <div id="modOutput"></div>
+        </div>
+      </article>
+
+      <!-- Bottom Chapter Pagination -->
+      <nav class="chapter-pager" aria-label="Chapter Navigation">
+        <a href="chapter5.html" class="pager-btn">← Previous: Chapter 5 (Graphs)</a>
+        <a href="index.html" class="pager-btn next">⌂ Back to Main Course Index</a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      function analyzeZn() {
+        const n = parseInt(document.getElementById("modNInput").value, 10);
+        if (isNaN(n) || n < 2 || n > 12) {
+          document.getElementById("modOutput").innerHTML =
+            `<p class="sandbox-status"><span class="badge false">Error</span> &nbsp;Enter an integer n between 2 and 12.</p>`;
+          return;
+        }
+
+        const elems = Array.from({ length: n }, (_, i) => i);
+        const addInvs = elems.map((x) => (n - x) % n);
+        const multInvs = elems.map((x) => {
+          if (x === 0) return "none";
+          for (let y = 1; y < n; y++) {
+            if ((x * y) % n === 1) return y;
+          }
+          return "none";
+        });
+
+        const isField = multInvs.slice(1).every((inv) => inv !== "none");
+
+        const buildTable = (title, opSymbol, fn) => {
+          const head = `<tr><th><code>${opSymbol}</code></th>${elems.map((c) => `<th><code>${c}</code></th>`).join("")}</tr>`;
+          const body = elems
+            .map(
+              (r) =>
+                `<tr><td><strong><code>${r}</code></strong></td>${elems
+                  .map((c) => `<td><code>${fn(r, c)}</code></td>`)
+                  .join("")}</tr>`
+            )
+            .join("");
+          return `<div><p class="note"><strong>${title}</strong></p><div class="table-wrap"><table class="mini-tt"><thead>${head}</thead><tbody>${body}</tbody></table></div></div>`;
+        };
+
+        const invRows = elems
+          .map(
+            (x, i) =>
+              `<tr><td><code>${x}</code></td><td><code>${addInvs[i]}</code></td><td><code>${multInvs[i]}</code></td></tr>`
+          )
+          .join("");
+
+        document.getElementById("modOutput").innerHTML = `
+          <div class="prop-pills">
+            <span class="badge true">✓ (ℤ${n}, ⊕) Abelian Group</span>
+            <span class="badge true">✓ (ℤ${n}, ⊗) Commutative Semigroup</span>
+            <span class="badge true">✓ ⟨ℤ${n}, ⊕, ⊗⟩ Commutative Ring</span>
+            <span class="badge ${isField ? "true" : "false"}">${
+          isField
+            ? `✓ Field (n = ${n} is prime; every nonzero element has ⊗ inverse)`
+            : `✕ Not a Field (n = ${n} is composite; missing multiplicative inverses)`
+        }</span>
+          </div>
+          <div class="cayley-grid">
+            ${buildTable(`Addition Table (x ⊕ y = (x + y) mod ${n})`, "⊕", (a, b) => (a + b) % n)}
+            ${buildTable(`Multiplication Table (x ⊗ y = (xy) mod ${n})`, "⊗", (a, b) => (a * b) % n)}
+          </div>
+          <div class="table-wrap" style="margin-top:0.85rem;">
+            <table class="mini-tt">
+              <thead><tr><th>Element <code>x ∈ ℤ${n}</code></th><th>Additive Inverse <code>-x</code> (<code>x ⊕ (-x) = 0</code>)</th><th>Multiplicative Inverse <code>x⁻¹</code> (<code>x ⊗ x⁻¹ = 1</code>)</th></tr></thead>
+              <tbody>${invRows}</tbody>
+            </table>
+          </div>`;
+      }
+
+      document.getElementById("analyzeModBtn").addEventListener("click", analyzeZn);
+      document.querySelectorAll(".mod-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          document.getElementById("modNInput").value = chip.dataset.n;
+          analyzeZn();
+        });
+      });
+
+      analyzeZn();
+    });
+  </script>
+</body>
+</html>

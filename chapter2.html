@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 2: Predicate Logic — Discrete Mathematics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="2">
+  <div class="app-shell">
+    <!-- Shared Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="brand">
+        <div class="brand-badge">DM</div>
+        <div>
+          <h1>Discrete Math</h1>
+          <p>Course Index (Ch 1–6)</p>
+        </div>
+      </a>
+
+      <div class="nav-group-label">Navigation</div>
+      <nav class="chapter-nav" aria-label="Course Chapters">
+        <a href="index.html" class="chapter-link" data-nav="index">
+          <span class="ch-num">⌂</span>
+          <span class="ch-info">
+            <strong>Main Index</strong>
+            <small>Back to All Chapters</small>
+          </span>
+        </a>
+
+        <a href="chapter1.html" class="chapter-link" data-nav="1">
+          <span class="ch-num">01</span>
+          <span class="ch-info">
+            <strong>Propositional Logic</strong>
+            <small>4 Sections • Complete</small>
+          </span>
+          <span class="status-dot ready" data-dot="1"></span>
+        </a>
+
+        <a href="chapter2.html" class="chapter-link active" data-nav="2">
+          <span class="ch-num">02</span>
+          <span class="ch-info">
+            <strong>Predicate Logic</strong>
+            <small>4 Sections • Complete</small>
+          </span>
+          <span class="status-dot ready" data-dot="2"></span>
+        </a>
+
+        <a href="chapter3.html" class="chapter-link" data-nav="3">
+          <span class="ch-num">03</span>
+          <span class="ch-info">
+            <strong>Chapter 3</strong>
+            <small>Pending Upload</small>
+          </span>
+          <span class="status-dot pending" data-dot="3"></span>
+        </a>
+
+        <a href="chapter4.html" class="chapter-link" data-nav="4">
+          <span class="ch-num">04</span>
+          <span class="ch-info">
+            <strong>Chapter 4</strong>
+            <small>Pending Upload</small>
+          </span>
+          <span class="status-dot pending" data-dot="4"></span>
+        </a>
+
+        <a href="chapter5.html" class="chapter-link" data-nav="5">
+          <span class="ch-num">05</span>
+          <span class="ch-info">
+            <strong>Chapter 5</strong>
+            <small>Pending Upload</small>
+          </span>
+          <span class="status-dot pending" data-dot="5"></span>
+        </a>
+
+        <a href="chapter6.html" class="chapter-link" data-nav="6">
+          <span class="ch-num">06</span>
+          <span class="ch-info">
+            <strong>Chapter 6</strong>
+            <small>Pending Upload</small>
+          </span>
+          <span class="status-dot pending" data-dot="6"></span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="legend-card">
+          <p class="legend-title">Predicate Proof Codes</p>
+          <ul>
+            <li><code>UI</code> — Universal Instantiation</li>
+            <li><code>UG</code> — Universal Generalization</li>
+            <li><code>EI</code> — Existential Instantiation</li>
+            <li><code>EG</code> — Existential Generalization</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Chapter 2 Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="searchInput" placeholder="Filter Chapter 2 predicates, quantifiers, WFFs, equivalences, or proofs..." />
+          <button id="clearSearchBtn" class="clear-btn" title="Clear search">✕</button>
+        </div>
+        <div class="topbar-actions">
+          <button id="toggleAnswersBtn" class="action-btn accent">
+            Practice Mode: Hide Solutions
+          </button>
+        </div>
+      </header>
+
+      <div class="chapter-hero">
+        <div class="hero-tag">Chapter 02 • Discrete Mathematics</div>
+        <h2>Predicate Logic</h2>
+        <p>
+          Complete extraction of Sections 2.1–2.4: propositional functions, universal &amp; existential quantifiers,
+          predicate WFF syntax &amp; scope, nested quantifiers, De Morgan's quantifier laws, and quantifier inference rules.
+        </p>
+
+        <div class="section-pills">
+          <a href="#sec-2-1" class="pill">2.1 Predicate &amp; Quantifiers</a>
+          <a href="#sec-2-2" class="pill">2.2 WFF in Predicate Logic</a>
+          <a href="#sec-2-3" class="pill">2.3 Equivalent Formulas</a>
+          <a href="#sec-2-4" class="pill">2.4 Inference Rules</a>
+          <a href="#quantifier-sandbox" class="pill special">⚡ Quantifier &amp; Domain Evaluator</a>
+        </div>
+      </div>
+
+      <!-- ==================== SECTION 2.1 ==================== -->
+      <article id="sec-2-1" class="topic-section searchable-block">
+        <div class="section-header">
+          <span class="sec-badge">2.1</span>
+          <h3>Predicate and Quantifiers</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <h4>Why Predicate Logic? (Guidance)</h4>
+            <p class="def-box">
+              Predicate logic extends propositional logic with three new features:
+              <span class="highlight-cyan">Variables</span>, <span class="highlight-lime">Predicates</span>, and <span class="highlight-cyan">Quantifiers</span>.
+            </p>
+            <ul class="clean-list">
+              <li>
+                <strong>Shared Structure:</strong> Instead of separate propositions <code>p</code> ("Dalian is a beautiful city") and <code>q</code> ("Shanghai is a beautiful city"), we define a predicate <code>Q(x)</code>: <em>"x is a beautiful city"</em>.
+              </li>
+              <li>
+                <strong>Limitation of Propositional Logic:</strong> In <em>"All men are mortal (p); Socrates is a man (q); ∴ Socrates is mortal (r)"</em>, the propositional form <code>(p ∧ q) → r</code> is <strong>not</strong> a tautology because propositional variables cannot express the internal relationship between "all men" and "Socrates".
+              </li>
+            </ul>
+          </div>
+
+          <div class="card searchable-item">
+            <h4>Propositional Functions &amp; Domain <code>U</code></h4>
+            <p class="def-box">
+              A <strong>propositional function</strong> <code>P(x)</code> contains a variable <code>x</code> (subject) and a predicate (property of <code>x</code>). Once <code>x</code> is replaced by an element from its <strong>domain (universe of discourse) <code>U</code></strong>, <code>P(x)</code> becomes a proposition (True or False).
+            </p>
+            <ul class="clean-list compact">
+              <li><strong>Example 1:</strong> <code>P(x): x &gt; 3</code> over <code>U = ℤ</code> → <code>P(2)</code> is <span class="badge false">F</span> (<code>2 &gt; 3</code>); <code>P(4)</code> is <span class="badge true">T</span> (<code>4 &gt; 3</code>).</li>
+              <li><strong>Example 2:</strong> <code>Q(x): x is a beautiful city</code> → <code>Q(Dalian)</code>, <code>Q(Shanghai)</code>.</li>
+              <li><strong>Example 3 (2-ary):</strong> <code>Q(x, y): x = y + 3</code> → <code>Q(1, 2)</code> is <span class="badge false">F</span>; <code>Q(3, 0)</code> is <span class="badge true">T</span>.</li>
+              <li><strong>Example 4 (2-ary):</strong> <code>F(x, y): x is the capital of y</code> → <code>F(Beijing, China)</code> is <span class="badge true">T</span>; <code>F(Toronto, Canada)</code> is <span class="badge false">F</span>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <h4>Compound Expressions with Predicates</h4>
+            <p>Let <code>P(x)</code> denote <code>"x &gt; 0"</code>. Since <code>P(3)</code> is <code>T</code> and <code>P(-1)</code> is <code>F</code>:</p>
+            <table class="mini-tt">
+              <thead>
+                <tr>
+                  <th>P(3)</th>
+                  <th>P(-1)</th>
+                  <th>P(3) ∨ P(-1)</th>
+                  <th>P(3) ∧ P(-1)</th>
+                  <th>P(3) → P(-1)</th>
+                  <th>P(3) ↔ P(-1)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="t-val">T</td>
+                  <td class="f-val">F</td>
+                  <td class="t-val">T</td>
+                  <td class="f-val">F</td>
+                  <td class="f-val">F</td>
+                  <td class="f-val">F</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="note">Expressions with unquantified variables such as <code>P(3) ∧ P(y)</code> or <code>P(x) → P(y)</code> have no fixed truth value and are <strong>not propositions</strong> until bound by quantifiers.</p>
+          </div>
+
+          <div class="card exercise-card searchable-item">
+            <div class="card-header-flex">
+              <span class="card-tag exercise">Exercises 1 (Section 2.1)</span>
+              <button class="reveal-btn">Hide Answer</button>
+            </div>
+            <h4>Domain <code>U = ℤ</code>; <code>P(x): x &lt; 3</code>, <code>Q(x): x + 1 is odd</code>, <code>R(x): x &gt; 0</code></h4>
+            <div class="solution-body">
+              <ol class="step-list">
+                <li>
+                  <code>¬(P(-4) ∨ Q(-3))</code> → <code>P(-4)</code> is <code>T</code> (<code>-4 &lt; 3</code>), <code>Q(-3)</code> is <code>F</code> (<code>-2</code> is even) ⇒ <code>¬(T ∨ F)</code> = <span class="badge false">F</span>
+                </li>
+                <li>
+                  <code>P(3) ∨ Q(3) ∨ ¬R(3)</code> → <code>P(3)</code> is <code>F</code> (<code>3 &lt; 3</code>), <code>Q(3)</code> is <code>F</code> (<code>4</code> is even), <code>¬R(3)</code> is <code>F</code> (<code>3 &gt; 0</code> is T) ⇒ <span class="badge false">F</span> <em>(Note: Slide 10 prints T as a typo; all three disjuncts are False)</em>
+                </li>
+                <li>
+                  <code>P(2) ∧ Q(2) → R(2)</code> → <code>(T ∧ T) → T</code> = <span class="badge true">T</span>
+                </li>
+                <li>
+                  <code>P(0) → (¬Q(-1) ↔ R(1))</code> → <code>T → (T ↔ T)</code> = <span class="badge true">T</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- Definitions 1 & 2 + Examples 5 & 6 -->
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag def">Definition 1 &amp; Example 5</div>
+            <h4>Universal Quantifier (<code>∀x P(x)</code>)</h4>
+            <p class="def-box">
+              <strong><code>∀x P(x)</code>:</strong> "<code>P(x)</code> for all values of <code>x</code> in the domain" (<em>For all x / For every x</em>). An element for which <code>P(x)</code> is false is called a <strong>counterexample</strong>.
+            </p>
+            <p class="sub-label">Example 5 (Domain Sensitivity):</p>
+            <ul class="clean-list compact">
+              <li>1) <code>P(x): x &gt; 0</code>, <code>U = ℤ</code> (integers) → <code>∀x P(x) ≡</code> <span class="badge false">False</span> (counterexample: <code>x = -1</code>)</li>
+              <li>2) <code>P(x): x &gt; 0</code>, <code>U = ℤ⁺</code> (positive integers) → <code>∀x P(x) ≡</code> <span class="badge true">True</span></li>
+              <li>3) <code>P(x): x is even</code>, <code>U = ℤ</code> → <code>∀x P(x) ≡</code> <span class="badge false">False</span> (counterexample: <code>x = 1</code>)</li>
+            </ul>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag def">Definition 2 &amp; Example 6</div>
+            <h4>Existential Quantifier (<code>∃x P(x)</code>)</h4>
+            <p class="def-box">
+              <strong><code>∃x P(x)</code>:</strong> "There exists an element <code>x</code> in the domain such that <code>P(x)</code>" (<em>For some x / For at least one x</em>).
+            </p>
+            <p class="sub-label">Example 6 (Domain Sensitivity):</p>
+            <ul class="clean-list compact">
+              <li>1) <code>P(x): x &gt; 0</code>, <code>U = ℤ</code> → <code>∃x P(x) ≡</code> <span class="badge true">True</span> (e.g., <code>x = 1</code>)</li>
+              <li>2) <code>P(x): x &lt; 0</code>, <code>U = ℤ⁺</code> → <code>∃x P(x) ≡</code> <span class="badge false">False</span></li>
+              <li>3) <code>P(x): x is even</code>, <code>U = ℤ</code> → <code>∃x P(x) ≡</code> <span class="badge true">True</span> (e.g., <code>x = 2</code>)</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Finite Domain Expansion + Table 1 + Examples 7 & 8 -->
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag example">Examples 7 &amp; 8 — Finite Domains</div>
+            <h4>Expanding Quantifiers Over <code>U = {x₁, x₂, ..., xₙ}</code></h4>
+            <ul class="clean-list">
+              <li>
+                <strong>Universal as Conjunction:</strong> <code>∀x P(x) ≡ P(x₁) ∧ P(x₂) ∧ ... ∧ P(xₙ)</code><br />
+                <strong>Example 7:</strong> <code>P(x): x² &lt; 10</code> over <code>U = {1, 2, 3, 4}</code> → <code>P(1) ∧ P(2) ∧ P(3) ∧ P(4)</code>. Since <code>P(4)</code> (<code>16 &lt; 10</code>) is false, <code>∀x P(x)</code> is <span class="badge false">False</span>. Over <code>U = {1, 2, 3}</code>, it is <span class="badge true">True</span>.
+              </li>
+              <li>
+                <strong>Existential as Disjunction:</strong> <code>∃x P(x) ≡ P(x₁) ∨ P(x₂) ∨ ... ∨ P(xₙ)</code><br />
+                <strong>Example 8:</strong> <code>P(x): x² &gt; 10</code> over <code>U = {1, 2, 3, 4}</code> → <code>P(1) ∨ P(2) ∨ P(3) ∨ P(4)</code>. Since <code>P(4)</code> (<code>16 &gt; 10</code>) is true, <code>∃x P(x)</code> is <span class="badge true">True</span>. Over <code>U = {1, 2, 3}</code>, it is <span class="badge false">False</span>.
+              </li>
+            </ul>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag def">Table 1 Summary</div>
+            <h4>Truth Conditions of Quantifiers</h4>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Statement</th>
+                    <th>When True?</th>
+                    <th>When False?</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>∀x P(x)</code></td>
+                    <td><code>P(x)</code> is true for <strong>every</strong> <code>x</code> in <code>U</code>.</td>
+                    <td>There is at least one <code>x</code> for which <code>P(x)</code> is false.</td>
+                  </tr>
+                  <tr>
+                    <td><code>∃x P(x)</code></td>
+                    <td>There is at least one <code>x</code> for which <code>P(x)</code> is true.</td>
+                    <td><code>P(x)</code> is false for <strong>every</strong> <code>x</code> in <code>U</code>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exercises 2 & Exercises 3 -->
+        <div class="grid-2">
+          <div class="card exercise-card searchable-item">
+            <div class="card-header-flex">
+              <span class="card-tag exercise">Exercises 2 (Section 2.1)</span>
+              <button class="reveal-btn">Hide Answer</button>
+            </div>
+            <h4>Translate into English (<code>C(x)</code>: comedian, <code>F(x)</code>: funny, <code>U</code>: all people)</h4>
+            <div class="solution-body">
+              <ul class="clean-list">
+                <li><code>∀x(C(x) → F(x))</code> → <strong>"Every comedian is funny."</strong></li>
+                <li><code>∃x(C(x) ∧ F(x))</code> → <strong>"There is a comedian who is funny."</strong></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card exercise-card searchable-item">
+            <div class="card-header-flex">
+              <span class="card-tag exercise">Exercises 3 (Section 2.1)</span>
+              <button class="reveal-btn">Hide Answer</button>
+            </div>
+            <h4>Write a Quantified Expression &amp; Domain for Each Proposition</h4>
+            <div class="solution-body">
+              <ul class="clean-list compact">
+                <li><code>Q(0) ∧ Q(1)</code> → <code>∀x Q(x)</code>, <code>U = {0, 1}</code></li>
+                <li><code>Q(2) ∧ Q(4) ∧ Q(6) ∧ Q(8) ∧ ...</code> → <code>∀x Q(x)</code>, <code>U = {x | x is a positive even number}</code></li>
+                <li><code>Q(1) ∨ Q(3) ∨ Q(5) ∨ Q(7) ∨ ...</code> → <code>∃x Q(x)</code>, <code>U = {x | x is a positive odd number}</code></li>
+                <li><code>P(2,2) ∨ P(2,3) ∨ P(2,5)</code> → <code>∃x P(2, x)</code>, <code>U = {2, 3, 5}</code></li>
+                <li><code>(P(2,2)∧P(2,3)∧P(2,5)) ∨ (P(3,2)∧P(3,3)∧P(3,5)) ∨ (P(5,2)∧P(5,3)∧P(5,5))</code> → <code>∃x ∀y P(x, y)</code>, <code>U = {2, 3, 5}</code></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SECTION 2.2 ==================== -->
+      <article id="sec-2-2" class="topic-section searchable-block">
+        <div class="section-header">
+          <span class="sec-badge">2.2</span>
+          <h3>WFF in Predicate Logic</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <h4>Alphabet of Predicate Logic (7 Symbol Classes)</h4>
+            <ol class="step-list">
+              <li><strong>Individual variables:</strong> <code>x, y, z, ..., xᵢ, yᵢ, zᵢ, ...</code> (<code>i ≥ 1</code>)</li>
+              <li><strong>Individual constants:</strong> <code>a, b, c, ..., aᵢ, bᵢ, cᵢ, ...</code> (<code>i ≥ 1</code>)</li>
+              <li><strong>Functional constants:</strong> <code>f, g, h, ..., fᵢ, gᵢ, hᵢ, ...</code> (<code>i ≥ 1</code>)</li>
+              <li><strong>Predicate constants:</strong> <code>P, Q, R, ..., Pᵢ, Qᵢ, Rᵢ, ...</code> (<code>i ≥ 1</code>)</li>
+              <li><strong>Connective symbols:</strong> <code>¬, ∧, ∨, →, ↔</code></li>
+              <li><strong>Quantifier symbols:</strong> <code>∀, ∃</code></li>
+              <li><strong>Punctuation symbols:</strong> <code>(</code>, <code>)</code>, <code>,</code></li>
+            </ol>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag def">Definition 1 &amp; Example 1</div>
+            <h4>Terms, Atoms, and Predicate WFF</h4>
+            <ul class="clean-list">
+              <li><strong>Term:</strong> A variable, a constant, or a function applied to terms (e.g., <code>x</code>, <code>a</code>, <code>f(x, g(b))</code>).</li>
+              <li><strong>Atomic formula (Atom):</strong> A predicate applied to terms (e.g., <code>P(x)</code>, <code>Q(x, a)</code>, <code>R(y, z, f(a))</code>).</li>
+              <li><strong>Inductive WFF Rules:</strong> (1) Every atom is a wff; (2) If <code>A</code> is a wff, <code>¬A</code> is a wff; (3) If <code>A, B</code> are wffs, <code>A ∧ B</code>, <code>A ∨ B</code>, <code>A → B</code>, <code>A ↔ B</code> are wffs; (4) If <code>A</code> is a wff and <code>x</code> is a variable, <code>∃x A</code> and <code>∀x A</code> are wffs.</li>
+            </ul>
+            <p class="note"><strong>Example 1 (Valid WFFs):</strong> <code>∃x F(x) ∧ G(a)</code>, &nbsp;<code>∀x(M(x) → G(x))</code>, &nbsp;<code>∀x(F(x) → ∃y F(y) ∧ H(x,y))</code>, &nbsp;<code>∀x∀y(M(x)∧M(y)∧H(x,y) → ¬L(x, f(b)))</code>.</p>
+          </div>
+        </div>
+
+        <!-- Visual Structure Diagram (Slide 8) -->
+        <div class="card searchable-item">
+          <div class="card-tag def">Structure Diagram (Slide 8)</div>
+          <h4>Hierarchy of Predicate Logic Syntax</h4>
+          <div class="arch-flow">
+            <div class="arch-node">
+              <strong>1. Alphabet (①–⑥)</strong>
+              <span>① Vars &amp; Consts • ② Functions • ③ Predicates • ④ Quantifiers (∀, ∃) • ⑤ Connectives • ⑥ Punctuation</span>
+            </div>
+            <div class="arch-arrow">↓</div>
+            <div class="arch-row">
+              <div class="arch-node accent-cyan">
+                <strong>2. Term (① + ②)</strong>
+                <span>x, a, f(x, g(b))</span>
+              </div>
+              <div class="arch-arrow">→</div>
+              <div class="arch-node accent-lime">
+                <strong>3. Atom (Term + ③)</strong>
+                <span>P(x), R(y, z, f(a))</span>
+              </div>
+              <div class="arch-arrow">→</div>
+              <div class="arch-node accent-orange">
+                <strong>4. WFF (Atom + ④⑤⑥)</strong>
+                <span>∀x(P(x) → ∃y Q(x,y))</span>
+              </div>
+            </div>
+            <div class="arch-arrow">↓</div>
+            <div class="arch-node">
+              <strong>5. Equivalent Formulas &amp; Inference Rules</strong>
+              <span>De Morgan's Quantifier Laws → UI, UG, EI, EG Formal Proofs</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Precedence, Binding, Scope & Exercises 1 -->
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <h4>Precedence, Binding, and Scope</h4>
+            <p class="def-box">
+              <strong>Precedence:</strong> Quantifiers <code>∀</code> and <code>∃</code> have <strong>higher precedence</strong> than all logical operators (<code>¬, ∧, ∨, →, ↔</code>).
+            </p>
+            <ul class="clean-list compact">
+              <li><code>∀x P(x) ∨ Q(x)</code> means <code>(∀x P(x)) ∨ Q(x)</code> — distinct from <code>∀x(P(x) ∨ Q(x))</code>.</li>
+              <li><code>¬∀x P(x)</code> means <code>¬(∀x P(x))</code>.</li>
+              <li><strong>Bound vs. Free Variable:</strong> A variable is <em>bound</em> if a quantifier acts on it or it is assigned a value; otherwise it is <em>free</em>. A formula is a proposition iff <strong>all variables are bound</strong> (e.g., <code>∃x Q(x, y)</code> has <code>y</code> free; <code>∀y ∃x Q(x, y)</code> and <code>∃x Q(x, 5)</code> are propositions).</li>
+              <li><strong>Scope:</strong> The subformula on which a quantifier acts (e.g., in <code>∃x(P(x) ∧ Q(x)) ∨ ∀y R(y)</code>, scope of <code>∃x</code> is <code>P(x) ∧ Q(x)</code> and scope of <code>∀y</code> is <code>R(y)</code>).</li>
+            </ul>
+          </div>
+
+          <div class="card exercise-card searchable-item">
+            <div class="card-header-flex">
+              <span class="card-tag exercise">Exercises 1 (Section 2.2)</span>
+              <button class="reveal-btn">Hide Answer</button>
+            </div>
+            <h4>Identify the Scope of Each Quantifier</h4>
+            <div class="solution-body">
+              <ol class="step-list">
+                <li><code>∃x F(x) ∧ G(a)</code> → Scope of <code>∃x</code>: <code>F(x)</code></li>
+                <li><code>∀x(M(x) → G(x))</code> → Scope of <code>∀x</code>: <code>M(x) → G(x)</code></li>
+                <li><code>∀x(F(x) → ∃y F(y) ∧ H(x, y))</code> → Scope of <code>∀x</code>: <code>F(x) → ∃y F(y) ∧ H(x, y)</code>; Scope of <code>∃y</code>: <code>F(y)</code> <em>(because <code>∃y</code> has higher precedence than <code>∧</code>)</em></li>
+                <li><code>∀x F(x) → ∃y(F(y) ∧ H(x, y))</code> → Scope of <code>∀x</code>: <code>F(x)</code>; Scope of <code>∃y</code>: <code>F(y) ∧ H(x, y)</code></li>
+                <li><code>∀x ∀y(M(x) ∧ M(y) ∧ H(x, y) → ¬L(x, f(b)))</code> → Scope of <code>∀x</code>: <code>∀y(M(x) ∧ M(y) ∧ H(x, y) → ¬L(x, f(b)))</code>; Scope of <code>∀y</code>: <code>M(x) ∧ M(y) ∧ H(x, y) → ¬L(x, f(b))</code></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- English to Predicate Logic (Examples 2 & 3 + Exercises 2) -->
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag example">Examples 2 &amp; 3 + Unanswered Question</div>
+            <h4>Translating English Sentences (Domain Restriction)</h4>
+            <ul class="clean-list">
+              <li>
+                <strong>Example 2:</strong> <em>"Every student in this class has taken a course in Java."</em><br />
+                • If <code>U</code> = students in this class: <code>∀x J(x)</code><br />
+                • If <code>U</code> = all people (<code>S(x)</code>: student in class, <code>J(x)</code>: took Java): <code>∀x(S(x) → J(x))</code><br />
+                <span class="highlight-lime">Solved Question (Slide 13):</span> What does <code>∀x(S(x) ∧ J(x))</code> mean? It asserts that <strong>every person in the universe is both a student in this class AND has taken Java</strong> (too strong / false).
+              </li>
+              <li>
+                <strong>Example 3:</strong> <em>"Some student in this class has taken a course in Java."</em><br />
+                • If <code>U</code> = students in this class: <code>∃x J(x)</code><br />
+                • If <code>U</code> = all people: <code>∃x(S(x) ∧ J(x))</code> <em>(Note: <code>∃x(S(x) → J(x))</code> is wrong because any non-student makes <code>S(x) → J(x)</code> vacuously true)</em>.
+              </li>
+            </ul>
+          </div>
+
+          <div class="card exercise-card searchable-item">
+            <div class="card-header-flex">
+              <span class="card-tag exercise">Exercises 2 (Section 2.2)</span>
+              <button class="reveal-btn">Hide Answer</button>
+            </div>
+            <h4>Translate (<code>U</code> = creatures, <code>P(x)</code>: lion, <code>Q(x)</code>: fierce, <code>R(x)</code>: drinks coffee)</h4>
+            <div class="solution-body">
+              <ol class="step-list">
+                <li><strong>"All lions are fierce."</strong> → <code>∀x(P(x) → Q(x))</code></li>
+                <li><strong>"Some lions do not drink coffee."</strong> → <code>∃x(P(x) ∧ ¬R(x))</code></li>
+              </ol>
+              <p class="note"><strong>Key Pattern:</strong> Universal statements restrict the domain with <code>→</code>; existential statements restrict the domain with <code>∧</code>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nested Quantifiers (Examples 4–8 & Summary Table) -->
+        <div class="card searchable-item">
+          <div class="card-tag def">Nested Quantifiers — Truth &amp; Falsehood Conditions</div>
+          <h4>Multiple Quantifiers on a Propositional Function</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Statement</th>
+                  <th>When True?</th>
+                  <th>When False?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>∀x ∀y P(x, y)</code><br /><code>∀y ∀x P(x, y)</code></td>
+                  <td><code>P(x, y)</code> is true for <strong>every</strong> pair <code>(x, y)</code>.</td>
+                  <td>There exists at least one pair <code>(x, y)</code> where <code>P(x, y)</code> is false.</td>
+                </tr>
+                <tr>
+                  <td><code>∀x ∃y P(x, y)</code></td>
+                  <td>For <strong>every</strong> <code>x</code>, there exists a <code>y</code> (which may depend on <code>x</code>) making <code>P(x, y)</code> true.</td>
+                  <td>There exists an <code>x</code> such that <code>P(x, y)</code> is false for <strong>all</strong> <code>y</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>∃x ∀y P(x, y)</code></td>
+                  <td>There exists a single <code>x</code> for which <code>P(x, y)</code> is true for <strong>all</strong> <code>y</code>.</td>
+                  <td>For <strong>every</strong> <code>x</code>, there exists a <code>y</code> for which <code>P(x, y)</code> is false.</td>
+                </tr>
+                <tr>
+                  <td><code>∃x ∃y P(x, y)</code><br /><code>∃y ∃x P(x, y)</code></td>
+                  <td>There exists at least one pair <code>(x, y)</code> for which <code>P(x, y)</code> is true.</td>
+                  <td><code>P(x, y)</code> is false for <strong>every</strong> pair <code>(x, y)</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag example">Examples 4, 5, 6</div>
+            <h4>Quantifier Order Over Real Numbers (<code>U = ℝ</code>)</h4>
+            <ul class="clean-list">
+              <li><strong>Example 4:</strong> "Every real number has an additive inverse" → <code>∀x ∃y(x + y = 0)</code>.</li>
+              <li>
+                <strong>Example 5:</strong><br />
+                1. Commutative law <code>P(x,y): x + y = y + x</code> → <code>∀x ∀y P(x,y)</code> and <code>∀y ∀x P(x,y)</code> are both <span class="badge true">T</span>.<br />
+                2. Additive inverse <code>Q(x,y): x + y = 0</code> → <code>∀x ∃y Q(x,y) ≡</code> <span class="badge true">T</span> (pick <code>y = -x</code>), but <code>∃y ∀x Q(x,y) ≡</code> <span class="badge false">F</span> (no single <code>y</code> works for all <code>x</code>). <strong>Order matters!</strong>
+              </li>
+              <li>
+                <strong>Example 6:</strong> Define <code>P(x,y): x · y = 0</code> over <code>U = ℝ</code>:<br />
+                1) <code>∀x ∀y P(x,y)</code> → <span class="badge false">F</span> &nbsp;|&nbsp;
+                2) <code>∀x ∃y P(x,y)</code> → <span class="badge true">T</span> (pick <code>y = 0</code>)<br />
+                3) <code>∃x ∀y P(x,y)</code> → <span class="badge true">T</span> (pick <code>x = 0</code>) &nbsp;|&nbsp;
+                4) <code>∃x ∃y P(x,y)</code> → <span class="badge true">T</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag example">Examples 7 &amp; 8</div>
+            <h4>Mathematical &amp; English Nested Translations</h4>
+            <ul class="clean-list">
+              <li>
+                <strong>Example 7 (Limit Definition <code>lim_{x→a} f(x) = L</code>):</strong><br />
+                "For every <code>ε &gt; 0</code>, there exists a <code>δ &gt; 0</code> such that whenever <code>|x - a| &lt; δ</code>, we have <code>|f(x) - L| &lt; ε</code>."<br />
+                <code>∀ε &gt; 0 ∃δ &gt; 0 ∀x(|x - a| &lt; δ → |f(x) - L| &lt; ε)</code>
+              </li>
+              <li>
+                <strong>Example 8 (Quantifiers → English):</strong><br />
+                <code>U</code> = students in your school; <code>C(x)</code>: "x has a computer"; <code>F(x,y)</code>: "x and y are friends".<br />
+                <code>∀x(C(x) ∨ ∃y(C(y) ∧ F(x, y)))</code> → <strong>"Every student in your school has a computer or has a friend who has a computer."</strong>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SECTION 2.3 ==================== -->
+      <article id="sec-2-3" class="topic-section searchable-block">
+        <div class="section-header">
+          <span class="sec-badge">2.3</span>
+          <h3>Equivalent Formulas</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag def">De Morgan's Laws for Quantifiers</div>
+            <h4>Negating Quantified Expressions</h4>
+            <p class="def-box">
+              To negate a quantified statement: flip <code>∀ ↔ ∃</code>, drop the outer negation, and negate the inner predicate formula:
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Equivalence</th>
+                    <th>Meaning</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>¬∀x P(x) ≡ ∃x ¬P(x)</code></td>
+                    <td>Not all <code>x</code> satisfy <code>P(x)</code> ⇔ Some <code>x</code> fails <code>P(x)</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><code>¬∃x P(x) ≡ ∀x ¬P(x)</code></td>
+                    <td>No <code>x</code> satisfies <code>P(x)</code> ⇔ Every <code>x</code> fails <code>P(x)</code>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="clean-list compact" style="margin-top: 0.7rem;">
+              <li><strong>Example 1:</strong> Negation of "Every student in the class majors in CS" (<code>∀x P(x)</code>) is <code>∃x ¬P(x)</code> ("Some student in the class does not major in CS").</li>
+              <li><strong>Example 2:</strong> Negation of "There is a student in the class majoring in CS" (<code>∃x P(x)</code>) is <code>∀x ¬P(x)</code> ("No student in the class majors in CS").</li>
+              <li><strong>Example 3:</strong> <code>¬∀x(x² - 4 ≥ 0) ≡ ∃x(x² - 4 &lt; 0)</code> (True over <code>ℤ⁺</code> at <code>x = 1</code>); <code>¬∃x(x² = 0) ≡ ∀x(x² ≠ 0)</code> (True over <code>ℤ⁺</code>).</li>
+            </ul>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag example">Example 4 — Negating Nested Quantifiers</div>
+            <h4>Proving a Limit Does Not Exist (<code>lim_{x→a} f(x) ≠ L</code>)</h4>
+            <p>Negate the definition of <code>lim_{x→a} f(x) = L</code> step-by-step:</p>
+            <div class="proof-box">
+              <code>¬(∀ε &gt; 0 ∃δ &gt; 0 ∀x(|x - a| &lt; δ → |f(x) - L| &lt; ε))</code><br />
+              <code>≡ ∃ε &gt; 0 ∀δ &gt; 0 ∃x ¬(|x - a| &lt; δ → |f(x) - L| &lt; ε)</code><br />
+              <code>≡ ∃ε &gt; 0 ∀δ &gt; 0 ∃x ¬(|x - a| ≥ δ ∨ |f(x) - L| &lt; ε)</code><br />
+              <code>≡ ∃ε &gt; 0 ∀δ &gt; 0 ∃x(|x - a| &lt; δ ∧ |f(x) - L| ≥ ε)</code>
+            </div>
+            <p class="note">There exists an <code>ε &gt; 0</code> such that for every <code>δ &gt; 0</code>, some <code>x</code> satisfies <code>|x - a| &lt; δ</code> while <code>|f(x) - L| ≥ ε</code>.</p>
+          </div>
+        </div>
+
+        <div class="card exercise-card searchable-item">
+          <div class="card-header-flex">
+            <span class="card-tag exercise">Exercises 1 (Section 2.3)</span>
+            <button class="reveal-btn">Hide Answer</button>
+          </div>
+          <h4>Negate and Simplify Each Quantified Statement</h4>
+          <div class="solution-body">
+            <ol class="step-list">
+              <li><code>¬(∃x(P(x) ∨ Q(x))) ≡ ∀x ¬(P(x) ∨ Q(x)) ≡ ∀x(¬P(x) ∧ ¬Q(x))</code></li>
+              <li><code>¬(∀x(P(x) → Q(x))) ≡ ∃x ¬(P(x) → Q(x)) ≡ ∃x ¬(¬P(x) ∨ Q(x)) ≡ ∃x(P(x) ∧ ¬Q(x))</code></li>
+              <li><code>¬(∀y ∀x(C(x, y) ∨ F(x, y))) ≡ ∃y ∃x ¬(C(x, y) ∨ F(x, y)) ≡ ∃y ∃x(¬C(x, y) ∧ ¬F(x, y))</code></li>
+            </ol>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SECTION 2.4 ==================== -->
+      <article id="sec-2-4" class="topic-section searchable-block">
+        <div class="section-header">
+          <span class="sec-badge">2.4</span>
+          <h3>Inference Rules in Predicate Calculus</h3>
+        </div>
+
+        <!-- 4 Rules Master Table -->
+        <div class="card searchable-item">
+          <div class="card-tag def">Inference for Quantified Functions</div>
+          <h4>Four Fundamental Quantifier Rules</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rule of Inference</th>
+                  <th>Name &amp; Code</th>
+                  <th>Condition / Constraint</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>∀x P(x)</code><br /><code>∴ P(c)</code></td>
+                  <td><strong>Universal Instantiation (UI)</strong></td>
+                  <td>Valid for <strong>any specific element</strong> <code>c</code> in the domain (e.g., "All women are wise" ∴ "Lisa is wise").</td>
+                </tr>
+                <tr>
+                  <td><code>P(c)</code> for arbitrary <code>c</code><br /><code>∴ ∀x P(x)</code></td>
+                  <td><strong>Universal Generalization (UG)</strong></td>
+                  <td><code>c</code> must be a <strong>completely arbitrary</strong> element of the domain with no extra assumptions.</td>
+                </tr>
+                <tr>
+                  <td><code>∃x P(x)</code><br /><code>∴ P(c)</code></td>
+                  <td><strong>Existential Instantiation (EI)</strong></td>
+                  <td><code>c</code> must be a <strong>new (fresh) constant name</strong> not previously used in the proof, representing a witness where <code>P(c)</code> holds.</td>
+                </tr>
+                <tr>
+                  <td><code>P(c)</code> for some element <code>c</code><br /><code>∴ ∃x P(x)</code></td>
+                  <td><strong>Existential Generalization (EG)</strong></td>
+                  <td>Valid once <code>P(c)</code> is established for at least one element <code>c</code> in the domain.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Crucial Ordering Rule & Slide 12 Mistake Question -->
+        <div class="card exercise-card searchable-item">
+          <div class="card-header-flex">
+            <span class="card-tag exercise">Critical Rule &amp; Slide 12 Question (Solved)</span>
+            <button class="reveal-btn">Hide Answer</button>
+          </div>
+          <h4>Point Out the Mistake in Reasoning &amp; Show the Correct Proof (EI Before UI)</h4>
+          <p>
+            <strong>Premises:</strong> <code>∀x(F(x) → G(x))</code>, &nbsp;<code>∃x(F(x) ∧ H(x))</code> &nbsp;|&nbsp;
+            <strong>Conclusion:</strong> <code>∃x(G(x) ∧ H(x))</code>
+          </p>
+          <div class="solution-body">
+            <div class="def-box">
+              <strong>Mistake in Slide 12:</strong> The flawed proof applied <strong>UI first</strong> (Step ②: <code>F(c) → G(c)</code>) and then applied <strong>EI second</strong> (Step ④: <code>F(c) ∧ H(c)</code>) reusing the <em>same</em> constant <code>c</code>. That is invalid because <strong>EI requires introducing a brand-new constant</strong> that has not appeared earlier in the proof—you cannot force an already-chosen element <code>c</code> to be the existential witness. Always apply <strong>EI first</strong> to name the witness <code>c</code>, then apply <strong>UI second</strong> to that same <code>c</code>.
+            </div>
+            <table class="mini-tt left-align">
+              <thead>
+                <tr><th>Step</th><th>WFF</th><th>Correct Reason</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>①</td><td><code>∃x(F(x) ∧ H(x))</code></td><td>Premise</td></tr>
+                <tr><td>②</td><td><code>F(c) ∧ H(c)</code></td><td><strong>Existential instantiation (EI)</strong> from ① (introduces fresh constant <code>c</code>)</td></tr>
+                <tr><td>③</td><td><code>∀x(F(x) → G(x))</code></td><td>Premise</td></tr>
+                <tr><td>④</td><td><code>F(c) → G(c)</code></td><td><strong>Universal instantiation (UI)</strong> from ③ (instantiates at <code>c</code>)</td></tr>
+                <tr><td>⑤</td><td><code>F(c)</code></td><td>Simplification using ②</td></tr>
+                <tr><td>⑥</td><td><code>H(c)</code></td><td>Simplification using ②</td></tr>
+                <tr><td>⑦</td><td><code>G(c)</code></td><td>Modus ponens using ④ and ⑤</td></tr>
+                <tr><td>⑧</td><td><code>G(c) ∧ H(c)</code></td><td>Conjunction using ⑥ and ⑦</td></tr>
+                <tr><td>⑨</td><td><code>∃x(G(x) ∧ H(x))</code></td><td><strong>Existential generalization (EG)</strong> from ⑧</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Examples 1 & 2 -->
+        <div class="grid-2">
+          <div class="card searchable-item">
+            <div class="card-tag example">Example 1</div>
+            <h4>Socrates Syllogism Proof</h4>
+            <p class="note"><code>U</code> = all creatures; <code>P(x)</code>: x is a man; <code>Q(x)</code>: x is mortal; <code>c</code>: Socrates.<br />Premises: <code>∀x(P(x) → Q(x))</code>, <code>P(c)</code> ⇒ Conclusion: <code>Q(c)</code>.</p>
+            <table class="mini-tt left-align">
+              <thead><tr><th>Step</th><th>WFF</th><th>Reason</th><th>Code</th></tr></thead>
+              <tbody>
+                <tr><td>①</td><td><code>∀x(P(x) → Q(x))</code></td><td>Premise</td><td><code>P</code></td></tr>
+                <tr><td>②</td><td><code>P(c) → Q(c)</code></td><td>Universal instantiation from ①</td><td><code>UI ①</code></td></tr>
+                <tr><td>③</td><td><code>P(c)</code></td><td>Premise</td><td><code>P</code></td></tr>
+                <tr><td>④</td><td><code>Q(c)</code></td><td>Modus ponens using ② and ③</td><td><code>T②,③I</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card searchable-item">
+            <div class="card-tag example">Example 2</div>
+            <h4>Rodents &amp; Mice Proof</h4>
+            <p class="note"><code>R(x)</code>: rodent; <code>G(x)</code>: gnaws food; <code>M(x)</code>: mouse.<br />Premises: <code>∀x(R(x) → G(x))</code>, <code>∀x(M(x) → R(x))</code> ⇒ Conclusion: <code>∀x(M(x) → G(x))</code>.</p>
+            <table class="mini-tt left-align">
+              <thead><tr><th>Step</th><th>WFF</th><th>Reason</th></tr></thead>
+              <tbody>
+                <tr><td>①</td><td><code>∀x(R(x) → G(x))</code></td><td>Premise</td></tr>
+                <tr><td>②</td><td><code>R(c) → G(c)</code></td><td>Universal instantiation from ① (arbitrary <code>c</code>)</td></tr>
+                <tr><td>③</td><td><code>∀x(M(x) → R(x))</code></td><td>Premise</td></tr>
+                <tr><td>④</td><td><code>M(c) → R(c)</code></td><td>Universal instantiation from ③ (same <code>c</code>)</td></tr>
+                <tr><td>⑤</td><td><code>M(c) → G(c)</code></td><td>Hypothetical syllogism using ④ and ②</td></tr>
+                <tr><td>⑥</td><td><code>∀x(M(x) → G(x))</code></td><td>Universal generalization from ⑤</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Section 2.4 Exercises (John Sayles Movies) -->
+        <div class="card exercise-card searchable-item">
+          <div class="card-header-flex">
+            <span class="card-tag exercise">Exercises (Section 2.4 — Slides 18–20)</span>
+            <button class="reveal-btn">Hide Answer</button>
+          </div>
+          <h4>John Sayles Movies: <code>∀x(S(x) → W(x))</code>, <code>∃x(S(x) ∧ C(x))</code> &nbsp;⇒&nbsp; <code>∃x(W(x) ∧ C(x))</code></h4>
+          <p class="note"><code>U</code> = all movies; <code>S(x)</code>: produced by John Sayles; <code>C(x)</code>: about coalminers; <code>W(x)</code>: wonderful.</p>
+          <div class="solution-body">
+            <table class="mini-tt left-align">
+              <thead>
+                <tr><th>Step</th><th>WFF</th><th>Descriptive Reason</th><th>Short Code</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>①</td><td><code>∃x(S(x) ∧ C(x))</code></td><td>Premise</td><td><code>P</code></td></tr>
+                <tr><td>②</td><td><code>S(a) ∧ C(a)</code></td><td>Existential instantiation from ①</td><td><code>EI ①</code></td></tr>
+                <tr><td>③</td><td><code>∀x(S(x) → W(x))</code></td><td>Premise</td><td><code>P</code></td></tr>
+                <tr><td>④</td><td><code>S(a) → W(a)</code></td><td>Universal instantiation from ③</td><td><code>UI ③</code></td></tr>
+                <tr><td>⑤</td><td><code>S(a)</code></td><td>Simplification from ②</td><td><code>T②I</code></td></tr>
+                <tr><td>⑥</td><td><code>C(a)</code></td><td>Simplification from ②</td><td><code>T②I</code></td></tr>
+                <tr><td>⑦</td><td><code>W(a)</code></td><td>Modus ponens from ④ and ⑤</td><td><code>T④,⑤I</code></td></tr>
+                <tr><td>⑧</td><td><code>W(a) ∧ C(a)</code></td><td>Conjunction from ⑥ and ⑦</td><td><code>T⑥,⑦I</code></td></tr>
+                <tr><td>⑨</td><td><code>∃x(W(x) ∧ C(x))</code></td><td>Existential generalization from ⑧</td><td><code>EG ⑧</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== INTERACTIVE QUANTIFIER EVALUATOR ==================== -->
+      <article id="quantifier-sandbox" class="topic-section">
+        <div class="section-header">
+          <span class="sec-badge">⚡</span>
+          <h3>Interactive Quantifier &amp; Finite-Domain Evaluator</h3>
+        </div>
+        <div class="card sandbox-card">
+          <p>Test how changing the domain <code>U</code> or quantifier order (<code>∀x∀y</code>, <code>∀x∃y</code>, <code>∃x∀y</code>, <code>∃x∃y</code>) flips truth values across examples from Chapter 2.</p>
+          <div class="sandbox-controls">
+            <input type="text" id="domainInput" value="1, 2, 3, 4" placeholder="Domain U (comma-separated numbers), e.g., -2, -1, 0, 1, 2" />
+            <select id="quantifierMode" class="select-input">
+              <option value="single">Single Variable: P(x)</option>
+              <option value="nested">Two Variables: P(x, y)</option>
+            </select>
+            <input type="text" id="predicateInput" value="x * x < 10" placeholder="JS condition on x (or x, y), e.g., x + y === 0" />
+            <button id="evalQuantBtn" class="action-btn accent">Evaluate</button>
+          </div>
+          <div class="preset-chips">
+            <button class="q-chip" data-mode="single" data-domain="1, 2, 3, 4" data-pred="x * x < 10">Ex 7: x² &lt; 10 on {1,2,3,4}</button>
+            <button class="q-chip" data-mode="single" data-domain="1, 2, 3" data-pred="x * x < 10">Ex 7b: x² &lt; 10 on {1,2,3}</button>
+            <button class="q-chip" data-mode="single" data-domain="1, 2, 3, 4" data-pred="x * x > 10">Ex 8: x² &gt; 10 on {1,2,3,4}</button>
+            <button class="q-chip" data-mode="nested" data-domain="-2, -1, 0, 1, 2" data-pred="x + y === 0">Ex 5: x + y = 0</button>
+            <button class="q-chip" data-mode="nested" data-domain="-2, -1, 0, 1, 2" data-pred="x * y === 0">Ex 6: x · y = 0</button>
+            <button class="q-chip" data-mode="nested" data-domain="2, 3, 5" data-pred="x <= y">Ex 3.5: x ≤ y on {2,3,5}</button>
+          </div>
+          <div id="quantOutput" class="table-wrap"></div>
+        </div>
+      </article>
+
+      <!-- Bottom Chapter Pagination -->
+      <nav class="chapter-pager" aria-label="Chapter Navigation">
+        <a href="chapter1.html" class="pager-btn">← Previous: Chapter 1 (Propositional Logic)</a>
+        <a href="index.html" class="pager-btn">⌂ Main Course Index</a>
+        <a href="chapter3.html" class="pager-btn next">Next: Chapter 3 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
